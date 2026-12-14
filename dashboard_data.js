@@ -3,12 +3,12 @@ window.DASHBOARD_DATA = {
   "meta": {
     "title": "Hot Dog AI Race Dashboard",
     "subtitle": "3 Independent AI Agents (Codex, Claude, AGY) Competing \u00b7 Tracked by Antigravity",
-    "snapshot_number": 4,
-    "updated_at_iso": "2026-12-14T09:02:00-06:00",
-    "updated_at_human": "Dec 14, 2026 \u00b7 9:02 AM CST",
-    "next_update_iso": "2026-12-14T09:15:00-06:00",
+    "snapshot_number": 5,
+    "updated_at_iso": "2026-12-14T09:15:00-06:00",
+    "updated_at_human": "Dec 14, 2026 \u00b7 9:15 AM CST",
+    "next_update_iso": "2026-12-14T09:30:00-06:00",
     "interval_minutes": 15,
-    "analyst_headline": "OVERTAKE! Claude Agent rockets into #2 (769 fake PNGs, 276 accepted, 640 real photos!) while Codex Agent holds #1 with the only trained model and AGY Agent starts Pass-2 Gemini Pro labeling (36/270)!",
+    "analyst_headline": "BIG 9:15 AM SURGE! Codex Agent wraps its polished pilot release (44/44 tests), Claude Agent breaks 1,204 fake PNGs & 1,013 real photos (.05 spent), and AGY Agent crushes all 5 hard-negative groups (175 accepted for .70)!",
     "honest_caveat": "Nobody has been tested on a SHARED independent dataset yet \u2014 and nobody has won the 1,000-photo REAL exam yet! Right now, only Codex Agent has exported a trained model (B200.pt). Once Claude Agent and AGY Agent finish training, we can run all 3 agents' frozen models on the EXACT same neutral photos for a 100% fair showdown.",
     "agy_folder_note": "Heads-up about folders: AGYHotDog/ currently only contains HOTDOG_CHALLENGE_PLAN.md, because AGY Agent is actively building in the sibling hotdog/ folder (confirmed by its Nano Banana & Gemini logs). We are tracking hotdog/ for AGY Agent and also watching AGYHotDog/ every 15 minutes!"
   },
@@ -48,7 +48,7 @@ window.DASHBOARD_DATA = {
         "ready": true,
         "checkpoint_label": "Codex Agent \u00b7 B200.pt (MobileNetV3-Small + 577-weight head) & A.pt",
         "shared_score": "Waiting for opponents (own pilot: 88/100)",
-        "status_note": "Ready to enter the shared neutral test as soon as Claude Agent & AGY Agent export their models."
+        "status_note": "Polished full pilot release (44/44 tests, README/REPORT, SHA-256 backup). Still the ONLY agent with saved .pt model weights!"
       },
       {
         "agent_id": "claude",
@@ -56,7 +56,7 @@ window.DASHBOARD_DATA = {
         "ready": false,
         "checkpoint_label": "Claude Agent \u00b7 No trained .pt checkpoint yet",
         "shared_score": "Pending model training",
-        "status_note": "Surging fast! 769 fake PNGs generated, 276 accepted so far, and 640 real photos downloaded \u2014 getting very close to training A & B200!"
+        "status_note": "1,204 fake PNGs + 1,013 real photos downloaded! Running dual Claude+Qwen reviews on both sets right now \u2014 training next!"
       },
       {
         "agent_id": "agy",
@@ -64,7 +64,7 @@ window.DASHBOARD_DATA = {
         "ready": false,
         "checkpoint_label": "AGY Agent \u00b7 No trained .pt checkpoint yet",
         "shared_score": "Pending model training",
-        "status_note": "Pass-1 Gemini Flash done (270/270), Pass-2 Gemini Pro now running (36/270 done) before fitting AGY's B200."
+        "status_note": "175/234 accepted (B200 manifest at 156/200 \u2014 only 44 P2\u2013P5 images short!). Editing prompts.py to refill those last 44 before training B200!"
       }
     ]
   },
@@ -76,14 +76,14 @@ window.DASHBOARD_DATA = {
       "folder": "CodexHotDog",
       "rank": 1,
       "color": "#2A9D8F",
-      "badge": "Early Leader \u00b7 Pilot Complete",
-      "status_stage": "Synthetic Pilot Sealed (Codex's B200: 88/100)",
-      "overall_score": 74,
+      "badge": "Leader \u00b7 Release Packaged",
+      "status_stage": "Pilot Release Complete (44/44 Tests \u00b7 README & REPORT Done)",
+      "overall_score": 78,
       "score_breakdown": {
         "code_and_app": {
-          "score": 19,
+          "score": 20,
           "max": 20,
-          "note": "Flask + Waitress app, 41/41 tests passing, custom fonts."
+          "note": "Flask + Waitress app, 44/44 tests passing, mobile & desktop UI screenshots, README + REPORT."
         },
         "synthetic_data": {
           "score": 23,
@@ -101,9 +101,9 @@ window.DASHBOARD_DATA = {
           "note": "536 Commons downloads + 5 verified practice photos; needs 1,300 real exam photos."
         },
         "plan_rigor": {
-          "score": 4,
+          "score": 7,
           "max": 10,
-          "note": "Strict SHA-256 sealing, cross-generator pilot, info-limit test passed."
+          "note": "SHA-256 sealing, 987MB signed private backup, cross-generator pilot, info-limit test passed."
         }
       },
       "metrics": {
@@ -120,21 +120,21 @@ window.DASHBOARD_DATA = {
         "baseline_pilot_score": "54 / 100",
         "real_exam_score": "Not run yet (0 / 1,300 exam photos)",
         "spend_usd": 0.0,
-        "tests_status": "41 passed (unit + protocol + Playwright)",
+        "tests_status": "44 passed (unit + protocol + mobile/desktop Playwright)",
         "training_time": "0.02 sec (CPU head fit)",
         "model_params": "927,585 total (only 577 trained!)"
       },
       "compare_extras": {
         "spend_note": "$0.00! Used 100% open-weight image AIs and vision labelers on GPUs.",
         "cross_gen": "YES! Trained on Z-Image-Turbo, tested on FLUX.2-klein-4B \u2014 totally different AI families so it can't cheat on art style.",
-        "anti_cheat": "Passed SHA-256 prediction sealing, leak checks, and the 'Information Limit' duplicate-pixel sanity test.",
-        "next_move": "Escalate from B200 (88%) to B800/B2000/C to chase 95%+, AND verify way more real photos (only 5 verified so far!)."
+        "anti_cheat": "44/44 tests passing, SHA-256 prediction sealing, 987MB SHA-256 private backup zip, and info-limit duplicate test passed.",
+        "next_move": "Codex appears paused after wrapping its Synthetic Pilot \u2014 to defend #1, it needs B800/B2000 training (95%+) and way more verified real photos!"
       },
       "milestones": {
         "setup_and_tests": {
           "status": "done",
           "pct": 100,
-          "detail": "41/41 pytest + Playwright"
+          "detail": "44/44 pytest + Playwright release tests"
         },
         "synthetic_gen": {
           "status": "done",
@@ -154,7 +154,7 @@ window.DASHBOARD_DATA = {
         "browser_app": {
           "status": "done",
           "pct": 100,
-          "detail": "Flask + Waitress + launch.cmd"
+          "detail": "Flask + Waitress + mobile UI verified + sqlite"
         },
         "real_exam": {
           "status": "early",
@@ -168,7 +168,7 @@ window.DASHBOARD_DATA = {
         "padding": "[128, 128, 128] neutral gray 512x512 -> 224x224 full frame",
         "cool_trick": "Codex Agent trimmed MobileNetV3 from 2.54M params down to 927K params and trained just 577 weights in 0.02 seconds \u2014 jumping accuracy by +34 points!",
         "strength": "First agent to finish the entire end-to-end pipeline, seal predictions, and prove synthetic training crushes baseline A on bunless/chopped hot dogs.",
-        "bottleneck": "Self-reported synthetic pilot scored 88/100 (below the 95% goal) and its real-photo count (536) just got passed by Claude Agent (640)."
+        "bottleneck": "Has been quiet since 8:57 AM after finishing its 88% Synthetic Pilot \u2014 Claude Agent (1,013) & AGY Agent (2,283) now far outpace its 536 real photos."
       },
       "data_choices": {
         "generators": "Z-Image-Turbo (train & tune) + FLUX.2-klein-4B (pilot challenge) \u2014 different generators prevent art-style cheating!",
@@ -271,9 +271,9 @@ window.DASHBOARD_DATA = {
       "folder": "ClaudeHotDog",
       "rank": 2,
       "color": "#3A86FF",
-      "badge": "Fast Climber \u00b7 Just Took #2!",
-      "status_stage": "769 Synthetic PNGs (276 Accepted!) \u00b7 640 Real Photos",
-      "overall_score": 57,
+      "badge": "Blistering Speed \u00b7 1,000+ Real & Fake!",
+      "status_stage": "1,204 Fake PNGs & 1,013 Real Photos \u00b7 Dual Reviews Firing Live",
+      "overall_score": 65,
       "score_breakdown": {
         "code_and_app": {
           "score": 19,
@@ -281,9 +281,9 @@ window.DASHBOARD_DATA = {
           "note": "Zero-framework stdlib HTTP server, strict server-side leak protection, 83 browser test sessions."
         },
         "synthetic_data": {
-          "score": 20,
+          "score": 22,
           "max": 25,
-          "note": "Surged to 769 PNGs (Z-Image + Qwen-Image 1024px); 410 adjudicated -> 276 accepted, 134 rejected!"
+          "note": "1,204 PNGs (Z-Image + Qwen-Image 1024px); 1,164 Claude + 667 Qwen labels logged (276+ accepted so far)."
         },
         "models_and_pilot": {
           "score": 2,
@@ -291,36 +291,36 @@ window.DASHBOARD_DATA = {
           "note": "Pipeline code ready; super close to fitting Claude's A & B200 now that 276 images are accepted!"
         },
         "real_photos": {
-          "score": 12,
+          "score": 16,
           "max": 20,
-          "note": "Real Wikimedia Commons harvest surged to 640 photos \u2014 just overtook Codex Agent's 536!"
+          "note": "Broke 1,013 Wikimedia Commons real photos AND already dual-reviewing them (942 Claude + 451 Qwen reviews)!"
         },
         "plan_rigor": {
-          "score": 4,
+          "score": 6,
           "max": 10,
-          "note": "Clean TOML config, two distinct generator & labeler families, strict budget tracking ($40 cap)."
+          "note": "Clean TOML config, cross-generator + cross-family labeling, strict  spend cap (.05 spent so far)."
         }
       },
       "metrics": {
         "model_built_label": "Claude \u00b7 Not trained yet (MobileNetV3 planned)",
-        "synthetic_generated": 769,
+        "synthetic_generated": 1204,
         "synthetic_accepted": 276,
-        "real_downloaded": 640,
+        "real_downloaded": 1013,
         "real_verified": 0,
         "models_trained": [],
         "best_pilot_score": "Almost ready to train!",
         "baseline_pilot_score": "Not run yet",
         "real_exam_score": "Not run yet (0 verified so far)",
-        "spend_usd": 1.26,
+        "spend_usd": 16.05,
         "tests_status": "Rules, scoring & Playwright browser tests run",
         "training_time": "Not trained yet",
         "model_params": "MobileNetV3 planned"
       },
       "compare_extras": {
-        "spend_note": "$1.26+ spent on Claude Sonnet labeling (out of $40 cap); local Ollama Qwen3.8 + OpenBench GPUs are $0.",
+        "spend_note": ".05 spent on 2,460 Claude Sonnet calls (40% of its  cap) \u2014 paying for speed while local Qwen3.8 + OpenBench GPUs are .",
         "cross_gen": "YES! Z-Image-Turbo (Apache-2.0) for training + Qwen-Image-2.1-Turbo for tuning/selection/pilot \u2014 high-res 1024px!",
         "anti_cheat": "Server enforces zero label/filename leakage before voting; uploads decoded purely in memory and never saved to disk.",
-        "next_move": "Finish fixing P3 split hot dog quota and immediately train Claude's A vs B200 to challenge Codex Agent for #1!"
+        "next_move": "Run adjudication on its 1,164+ labeled synthetic images and train Claude A vs B200/B800 before hitting the  API budget cap!"
       },
       "milestones": {
         "setup_and_tests": {
@@ -329,14 +329,14 @@ window.DASHBOARD_DATA = {
           "detail": "Stdlib server + Playwright tests"
         },
         "synthetic_gen": {
-          "status": "active",
-          "pct": 90,
-          "detail": "769 PNGs (Z-Image + Qwen-Image 2.1)"
+          "status": "done",
+          "pct": 100,
+          "detail": "1,204 PNGs (Z-Image + Qwen-Image 2.1)"
         },
         "blind_labeling": {
           "status": "active",
-          "pct": 78,
-          "detail": "410 decided (276 accepted) via Claude+Qwen"
+          "pct": 86,
+          "detail": "1,164 Claude + 667 Qwen labels (276+ adjudicated)"
         },
         "model_training": {
           "status": "pending",
@@ -350,8 +350,8 @@ window.DASHBOARD_DATA = {
         },
         "real_exam": {
           "status": "active",
-          "pct": 28,
-          "detail": "640 Commons photos downloaded!"
+          "pct": 45,
+          "detail": "1,013 real photos + 942 Claude / 451 Qwen reviews!"
         }
       },
       "technical_choices": {
@@ -359,13 +359,13 @@ window.DASHBOARD_DATA = {
         "ml_compute": "OpenBench remote GPUs (1024px generation) + Local Ollama (Qwen3.8 27B) + Claude Sonnet CLI",
         "padding": "[124, 116, 104] ImageNet-mean RGB padding (subtle ML pro-move!)",
         "cool_trick": "Claude Agent used ImageNet's average pixel color [124, 116, 104] instead of plain gray for padding, so MobileNetV3 'sees' pure zero after normalization \u2014 no fake border edges!",
-        "strength": "Super lean codebase (only 5 core Python dependencies), rock-solid server-side anti-cheat enforcement, and explosive momentum (doubled synthetic & real data in minutes).",
-        "bottleneck": "P3 (butterflied/split hot dogs) failed strict form checks earlier (25/25 rejected in batch 1) and still needs to run its first model training."
+        "strength": "Insane parallel throughput: crossed 1,204 synthetic PNGs and 1,013 real photos with dual reviews running simultaneously on a zero-framework codebase.",
+        "bottleneck": "Spend jumped from .26 -> .05 (of  cap) and still has 0 trained .pt models until adjudication + training kicks off."
       },
       "data_choices": {
         "generators": "Z-Image-Turbo (Apache-2.0) for training + Qwen-Image-2.1-Turbo for tuning/selection/pilot \u2014 high-res 1024px cross-generator setup!",
         "labelers": "Claude Sonnet (~$0.0065/image in 0.46s each) + Local Ollama qwen3.8:latest 27B ($0/image locally).",
-        "real_source": "Custom Wikimedia Commons harvester (scripts/harvest_commons.py \u2014 surged from 319 -> 640 images!).",
+        "real_source": "Custom Wikimedia Commons harvester (1,013 real photos downloaded + 942 Claude & 451 Qwen blind reviews already completed!)",
         "hardest_category_drama": "P3 (butterflied/split lengthwise hot dogs) got rejected 25 out of 25 times in batch 1 for 'form_not_as_grouped' \u2014 image AIs kept drawing whole hot dogs instead of split ones!"
       },
       "pilot_breakdown": null
@@ -377,9 +377,9 @@ window.DASHBOARD_DATA = {
       "folder": "hotdog (plan in AGYHotDog)",
       "rank": 3,
       "color": "#E63946",
-      "badge": "Real-Photo King \u00b7 Pass 2 Running",
-      "status_stage": "Gemini Pass 1 Done (270/270) \u00b7 Pass 2 Pro Running (36/270)",
-      "overall_score": 56,
+      "badge": "Hard Negatives Crushed! \u00b7 2,283 Real",
+      "status_stage": "175 Accepted (All N1\u2013N5 Full!) \u00b7 Refilling Last 44 P2\u2013P5",
+      "overall_score": 62,
       "score_breakdown": {
         "code_and_app": {
           "score": 18,
@@ -387,9 +387,9 @@ window.DASHBOARD_DATA = {
           "note": "FastAPI + Uvicorn web app, full CLI, imagehash dedup, unit & browser tests."
         },
         "synthetic_data": {
-          "score": 16,
+          "score": 20,
           "max": 25,
-          "note": "270 FLUX.2 images generated; Pass-1 Gemini Flash 270/270 done, Pass-2 Gemini Pro at 36/270!"
+          "note": "175/234 accepted with Gemini Flash+Pro (.70 total!) \u2014 100% full on ALL 5 negative groups N1\u2013N5! Just 44 P2\u2013P5 needed for full B200."
         },
         "models_and_pilot": {
           "score": 2,
@@ -402,31 +402,31 @@ window.DASHBOARD_DATA = {
           "note": "Massive 2,283 Wikimedia Commons photos downloaded + dual-pass review logs \u2014 3.5x bigger than anyone else!"
         },
         "plan_rigor": {
-          "score": 4,
+          "score": 6,
           "max": 10,
-          "note": "A+ science notebook: preserved failed Attempt 1 & 2 instead of hiding them."
+          "note": "Published full synthetic_label_audit report with seeded 10-per-group audit samples & preserved both failed attempts."
         }
       },
       "metrics": {
         "model_built_label": "AGY \u00b7 Not trained yet (MobileNetV3 planned)",
         "synthetic_generated": 270,
-        "synthetic_accepted": 0,
+        "synthetic_accepted": 175,
         "real_downloaded": 2283,
         "real_verified": 0,
         "models_trained": [],
-        "best_pilot_score": "Pending Pass-2 labels",
+        "best_pilot_score": "156/200 B200 quota ready",
         "baseline_pilot_score": "Not run yet",
         "real_exam_score": "Not run yet (2,283 raw pool ready)",
-        "spend_usd": 0.0,
+        "spend_usd": 0.7,
         "tests_status": "Unit + Playwright tests written",
         "training_time": "Not trained yet",
         "model_params": "MobileNetV3 planned"
       },
       "compare_extras": {
-        "spend_note": "$0 direct API billed so far (OpenBench GPUs + agent workflows); Nano Banana hit free quota cap earlier.",
+        "spend_note": "Only .70 spent for frontier Gemini Flash + Pro labeling across 234+ images (23x cheaper than Claude Sonnet so far!).",
         "cross_gen": "Currently FLUX.2-klein-4B for synthetic training (strictly avoided mixing Nano Banana pics across classes!). Aiming for real-photo tune/exam using its giant 2,283 Commons pool.",
         "anti_cheat": "Opaque zero-leakage blind-packs (labelers never see filenames), pHash + dHash + cosine dedup, and archived both failed attempts cleanly.",
-        "next_move": "Finish the remaining 234 Pass-2 Gemini Pro labels, adjudicate the 270 FLUX images, and train AGY's B200 \u2014 then unleash its huge 2,283 real-photo pool!"
+        "next_move": "Generate & label the last 44 bunless/split hot dogs (P2\u2013P5) with updated prompts.py, then immediately train AGY B200 and tap its 2,283 real photos!"
       },
       "milestones": {
         "setup_and_tests": {
@@ -441,8 +441,8 @@ window.DASHBOARD_DATA = {
         },
         "blind_labeling": {
           "status": "active",
-          "pct": 62,
-          "detail": "Pass 1 270/270 done \u00b7 Pass 2 Pro 36/270"
+          "pct": 88,
+          "detail": "270 P1 + 234 P2 -> 175 accepted (N1\u2013N5 100% full!)"
         },
         "model_training": {
           "status": "pending",
@@ -466,13 +466,13 @@ window.DASHBOARD_DATA = {
         "padding": "[128, 128, 128] neutral gray 512x512 -> 224x224 + perceptual pHash/dHash dedup",
         "cool_trick": "AGY Agent built dynamic OpenBench GPU sharding that checks nvidia-smi for idle GPUs AND created zero-leakage opaque blind-packs so labelers never see filenames.",
         "strength": "By far the biggest real-photo pool (2,283 images!) and textbook scientific honesty (archived two failed attempts cleanly instead of sweeping them under the rug).",
-        "bottleneck": "Two painful detours (Nano Banana quota limit + 8B VLM collapse) slowed its synthetic pipeline \u2014 just got nudged to #3 by 1 point while waiting for Pass-2 Gemini Pro labels."
+        "bottleneck": "Only 44 positive images short of a full 200-image B200 set (P2 & P3 had high rejections, so AGY just updated prompts.py at 9:14 AM)."
       },
       "data_choices": {
         "generators": "Started with Nano Banana (hit HTTP 429 quota at 183 images -> archived so it wouldn't mix pixel styles!). Switched to FLUX.2-klein-4B across all 10 groups.",
-        "labelers": "Attempt 2 tried 8B open VLMs (InternVL3-8B + Qwen3-VL-8B) which collapsed on hard negatives. Upgraded to frontier Gemini Flash (270/270) + Gemini Pro (36/270)!",
+        "labelers": "Upgraded from collapsed 8B VLMs to Gemini Flash (270/270) + Gemini Pro (234/270) -> 175 accepted (75% pass rate) for only .70!",
         "real_source": "Massive Wikimedia Commons harvester (2,283 raw real photos across expanded categories + P3/P4 supplement script!)",
-        "hardest_category_drama": "Famous '8B VLM Hard Negative Collapse': smaller 8B vision models called 96\u2013100% of empty dressed buns, carrot dogs, and chorizo 'hot dogs' when blind!"
+        "hardest_category_drama": "Plot twist flipped! Gemini completely cured the 8B hard-negative collapse (N1\u2013N5 all 100% full!), leaving only P2 bunless franks (4/20) & P3 split franks (4/20) needing a prompt tweak."
       },
       "pilot_breakdown": null
     }
@@ -738,6 +738,35 @@ window.DASHBOARD_DATA = {
         "claude": 0,
         "agy": 0
       }
+    },
+    {
+      "snapshot": 5,
+      "time_label": "9:15 AM",
+      "scores": {
+        "codex": 78,
+        "claude": 65,
+        "agy": 62
+      },
+      "synthetic_generated": {
+        "codex": 1556,
+        "claude": 1204,
+        "agy": 270
+      },
+      "synthetic_accepted": {
+        "codex": 400,
+        "claude": 276,
+        "agy": 175
+      },
+      "real_downloaded": {
+        "codex": 536,
+        "claude": 1013,
+        "agy": 2283
+      },
+      "pilot_accuracy": {
+        "codex": 88,
+        "claude": 0,
+        "agy": 0
+      }
     }
   ],
   "updates_log": [
@@ -779,6 +808,16 @@ window.DASHBOARD_DATA = {
         "Backfilled the full morning race timeline (7:50 AM -> 9:00 AM) from all 3 agents real file timestamps so you can watch the whole race curve unfold!",
         "Added the new Turn-by-Turn Curve chart (Turn 1 -> Turn 10 overlaid for Codex Agent, Claude Agent, and AGY Agent) + per-agent Turn-by-Turn Journey cards highlighting gains, setbacks/pivots, and breakthroughs!",
         "Every 15-minute check will now append new time-series points AND any new turns each agent completes."
+      ]
+    },
+    {
+      "snapshot": 5,
+      "time": "9:15 AM CST",
+      "title": "15-Min Report: Codex Wraps Release, Claude Breaks 1,000 Real Photos, AGY Cures Hard Negatives!",
+      "bullets": [
+        "Codex Agent holds #1 (78 pts, +4): Polished its entire Synthetic Pilot delivery \u2014 44/44 tests passing, full README & REPORT written, mobile/desktop screenshots verified, and a 987MB SHA-256 backup created. Still the only agent with trained .pt weights (B200: 88/100 on own pilot).",
+        "Claude Agent surges in #2 (65 pts, +8): Huge jump to 1,204 synthetic PNGs and 1,013 real Wikimedia Commons photos, with live dual reviews already at 942 Claude + 451 Qwen real reviews! Watch the budget though: Claude Sonnet spend climbed to .05 out of its  cap.",
+        "AGY Agent climbs in #3 (62 pts, +6): Major scientific win! Switching from 8B VLMs to Gemini Flash + Pro completely solved its hard-negative collapse \u2014 175 accepted (ALL 5 negative groups N1\u2013N5 100% full!) for just .70! Only 44 P2\u2013P5 hot dogs short of a full B200 training set (just updated prompts.py)."
       ]
     }
   ],
@@ -909,6 +948,14 @@ window.DASHBOARD_DATA = {
         "kind": "star",
         "label": "Sealed Synthetic Pilot: 88/100!",
         "detail": "Trained Codex B200 (577 weights in 0.02s!) -> jumped from Baseline A 54% to 88% (+34 pts) with SHA-256 sealing & info-limit test passed!"
+      },
+      {
+        "turn": 11,
+        "time": "Dec 14 \u00b7 8:57 AM",
+        "score": 78,
+        "kind": "star",
+        "label": "Full Release Packaged (44/44 Tests)",
+        "detail": "Wrote 16KB README + 18KB REPORT, captured mobile & desktop screenshots, passed 44/44 release tests, and sealed a 987MB SHA-256 backup!"
       }
     ],
     "claude": [
@@ -991,6 +1038,14 @@ window.DASHBOARD_DATA = {
         "kind": "star",
         "label": "OVERTAKE! 769 PNGs & 640 Real",
         "detail": "Nearly doubled fake PNGs (410 -> 769), hit 276 accepted labels, and hit 640 real photos \u2014 overtaking AGY Agent for #2!"
+      },
+      {
+        "turn": 11,
+        "time": "Dec 14 \u00b7 9:14 AM",
+        "score": 65,
+        "kind": "star",
+        "label": "1,204 Fake PNGs + 1,013 Real Photos!",
+        "detail": "Crossed 1,000 on BOTH fake (1,204) and real (1,013) photos! Dual Claude+Qwen reviews blazing on real photos (942 + 451 done; .05 spent of  cap)."
       }
     ],
     "agy": [
@@ -1073,6 +1128,14 @@ window.DASHBOARD_DATA = {
         "kind": "gain",
         "label": "Gemini Pass-2 Pro Running (36/270)",
         "detail": "Pass-2 Gemini Pro labeling is actively cruising (36/270 done) \u2014 once finished, AGY Agent can train B200!"
+      },
+      {
+        "turn": 11,
+        "time": "Dec 14 \u00b7 9:14 AM",
+        "score": 62,
+        "kind": "star",
+        "label": "Hard Negatives Cured! 175 Accepted (.70)",
+        "detail": "Gemini Flash+Pro audit accepted 175/234 images \u2014 100% filling ALL 5 hard-negative groups (N1\u2013N5) for .70! Just edited prompts.py to refill the last 44 P2\u2013P5 hot dogs."
       }
     ]
   }
