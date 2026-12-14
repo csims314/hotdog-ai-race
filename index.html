@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hot Dog AI Race Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌭</div>
+        <div>
+          <h1 id="dash-title">Hot Dog AI Race Dashboard</h1>
+          <p id="dash-subtitle" class="subtitle">3 Independent AI Agents (Codex, AGY, Claude) Competing · Tracked by Antigravity</p>
+        </div>
+      </div>
+
+      <div class="live-controls">
+        <div class="pill live-pill">
+          <span class="pulse-dot"></span>
+          <span>Live AI Analyst · Every 15m</span>
+        </div>
+        <div class="pill meta-pill">
+          <span>Snapshot <strong id="snapshot-num">#1</strong></span>
+          <span class="sep">·</span>
+          <span id="updated-human">Loading...</span>
+        </div>
+        <div class="pill countdown-pill" title="Countdown until the next scheduled 15-minute AI check">
+          Next check: <strong id="countdown">--:--</strong>
+        </div>
+        <button id="refresh-btn" class="btn-refresh" type="button">↻ Reload Now</button>
+      </div>
+    </div>
+
+    <nav class="section-nav container" aria-label="Dashboard sections">
+      <a href="#mission" class="nav-chip">🎯 The Mission</a>
+      <a href="compare.html" class="nav-chip nav-chip-highlight">📋 Big Comparison Table →</a>
+      <a href="#leaderboard" class="nav-chip">🏆 Rankings</a>
+      <a href="#milestones" class="nav-chip">📊 Progress Matrix</a>
+      <a href="#arena" class="nav-chip">⚖️ Fair Shared Test</a>
+      <a href="#pilot" class="nav-chip">🧪 Self-Reported Scores</a>
+      <a href="#compare" class="nav-chip">⚙️ Tech vs Data Choices</a>
+      <a href="#timeline" class="nav-chip">📈 Progress &amp; Turns</a>
+      <a href="#glossary" class="nav-chip">📖 ML Dictionary</a>
+    </nav>
+  </header>
+
+  <main class="container main-stack">
+    <!-- Headline & Honest Caveat -->
+    <section class="hero-banner card">
+      <div class="hero-headline-row">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <span class="tag tag-hot">LIVE RACE REPORT</span>
+          <a href="compare.html" class="btn-link">📋 Open 22-Row Side-by-Side Comparison Sheet →</a>
+        </div>
+        <h2 id="analyst-headline">Loading latest analysis...</h2>
+      </div>
+      <div class="callout callout-amber">
+        <strong>Reality Check (Important ML Rule!):</strong>
+        <span id="honest-caveat"></span>
+      </div>
+      <div id="agy-folder-banner" class="callout callout-blue" style="display:none;">
+        <strong>Folder Detective Note:</strong>
+        <span id="agy-folder-note"></span>
+      </div>
+    </section>
+
+    <!-- 20-Second Beginner Mission Explainer -->
+    <section id="mission" class="card">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">NEW TO MACHINE LEARNING? START HERE</span>
+          <h2>What Are These 3 AIs Trying To Do?</h2>
+        </div>
+      </div>
+      <div class="mission-grid">
+        <div class="mission-box">
+          <h3>🤖 The Big Experiment</h3>
+          <p id="mission-text"></p>
+          <div class="bun-rule-box">
+            <strong>🌭 The #1 Rule — Bun Optional!</strong>
+            <p id="bun-rule-text"></p>
+          </div>
+        </div>
+        <div class="mission-box">
+          <h3>🏁 How Does an AI Win?</h3>
+          <div id="win-conditions" class="win-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Podium / Rankings -->
+    <section id="leaderboard" class="stack-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">LIVE STANDINGS · RANKED OUT OF 100 POINTS</span>
+          <h2>🏆 AI Leaderboard &amp; Progress Ranks</h2>
+        </div>
+        <div class="rubric-hint">
+          Score = Code &amp; App (20) + Synthetic Data (25) + Models &amp; Pilot (25) + Real Photos (20) + Rigor (10)
+        </div>
+      </div>
+      <div id="podium-grid" class="podium-grid"></div>
+    </section>
+
+    <!-- 6-Stage Milestone Matrix -->
+    <section id="milestones" class="card">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">STEP-BY-STEP CHALLENGE CHECKLIST</span>
+          <h2>📊 Where Is Each AI in the Pipeline?</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="matrix-table" id="milestone-table">
+          <thead>
+            <tr>
+              <th>Challenge Stage (What It Means)</th>
+              <th>Codex Agent</th>
+              <th>AGY Agent</th>
+              <th>Claude Agent</th>
+            </tr>
+          </thead>
+          <tbody id="milestone-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Fair Shared-Dataset Head-to-Head Arena -->
+    <section id="arena" class="card arena-card">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">INDEPENDENT BENCHMARK · SAME PIXELS FOR EVERY AGENT</span>
+          <h2>⚖️ Fair Apples-to-Apples Arena (Shared Independent Dataset)</h2>
+        </div>
+        <span id="arena-status-badge" class="status-badge st-active">Not Run Yet · 1 / 3 Agents Ready</span>
+      </div>
+      <div class="callout callout-amber" style="margin-bottom:14px;">
+        <strong>Why a shared test matters (ML 101!):</strong>
+        <span id="arena-explainer"></span>
+      </div>
+      <div id="arena-grid" class="compare-3col"></div>
+    </section>
+
+    <!-- 10-Category Pilot / Exam Breakdown (Self-Reported) -->
+    <section id="pilot" class="card">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">EACH AGENT'S OWN TEST SET (SELF-REPORTED · NOT APPLES-TO-APPLES YET)</span>
+          <h2>🧪 Agent-Reported 10-Category Scores (Baseline A vs Agent's Trained Model)</h2>
+        </div>
+      </div>
+      <p class="section-sub">
+        In ML, an overall percentage can hide silly blind spots (like only spotting hot dogs when there's a bun!). That's why the exam tests <strong>10 separate categories</strong> — from plain bunless franks to bratwurst disguised in a hot dog bun.
+      </p>
+      <div id="pilot-container" class="pilot-grid"></div>
+    </section>
+
+    <!-- Technical Choices & Data Choices Comparison -->
+    <section id="compare" class="stack-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">UNDER THE HOOD · EXPLAINED WITHOUT JARGON</span>
+          <h2>⚙️ Technical Choices vs 🍕 Data Choices</h2>
+        </div>
+        <div class="toggle-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="data" type="button">🍕 Data Choices (The Secret Sauce!)</button>
+          <button class="tab-btn" data-tab="tech" type="button">⚙️ Technical Choices (Code &amp; Compute)</button>
+          <button class="tab-btn" data-tab="both" type="button">🔍 Show Both</button>
+        </div>
+      </div>
+
+      <div id="panel-data" class="card compare-panel">
+        <h3>🍕 Data Choices: Where Do the Photos &amp; Labels Come From?</h3>
+        <p class="section-sub">
+          Ask any ML engineer: <strong>data beats fancy math every single time.</strong> If an AI trains on bad fake photos or sloppy labels, even a supercomputer won't save it. Here's how the 3 AIs are building their datasets:
+        </p>
+        <div id="data-compare-grid" class="compare-3col"></div>
+      </div>
+
+      <div id="panel-tech" class="card compare-panel hidden">
+        <h3>⚙️ Technical Choices: Code, Servers, Math &amp; Speed Tricks</h3>
+        <p class="section-sub">
+          All three AIs have to follow the same model rules (start with MobileNetV3-Small at 512×512 → 224×224), but they made totally different engineering choices for web apps, padding, and GPUs:
+        </p>
+        <div id="tech-compare-grid" class="compare-3col"></div>
+      </div>
+    </section>
+
+    <!-- Race Timeline & Turn-by-Turn Charts -->
+    <section id="timeline" class="stack-section">
+      <div class="two-col-section">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">CLOCK TIME · MORNING RACE + EVERY 15-MIN CHECK</span>
+              <h2>📈 Progress Over Time (All 3 Agents)</h2>
+            </div>
+            <div class="chart-switcher" id="time-chart-switcher">
+              <button class="mini-btn active" data-metric="scores" type="button">Score /100</button>
+              <button class="mini-btn" data-metric="synthetic_generated" type="button">Fake Made</button>
+              <button class="mini-btn" data-metric="synthetic_accepted" type="button">Fake Accepted</button>
+              <button class="mini-btn" data-metric="real_downloaded" type="button">Real Photos</button>
+              <button class="mini-btn" data-metric="pilot_accuracy" type="button">Pilot %</button>
+            </div>
+          </div>
+          <div id="chart-wrap" class="chart-wrap"></div>
+          <p class="chart-note">Hover any dot to see exact numbers. Every 15 minutes a new point gets plotted automatically!</p>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">TURN NUMBER (T1 → LATEST TURN) · ALL 3 AGENTS OVERLAID</span>
+              <h2>🪜 Progress by Turn (Turn-by-Turn Curve)</h2>
+            </div>
+            <div class="chart-switcher" id="turn-agent-filter">
+              <button class="mini-btn active" data-agent="all" type="button">All 3</button>
+              <button class="mini-btn" data-agent="codex" type="button">Codex</button>
+              <button class="mini-btn" data-agent="claude" type="button">Claude</button>
+              <button class="mini-btn" data-agent="agy" type="button">AGY</button>
+            </div>
+          </div>
+          <div id="turn-chart-wrap" class="chart-wrap"></div>
+          <p class="chart-note">Compares how fast each AI agent climbed from Turn 1 to its latest turn — including dips/pivots when something broke!</p>
+        </div>
+      </div>
+
+      <!-- Per-Agent Turn-by-Turn Journey Cards -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">EVERY SINGLE TURN OF EACH AI AGENT</span>
+            <h2>🎬 Turn-by-Turn Journey (What Happened on Each Turn?)</h2>
+          </div>
+          <div class="turn-legend">
+            <span><i class="dot-legend dot-gain"></i> Progress</span>
+            <span><i class="dot-legend dot-pivot"></i> Setback / Pivot</span>
+            <span><i class="dot-legend dot-star"></i> Big Milestone</span>
+          </div>
+        </div>
+        <div id="turns-swimlanes" class="compare-3col"></div>
+      </div>
+
+      <!-- 15-Minute Analyst Logbook -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ANALYST LOGBOOK</span>
+            <h2>📝 What Changed Each 15 Minutes</h2>
+          </div>
+        </div>
+        <div id="updates-feed" class="updates-feed"></div>
+      </div>
+    </section>
+
+    <!-- ML Dictionary for Beginners -->
+    <section id="glossary" class="card">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">PLAIN-ENGLISH CHEAT SHEET</span>
+          <h2>📖 Machine Learning Dictionary (No PhD Required!)</h2>
+        </div>
+        <input id="glossary-search" class="search-input" type="search" placeholder="Search ML terms (e.g. leakage, parameters)..." />
+      </div>
+      <div id="glossary-grid" class="glossary-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Hot Dog AI Race Dashboard · Read-only monitor watching <code>AGYHotDog</code> (<code>hotdog/</code>), <code>CodexHotDog</code>, and <code>ClaudeHotDog</code> · Auto-polls for updates every 30s.</p>
+  </footer>
+
+  <!-- Offline file:// fallback script (auto-synced from dashboard_data.json) -->
+  <script src="dashboard_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
