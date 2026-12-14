@@ -262,6 +262,17 @@ window.DASHBOARD_DATA = {
             "n": 10
           }
         ]
+      },
+      "model_specs": {
+        "deployed_backbone": "MobileNetV3-Small CNN (13 Conv/SE blocks, 0 Transformer layers) \u00b7 Fallback: EfficientNet-B0 (not needed yet)",
+        "offline_transformers": "Generators: Z-Image-Turbo & FLUX.2-klein-4B (Diffusion Transformers) \u00b7 Labelers: Gemma-4-26B-A4B-it & Qwen3.5-35B-A3B (MoE Vision Transformers)",
+        "input_and_feature_width": "Input: 512\u00d7512 \u2192 224\u00d7224\u00d73 full-frame (bilinear antialias, no crop, gray pad [128,128,128]) \u00b7 Pooled vector width: 576 floats (1,280 for Stage D)",
+        "param_counts": "Baseline A: 2,542,856 (0 trained) \u00b7 Codex B200: 927,585 total (only 577 trained!) \u00b7 Stage C (coded): 57,025 trainable",
+        "training_and_latency": "MEASURED! B200 head fit: 0.020 sec (CPU) \u00b7 Cold feature extract (200 imgs): 3.52s \u00b7 Cached repeat: 0.063s \u00b7 Inference: 3.23 ms median / 3.56 ms p95 (batch=1) \u00b7 Peak RAM: 440 MB",
+        "data_used_for_model": "MEASURED! Trained on 200 Z-Image-Turbo synthetic photos (20/group) \u00b7 Calibrated threshold (0.50) on 100 Z-Image tune photos \u00b7 Tested on 100 FLUX.2-klein-4B pilot photos (0 real photos in training)",
+        "checkpoint_format": "Full PyTorch state_dict .pt files (A.pt = 10.29 MB, B200.pt = 3.83 MB) with StandardScaler folded directly into nn.Linear(576, 1) + SHA-256 verified on load",
+        "stage_c_choices": "Unfreezes features[-1] (56,448 params) + classifier (577), freezes BN via net.eval(), AdamW (3e-5/3e-4), batch 64, 3 epochs \u00b7 NOTE: NO training flip/jitter augmentation in Codex fine_tune()!",
+        "compute_and_precision": "CPU-pinned (torch+cpu, torch.set_num_threads(4), threadpool_limits(1) for sklearn LBFGS, alpha=1.0) \u00b7 Deterministic seed 731904"
       }
     },
     {
@@ -368,7 +379,18 @@ window.DASHBOARD_DATA = {
         "real_source": "Custom Wikimedia Commons harvester (1,013 real photos downloaded + 942 Claude & 451 Qwen blind reviews already completed!)",
         "hardest_category_drama": "P3 (butterflied/split lengthwise hot dogs) got rejected 25 out of 25 times in batch 1 for 'form_not_as_grouped' \u2014 image AIs kept drawing whole hot dogs instead of split ones!"
       },
-      "pilot_breakdown": null
+      "pilot_breakdown": null,
+      "model_specs": {
+        "deployed_backbone": "MobileNetV3-Small CNN (13 Conv/SE blocks, 0 Transformer layers) \u00b7 Fallback: EfficientNet-B0 (coded & ready)",
+        "offline_transformers": "Generators: Z-Image-Turbo & Qwen-Image-2.1-Turbo (1024px DiT Transformers) \u00b7 Labelers: Claude Sonnet & Ollama Qwen3.8 27B (Vision Transformers)",
+        "input_and_feature_width": "Input: 512\u00d7512 \u2192 224\u00d7224\u00d73 full-frame (F.interpolate bilinear antialias, align_corners=False, ImageNet-mean pad [124,116,104]) \u00b7 Pooled vector width: 576 floats (1,280 for Stage D)",
+        "param_counts": "Coded (0 trained yet): Baseline A = 2,542,856 \u00b7 B200/800/2000 = 927,585 total (577 trained) \u00b7 Stage C = 57,025 trainable \u00b7 Stage D = 4,008,829 (1,281 trained)",
+        "training_and_latency": "Not measured yet (0 .pt checkpoints saved). Uses batched feature extraction (batch=32) with auto CUDA/CPU detection + single .npz feature store.",
+        "data_used_for_model": "In progress: 1,204 synthetic PNGs generated (Z-Image train + Qwen-Image tune/select/pilot), 1,164 Claude + 667 Qwen synthetic labels, plus 1,013 real Commons photos undergoing dual review (942+451)!",
+        "checkpoint_format": "Ultra-compact! Linear stages save ONLY tiny .npz weight vectors (just 577 numbers, ~4 KB!) + Stage C saves delta-only C.pt (only last_block + head, not the frozen backbone!)",
+        "stage_c_choices": "Unfreezes features[-1] (56,448 params) + head (577), freezes BN via model.eval(), AdamW (3e-5/3e-4), batch 64, 3 epochs \u00b7 INCLUDES 50% horizontal flip + PIL brightness jitter (0.9\u20131.1) & prefers earlier epoch on ties!",
+        "compute_and_precision": "Auto CUDA if available else CPU \u00b7 Single consolidated FeatureStore .npz cache \u00b7 sklearn LBFGS (C=1.0, max_iter=500, scaler folded) \u00b7 Seed 20261214"
+      }
     },
     {
       "id": "agy",
@@ -474,7 +496,18 @@ window.DASHBOARD_DATA = {
         "real_source": "Massive Wikimedia Commons harvester (2,283 raw real photos across expanded categories + P3/P4 supplement script!)",
         "hardest_category_drama": "Plot twist flipped! Gemini completely cured the 8B hard-negative collapse (N1\u2013N5 all 100% full!), leaving only P2 bunless franks (4/20) & P3 split franks (4/20) needing a prompt tweak."
       },
-      "pilot_breakdown": null
+      "pilot_breakdown": null,
+      "model_specs": {
+        "deployed_backbone": "MobileNetV3-Small CNN (13 Conv/SE blocks, 0 Transformer layers) \u00b7 Fallback: EfficientNet-B0 (coded & ready)",
+        "offline_transformers": "Generator: FLUX.2-klein-4B (Diffusion Transformer on OpenBench GPUs) \u00b7 Labelers: Upgraded from 8B VLMs to frontier Gemini Flash & Gemini Pro (Vision Transformers)",
+        "input_and_feature_width": "Input: 512\u00d7512 \u2192 224\u00d7224\u00d73 full-frame (TF.resize bilinear antialias, no crop, gray pad [128,128,128]) \u00b7 Pooled vector width: 576 floats (1,280 for Stage D)",
+        "param_counts": "Coded (0 trained yet): Baseline A = 2,542,856 \u00b7 B200/800/2000 = 927,585 total (577 trained) \u00b7 Stage C = 57,025 trainable \u00b7 Stage D = 4,008,829 (1,281 trained)",
+        "training_and_latency": "Not measured yet (0 checkpoints saved; 156/200 B200 manifest ready). Tracks fit_elapsed_s, cold_extract_s, cached_load_s & tracemalloc peak MB.",
+        "data_used_for_model": "In progress: 270 FLUX.2-klein-4B images -> 175 accepted (N1\u2013N5 100% full, refilling last 44 P2\u2013P5) for synthetic training + 2,283 real Wikimedia Commons photos queued for tune/select/exam!",
+        "checkpoint_format": "Human-readable JSON linear heads (B200_head.json with 576 folded weights + bias) with an explicit numerical assert (max_logit_diff <= 1e-5) verifying scaler folding!",
+        "stage_c_choices": "Unfreezes features[-1] (56,448 params) + head (577), overrides .train() to freeze every nn.BatchNorm2d individually, AdamW (3e-5/3e-4), dynamic power-of-2 batch <=64 \u00b7 INCLUDES 50% horizontal flip + ColorJitter(brightness=0.12, contrast=0.12)!",
+        "compute_and_precision": "CPU feature extraction + sklearn LBFGS (auto-detects alpha vs C for sklearn version compatibility, max_iter=500, float64 standardization) \u00b7 Seed 20261213"
+      }
     }
   ],
   "history": [
@@ -865,6 +898,22 @@ window.DASHBOARD_DATA = {
     {
       "term": "Cross-Generator Pilot",
       "plain": "Training on images from AI #1 (like Z-Image-Turbo) and testing on images from AI #2 (like FLUX.2). This proves the classifier learned what a hot dog looks like, not just one AI's art style."
+    },
+    {
+      "term": "CNN vs Transformer Layers",
+      "plain": "CNNs (like MobileNetV3) slide tiny visual pattern filters across pixels \u2014 super fast and tiny! Transformers compare every patch to every other patch using self-attention \u2014 super smart, but huge. Here, huge Transformers build the dataset offline so a tiny CNN can run in 3ms on a laptop!"
+    },
+    {
+      "term": "Pooled Feature Width (576 vs 1,280)",
+      "plain": "After the CNN looks at a 224\u00d7224 image, it squishes everything it saw into one list of summary numbers (576 clues for MobileNetV3-Small, 1,280 clues for EfficientNet-B0). The tiny linear head just weighs those clues!"
+    },
+    {
+      "term": "Scaler Folding",
+      "plain": "Normally you subtract the average and divide by the spread before feeding clues to logistic regression. Folding bakes that math right into the 576 weights + 1 bias so the saved model needs ZERO extra preprocessing step!"
+    },
+    {
+      "term": "Frozen BatchNorm Stats",
+      "plain": "BatchNorm tracks average brightness/activations inside a neural net. When fine-tuning on a small dataset (Stage C), freezing those running stats stops the model from forgetting everything it learned on ImageNet!"
     }
   ],
   "agent_turns": {
@@ -1136,6 +1185,52 @@ window.DASHBOARD_DATA = {
         "kind": "star",
         "label": "Hard Negatives Cured! 175 Accepted (.70)",
         "detail": "Gemini Flash+Pro audit accepted 175/234 images \u2014 100% filling ALL 5 hard-negative groups (N1\u2013N5) for .70! Just edited prompts.py to refill the last 44 P2\u2013P5 hot dogs."
+      }
+    ]
+  },
+  "model_architecture_explainer": {
+    "headline": "Wait \u2014 Are There Transformer Layers Inside These Hot Dog Models?",
+    "cnn_vs_transformer": "NO! The deployed Hot Dog classifier uses ZERO Transformer layers \u2014 it is a tiny 13-block Convolutional Neural Network (MobileNetV3-Small CNN, with Squeeze-and-Excitation channel attention instead of self-attention) so it fits in ~3.8 MB and predicts a photo in ~3.2 milliseconds on a normal laptop CPU! Giant Transformer models are ONLY used offline during dataset creation (DiT diffusion generators like Z-Image / FLUX.2 / Qwen-Image, and Vision-Language Transformers like Gemma-4, Qwen3.5/3.8, Claude Sonnet, and Gemini Flash/Pro). In ML, teaching a tiny fast CNN using giant offline Transformers is called Teacher-Student Distillation!",
+    "ladder": [
+      {
+        "stage": "Stage A \u00b7 Baseline",
+        "arch": "MobileNetV3-Small (Full ImageNet-1K V1)",
+        "layers": "13 CNN blocks (0 Transformer layers) + 1,000-class MLP head (uses class #934 hotdog)",
+        "input_width": "512\u00d7512 canvas \u2192 224\u00d7224\u00d73 full-frame resize",
+        "feature_width": "576 pooled features \u2192 1,000 logits",
+        "total_params": "2,542,856",
+        "trained_params": "0 (zero weight updates!)",
+        "plain": "Out-of-the-box pretrained AI. Great on classic hot-dogs-in-buns, terrible on bunless/chopped franks!"
+      },
+      {
+        "stage": "Stages B200 / B800 / B2000",
+        "arch": "Trimmed MobileNetV3-Small + Linear Head",
+        "layers": "13 FROZEN CNN blocks + 1 single Linear(576 \u2192 1) binary layer (scaler folded in!)",
+        "input_width": "512\u00d7512 canvas \u2192 224\u00d7224\u00d73 full-frame resize",
+        "feature_width": "576 pooled features \u2192 1 score",
+        "total_params": "927,585 (64% smaller than A!)",
+        "trained_params": "577 (576 weights + 1 bias)",
+        "plain": "Throws away the bulky 1,000-class ending and fits ONE fast L2 logistic regression equation on 200, 800, or 2,000 synthetic photos!"
+      },
+      {
+        "stage": "Stage C \u00b7 Short Fine-Tune",
+        "arch": "Trimmed MobileNetV3-Small (Last Block Unfrozen)",
+        "layers": "12 frozen CNN blocks + UNFROZEN features[-1] (Conv2dNormActivation, 56,448 params) + Linear(576 \u2192 1); BatchNorm stats frozen!",
+        "input_width": "512\u00d7512 canvas \u2192 224\u00d7224\u00d73 full-frame resize",
+        "feature_width": "576 pooled features \u2192 1 score",
+        "total_params": "927,585",
+        "trained_params": "57,025 (6.1% of network)",
+        "plain": "Lets the final visual layer adapt slightly to hot dog textures for at most 3 epochs with AdamW (3e-5 block, 3e-4 head)."
+      },
+      {
+        "stage": "Stage D \u00b7 Fallback Backbone",
+        "arch": "Trimmed EfficientNet-B0 + Linear Head",
+        "layers": "9 frozen MBConv CNN stages (0 Transformer layers) + 1 Linear(1,280 \u2192 1) binary layer",
+        "input_width": "512\u00d7512 canvas \u2192 224\u00d7224\u00d73 full-frame resize",
+        "feature_width": "1,280 pooled features \u2192 1 score",
+        "total_params": "4,008,829 (down from 5,288,548)",
+        "trained_params": "1,281 (1,280 weights + 1 bias)",
+        "plain": "Only tried if MobileNetV3 fails selection \u2014 4.3\u00d7 larger backbone with wider 1,280-number feature vectors."
       }
     ]
   }

@@ -89,9 +89,66 @@
         val: (c) => `<strong>$${Number(c.metrics.spend_usd).toFixed(2)}</strong><div class="sub-line">${esc(c.compare_extras?.spend_note || "")}</div>`,
       },
 
-      // --- SECTION 2: DATA CHOICES ---
+      // --- SECTION 2: MODEL ARCHITECTURE, LAYERS, PARAMS & TRAINING ---
       {
-        section: "🍕 Part 2: Data Choices (How They Make, Label & Hunt Photos)",
+        section: "🧠 Part 2: Model Architecture, Parameters, Layers & Training Time",
+        cat: "models",
+        title: "Deployed Classifier & CNN vs Transformer Layers",
+        plain: "Are there Transformer layers inside the hot dog spotter? NO — it's a fast 13-block CNN (MobileNetV3-Small, 0 Transformer layers)!",
+        val: (c) => esc(c.model_specs?.deployed_backbone || "MobileNetV3-Small CNN (0 Transformer layers)"),
+      },
+      {
+        cat: "models",
+        title: "Offline Teacher Transformers (Data Creation)",
+        plain: "Giant Transformer models ONLY run offline to generate fake photos (DiTs) and blind-label them (VLMs) — teacher-student distillation!",
+        val: (c) => esc(c.model_specs?.offline_transformers || ""),
+      },
+      {
+        cat: "models",
+        title: "Input Width, Internal Resize & Feature Vector Width",
+        plain: "Source canvas width (512×512), internal network input (224×224×3 full frame, no crop), padding RGB, and pooled clue vector width (576 vs 1,280).",
+        val: (c) => esc(c.model_specs?.input_and_feature_width || ""),
+      },
+      {
+        cat: "models",
+        title: "Parameter Count (Full vs Trimmed vs Trained)",
+        plain: "Exact count of adjustable math weights across Baseline A (2.54M), trimmed B (927,585 total / 577 trained), Stage C (57,025 trained), and Stage D (4.01M / 1,281 trained).",
+        val: (c) => esc(c.model_specs?.param_counts || ""),
+      },
+      {
+        cat: "models",
+        title: "Measured Training Time, Speed & CPU Latency",
+        plain: "How fast the head trained, feature extraction time, single-photo prediction speed (ms), and peak RAM usage.",
+        val: (c) => esc(c.model_specs?.training_and_latency || ""),
+      },
+      {
+        cat: "models",
+        title: "Exact Data Used to Train & Test Model",
+        plain: "Exactly how many fake vs real photos went into training, threshold tuning, and pilot/exam scoring.",
+        val: (c) => esc(c.model_specs?.data_used_for_model || ""),
+      },
+      {
+        cat: "models",
+        title: "Checkpoint Format & Folded Scaler Math",
+        plain: "How each agent saves its trained model (.pt full state_dict vs tiny .npz weights vs human-readable JSON!).",
+        val: (c) => esc(c.model_specs?.checkpoint_format || ""),
+      },
+      {
+        cat: "models",
+        title: "Stage-C Unfrozen Layer & Augmentation Choices",
+        plain: "When fine-tuning block features[-1] (56,448 params) + head, notice the real difference: Codex uses NO flips/jitter, while Claude & AGY add flips + brightness/contrast jitter!",
+        val: (c) => esc(c.model_specs?.stage_c_choices || ""),
+      },
+      {
+        cat: "models",
+        title: "Compute, Precision & Reproducibility Flags",
+        plain: "CPU vs CUDA auto-detect, thread caps, sklearn LBFGS regularization flags, and random seed.",
+        val: (c) => esc(c.model_specs?.compute_and_precision || ""),
+      },
+
+      // --- SECTION 3: DATA CHOICES ---
+      {
+        section: "🍕 Part 3: Data Choices (How They Make, Label & Hunt Photos)",
         cat: "data",
         title: "Fake ('Synthetic') Image AIs",
         plain: "Which image-generating AIs they chose to draw fake training pictures of hot dogs, bratwursts, carrot dogs, and empty buns.",
@@ -128,9 +185,9 @@
         val: (c) => `<div class="cell-drama">${esc(c.data_choices.hardest_category_drama)}</div>`,
       },
 
-      // --- SECTION 3: TECHNICAL CHOICES ---
+      // --- SECTION 4: TECHNICAL CHOICES ---
       {
-        section: "⚙️ Part 3: Technical Choices (Code, Servers, Math & Speed)",
+        section: "⚙️ Part 4: Technical Choices (Code, Servers, Math & Speed)",
         cat: "tech",
         title: "Web App Engine (Browser Game)",
         plain: "What Python tool powers the local browser challenge where a human can guess Hot Dog vs Other.",
@@ -161,9 +218,9 @@
         val: (c) => `<strong>${esc(c.metrics.tests_status)}</strong><div class="sub-line">${esc(c.compare_extras?.anti_cheat || c.score_breakdown.plan_rigor.note)}</div>`,
       },
 
-      // --- SECTION 4: VIBE CHECK ---
+      // --- SECTION 5: VIBE CHECK ---
       {
-        section: "🎯 Part 4: The 15-Year-Old Verdict (Tricks, Strengths & Next Moves)",
+        section: "🎯 Part 5: The 15-Year-Old Verdict (Tricks, Strengths & Next Moves)",
         cat: "verdict",
         title: "Coolest Engineering Trick",
         plain: "The smartest move this agent pulled off that's genuinely worth learning if you're new to ML!",

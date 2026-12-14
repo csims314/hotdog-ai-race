@@ -282,6 +282,79 @@ h3 {
   color: #19458a;
 }
 
+.callout-purple {
+  background: #f5f2ff;
+  border: 1px solid #d7ccff;
+  color: #3b2288;
+}
+
+.ladder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.ladder-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--purple);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ladder-stage {
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--purple);
+}
+
+.ladder-arch {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.ladder-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.ladder-stats div {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.76rem;
+}
+
+.ladder-stats span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.ladder-layers {
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: #fff;
+  border-radius: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+}
+
+.ladder-plain {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 /* Mission */
 .mission-grid {
   display: grid;
@@ -1260,7 +1333,8 @@ h3 {
   .pilot-grid,
   .compare-3col,
   .two-col-section,
-  .glossary-grid {
+  .glossary-grid,
+  .ladder-grid {
     grid-template-columns: 1fr;
     gap: 12px;
   }

@@ -44,6 +44,7 @@
       <a href="#milestones" class="nav-chip">📊 Pipeline</a>
       <a href="#arena" class="nav-chip">⚖️ Fair Shared Test</a>
       <a href="#pilot" class="nav-chip">🧪 Self-Reported Scores</a>
+      <a href="#models-deepdive" class="nav-chip">🧠 Model Specs &amp; Layers</a>
       <a href="#compare" class="nav-chip">⚙️ Tech vs Data</a>
       <a href="#mission" class="nav-chip">🎯 The Mission</a>
       <a href="#glossary" class="nav-chip">📖 ML Dictionary</a>
@@ -202,6 +203,41 @@
         In ML, an overall percentage can hide silly blind spots (like only spotting hot dogs when there's a bun!). That's why the exam tests <strong>10 separate categories</strong> — from plain bunless franks to bratwurst disguised in a hot dog bun.
       </p>
       <div id="pilot-container" class="pilot-grid"></div>
+    </section>
+
+    <!-- Model Architecture, Parameters, Layers & Training Deep-Dive -->
+    <section id="models-deepdive" class="stack-section">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">UNDER THE HOOD · PARAMS, INPUT WIDTH, LAYERS &amp; TRAINING TIME</span>
+            <h2>🧠 Model Architecture &amp; Training Specs Comparison</h2>
+          </div>
+        </div>
+
+        <div class="callout callout-purple" style="margin-bottom:16px;">
+          <strong id="cnn-vs-tx-title">Wait — Are There Transformer Layers Inside These Hot Dog Models?</strong>
+          <p id="cnn-vs-tx-body" style="margin:6px 0 0;"></p>
+        </div>
+
+        <h3 style="margin-bottom:10px;">🪜 The 4-Stage Model Ladder (Exact Parameter Counts &amp; Widths)</h3>
+        <div id="model-ladder-grid" class="ladder-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">EVERY AGENT'S EXACT MODEL CODE · COMPARED SIDE BY SIDE</span>
+            <h2>🔬 Agent-by-Agent Model Specs (Params, Widths, Layers, Time &amp; Data Used)</h2>
+          </div>
+        </div>
+        <div class="table-wrap big-table-wrap">
+          <table class="big-compare-table" id="model-specs-table">
+            <thead id="model-specs-thead"></thead>
+            <tbody id="model-specs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- Technical Choices & Data Choices Comparison -->

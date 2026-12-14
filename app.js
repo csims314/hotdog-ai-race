@@ -69,6 +69,7 @@
     renderMilestones(data);
     renderArena(data);
     renderPilot(data);
+    renderModelDeepDive(data);
     renderCompare(data);
     renderChart(data, activeChartMetric);
     renderTurnChart(data, activeTurnAgent);
@@ -306,6 +307,92 @@
           <div class="group-bars">${barsHtml}</div>
         </div>`;
       })
+      .join("");
+  }
+
+  function renderModelDeepDive(data) {
+    const ex = data.model_architecture_explainer;
+    if (ex) {
+      const tEl = document.getElementById("cnn-vs-tx-title");
+      const bEl = document.getElementById("cnn-vs-tx-body");
+      if (tEl) tEl.textContent = ex.headline;
+      if (bEl) bEl.textContent = ex.cnn_vs_transformer;
+
+      const ladderEl = document.getElementById("model-ladder-grid");
+      if (ladderEl) {
+        ladderEl.innerHTML = ex.ladder
+          .map(
+            (st) => `
+          <div class="ladder-card">
+            <div class="ladder-stage">${esc(st.stage)}</div>
+            <div class="ladder-arch">${esc(st.arch)}</div>
+            <div class="ladder-stats">
+              <div><span>Total Params</span><strong>${esc(st.total_params)}</strong></div>
+              <div><span>Trained Params</span><strong style="color:var(--green)">${esc(st.trained_params)}</strong></div>
+              <div><span>Input Width</span><strong>${esc(st.input_width)}</strong></div>
+              <div><span>Feature Width</span><strong>${esc(st.feature_width)}</strong></div>
+            </div>
+            <div class="ladder-layers"><strong>Layers:</strong> ${esc(st.layers)}</div>
+            <div class="ladder-plain">${esc(st.plain)}</div>
+          </div>`
+          )
+          .join("");
+      }
+    }
+
+    const thead = document.getElementById("model-specs-thead");
+    const tbody = document.getElementById("model-specs-tbody");
+    if (!thead || !tbody) return;
+
+    const sorted = [...data.competitors].sort((a, b) => a.rank - b.rank);
+    const medals = { 1: "🥇 #1", 2: "🥈 #2", 3: "🥉 #3" };
+
+    thead.innerHTML = `
+      <tr>
+        <th class="col-topic">Model Specification <span class="th-sub">(Plain-English Meaning)</span></th>
+        ${sorted
+          .map(
+            (c) => `
+          <th class="col-agent" style="border-top:5px solid ${esc(c.color)}">
+            <div class="th-medal">${medals[c.rank] || "#" + c.rank}</div>
+            <div class="th-name" style="color:${esc(c.color)}">${esc(c.name)}</div>
+            <div class="th-folder">${esc(c.metrics.model_built_label)}</div>
+          </th>`
+          )
+          .join("")}
+      </tr>`;
+
+    const specRows = [
+      ["Deployed Architecture & Layers", "Is it a CNN or a Transformer? How many blocks/layers actually run when spotting a hot dog?", "deployed_backbone"],
+      ["Offline Teacher Transformers", "Giant Transformer AIs used offline to draw & blind-label fake photos (never run in the deployed app!).", "offline_transformers"],
+      ["Input Width, Resize & Feature Width", "Exact pixel width entering the model (512→224), padding RGB, and pooled clue vector width (576 vs 1,280).", "input_and_feature_width"],
+      ["Parameter Counts (Total vs Trained)", "How many adjustable 'knobs' exist in the full model, trimmed model, and how many actually got trained.", "param_counts"],
+      ["Training Time, Speed & Latency", "Measured training seconds, feature extraction speed, single-image CPU latency (ms), and peak RAM.", "training_and_latency"],
+      ["Exact Data Used by the Model", "How many fake vs real photos trained, calibrated, and tested this agent's model.", "data_used_for_model"],
+      ["Checkpoint Format & Scaler Math", "How the trained weights are saved to disk (.pt vs .npz vs .json) and whether standardization is folded in.", "checkpoint_format"],
+      ["Stage-C Unfrozen Layers & Augmentations", "Which CNN block gets unfrozen for fine-tuning, how BatchNorm is frozen, and whether flips/jitter are used!", "stage_c_choices"],
+      ["Compute, Precision & Determinism", "CPU vs CUDA, thread limits, LBFGS solver flags, and random seed for reproducible results.", "compute_and_precision"],
+    ];
+
+    tbody.innerHTML = specRows
+      .map(
+        ([title, plain, key]) => `
+      <tr>
+        <td class="topic-cell">
+          <div class="topic-title">${esc(title)}</div>
+          <div class="topic-plain">${esc(plain)}</div>
+        </td>
+        ${sorted
+          .map(
+            (c) => `
+          <td class="agent-cell" style="--agent-col:${esc(c.color)}">
+            <div class="mobile-agent-tag" style="color:${esc(c.color)}">${medals[c.rank] || "#" + c.rank} ${esc(c.name)}</div>
+            ${esc((c.model_specs && c.model_specs[key]) || "Not recorded yet")}
+          </td>`
+          )
+          .join("")}
+      </tr>`
+      )
       .join("");
   }
 
