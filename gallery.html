@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pass &amp; Fail Photos · Hot Dog AI Arena</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🖼️</div>
+        <div>
+          <h1>Arena Pass &amp; Fail Photos</h1>
+          <p class="subtitle">See every single photo each AI got right or wrong on ARENA-REAL-100-v2</p>
+        </div>
+      </div>
+
+      <div class="live-controls">
+        <div class="pill meta-pill">
+          <span class="pulse-dot"></span>
+          <span id="gal-updated">ARENA-REAL-100-v2 · 100 Photos</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="section-nav container" aria-label="Pages">
+      <a href="index.html" class="nav-chip">⚖️ Arena Scoreboard</a>
+      <a href="gallery.html" class="nav-chip nav-chip-active">🖼️ Pass / Fail Photos</a>
+      <a href="compare.html" class="nav-chip">📋 30-Row Comparison</a>
+      <a href="details.html" class="nav-chip">🔬 Deep Dive</a>
+    </nav>
+  </header>
+
+  <main class="container main-stack">
+    <section class="card gallery-controls-card">
+      <div class="gal-row-head">
+        <span class="eyebrow">1. PICK A MODEL</span>
+      </div>
+      <div id="gal-model-tabs" class="gal-pill-row"></div>
+
+      <div id="gal-model-banner" class="gal-model-banner"></div>
+
+      <div class="gal-filter-bar">
+        <div class="gal-filter-group">
+          <span class="eyebrow">2. SHOW</span>
+          <div id="gal-status-tabs" class="gal-pill-row"></div>
+        </div>
+        <div class="gal-filter-group">
+          <span class="eyebrow">3. PHOTO GROUP</span>
+          <div id="gal-group-tabs" class="gal-pill-row gal-group-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head" style="margin-bottom:12px;">
+        <div>
+          <h2 id="gal-grid-title">Loading photos...</h2>
+          <p id="gal-grid-sub" class="muted-sub">Tap any photo to compare all 5 models side-by-side.</p>
+        </div>
+      </div>
+      <div id="gal-grid" class="gal-grid"></div>
+    </section>
+  </main>
+
+  <div id="gal-modal" class="gal-modal hidden" role="dialog" aria-modal="true" aria-label="Photo details">
+    <div class="gal-modal-backdrop" id="gal-modal-bg"></div>
+    <div class="gal-modal-card">
+      <button type="button" class="gal-modal-close" id="gal-modal-close" aria-label="Close">✕</button>
+      <div id="gal-modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer container">
+    <p>All 100 Arena photos are open-licensed (Wikimedia Commons / Flickr CC). Zero overlap with any agent's training data. · <a href="index.html">Scoreboard</a> · <a href="compare.html">Comparison</a> · <a href="details.html">Deep Dive</a></p>
+  </footer>
+
+  <script src="arena_gallery_data.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

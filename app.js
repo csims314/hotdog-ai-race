@@ -117,24 +117,27 @@
       const c = byId[e.agent_id];
       const pct = e.arena_pct != null ? Number(e.arena_pct) : null;
       const delta = pct != null ? +(pct - basePct).toFixed(1) : null;
-      const spend = c ? `$${Number(c.metrics.spend_usd).toFixed(2)}` : "";
+      const spendVal = c ? Number(c.metrics.spend_usd) : 0;
+      const spend = spendVal > 0 ? `$0 billed (~$${spendVal.toFixed(2)} sub)` : `$0.00`;
       const trainTime = c ? c.metrics.training_time.split(" ")[0].replace(/s$/, "") + "s" : "";
       const shortModel = (e.checkpoint_label || "").replace(/^[^·]+·\s*/, "");
       return {
         rowType: "agent",
+        galId: e.agent_id,
         name: e.agent_name,
         model: shortModel,
         pct,
         delta,
         color: c ? c.color : "#3a86ff",
         note: e.status_note,
-        meta: `${trainTime} train · ${spend} spent`,
+        meta: `${trainTime} train · ${spend}`,
       };
     });
 
     if (frontier && frontier.accuracy_pct != null) {
       rows.push({
         rowType: "frontier",
+        galId: "frontier",
         name: "Frontier AI Ceiling (Gemini 4 Neon · Blind)",
         model: "Giant multimodal cloud AI · 100% blind, full 512px",
         pct: Number(frontier.accuracy_pct),
@@ -147,6 +150,7 @@
 
     rows.push({
       rowType: "baseline",
+      galId: "baseline_a",
       name: "Stock Baseline A (Floor)",
       model: "Pretrained MobileNetV3 (0 training)",
       pct: basePct,
@@ -165,6 +169,8 @@
       .map((r) => {
         const prefix = r.rowType === "frontier" ? "🧠" : r.rowType === "baseline" ? "📏" : medals[++agentRank] || "";
         const scoreTxt = r.pct != null ? `${r.pct}%` : "Pending";
+        const nPass = r.pct != null ? Math.round(r.pct) : null;
+        const nFail = nPass != null ? 100 - nPass : null;
         const deltaTxt =
           r.rowType === "baseline"
             ? "floor"
@@ -176,6 +182,13 @@
             ? `+${r.delta} pts vs A`
             : `${r.delta} pts vs A`;
         const isRef = r.rowType !== "agent";
+        const pfLinks =
+          r.galId && nPass != null
+            ? `<span class="sb-links">
+                <a class="sb-pf-link sb-pf-pass" href="gallery.html?model=${esc(r.galId)}&amp;filter=pass">✅ Pass (${nPass})</a>
+                <a class="sb-pf-link sb-pf-fail" href="gallery.html?model=${esc(r.galId)}&amp;filter=fail">❌ Fail (${nFail})</a>
+              </span>`
+            : "";
         return `
         <div class="sb-row ${isRef ? "sb-baseline" : ""}" style="--row-col:${esc(r.color)}">
           <div class="sb-top">
@@ -194,7 +207,7 @@
           </div>
           <div class="sb-note">
             <span>${esc(r.note)}</span>
-            <strong>${esc(r.meta)}</strong>
+            <span class="sb-links">${pfLinks}<strong>${esc(r.meta)}</strong></span>
           </div>
         </div>`;
       })
