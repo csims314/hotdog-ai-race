@@ -315,8 +315,10 @@
     if (ex) {
       const tEl = document.getElementById("cnn-vs-tx-title");
       const bEl = document.getElementById("cnn-vs-tx-body");
+      const blEl = document.getElementById("model-bottom-line");
       if (tEl) tEl.textContent = ex.headline;
       if (bEl) bEl.textContent = ex.cnn_vs_transformer;
+      if (blEl) blEl.textContent = ex.bottom_line || "";
 
       const ladderEl = document.getElementById("model-ladder-grid");
       if (ladderEl) {
@@ -327,10 +329,10 @@
             <div class="ladder-stage">${esc(st.stage)}</div>
             <div class="ladder-arch">${esc(st.arch)}</div>
             <div class="ladder-stats">
-              <div><span>Total Params</span><strong>${esc(st.total_params)}</strong></div>
-              <div><span>Trained Params</span><strong style="color:var(--green)">${esc(st.trained_params)}</strong></div>
-              <div><span>Input Width</span><strong>${esc(st.input_width)}</strong></div>
-              <div><span>Feature Width</span><strong>${esc(st.feature_width)}</strong></div>
+              <div><span>Brain Size</span><strong>${esc(st.total_params)}</strong></div>
+              <div><span>Trained Knobs</span><strong style="color:var(--green)">${esc(st.trained_params)}</strong></div>
+              <div><span>Photo Size</span><strong>${esc(st.input_width)}</strong></div>
+              <div><span>Visual Clues</span><strong>${esc(st.feature_width)}</strong></div>
             </div>
             <div class="ladder-layers"><strong>Layers:</strong> ${esc(st.layers)}</div>
             <div class="ladder-plain">${esc(st.plain)}</div>
@@ -349,7 +351,7 @@
 
     thead.innerHTML = `
       <tr>
-        <th class="col-topic">Model Specification <span class="th-sub">(Plain-English Meaning)</span></th>
+        <th class="col-topic">What We're Comparing <span class="th-sub">(Plain-English Meaning)</span></th>
         ${sorted
           .map(
             (c) => `
@@ -363,15 +365,15 @@
       </tr>`;
 
     const specRows = [
-      ["Deployed Architecture & Layers", "Is it a CNN or a Transformer? How many blocks/layers actually run when spotting a hot dog?", "deployed_backbone"],
-      ["Offline Teacher Transformers", "Giant Transformer AIs used offline to draw & blind-label fake photos (never run in the deployed app!).", "offline_transformers"],
-      ["Input Width, Resize & Feature Width", "Exact pixel width entering the model (512→224), padding RGB, and pooled clue vector width (576 vs 1,280).", "input_and_feature_width"],
-      ["Parameter Counts (Total vs Trained)", "How many adjustable 'knobs' exist in the full model, trimmed model, and how many actually got trained.", "param_counts"],
-      ["Training Time, Speed & Latency", "Measured training seconds, feature extraction speed, single-image CPU latency (ms), and peak RAM.", "training_and_latency"],
-      ["Exact Data Used by the Model", "How many fake vs real photos trained, calibrated, and tested this agent's model.", "data_used_for_model"],
-      ["Checkpoint Format & Scaler Math", "How the trained weights are saved to disk (.pt vs .npz vs .json) and whether standardization is folded in.", "checkpoint_format"],
-      ["Stage-C Unfrozen Layers & Augmentations", "Which CNN block gets unfrozen for fine-tuning, how BatchNorm is frozen, and whether flips/jitter are used!", "stage_c_choices"],
-      ["Compute, Precision & Determinism", "CPU vs CUDA, thread limits, LBFGS solver flags, and random seed for reproducible results.", "compute_and_precision"],
+      ["1. What Kind of Brain? (CNN vs Transformer)", "Does the hot dog spotter use Transformer layers like ChatGPT, or a tiny fast photo-scanner CNN?", "deployed_backbone"],
+      ["2. Giant AI 'Teachers' (Offline Only)", "Which huge AI models draw and double-check the fake homework photos before training?", "offline_transformers"],
+      ["3. Photo Size, Borders & Visual Clues", "How big the image is entering the brain (512→224px), border padding color, and how many visual clues (576) it reads.", "input_and_feature_width"],
+      ["4. How Big Is the Brain? (Parameters)", "Total 'knobs' in the model vs how many knobs actually got trained (hint: only 577!).", "param_counts"],
+      ["5. Training Time & Guessing Speed", "How fast the model learns and how many milliseconds it takes to guess one photo.", "training_and_latency"],
+      ["6. What Data Went Into the Model?", "How many fake vs real photos trained, tuned, and tested this agent's model.", "data_used_for_model"],
+      ["7. How They Save the Brain", "Whether they save the whole 3.8 MB brain (.pt), just a tiny 4 KB cheat sheet (.npz), or readable text (.json).", "checkpoint_format"],
+      ["8. Extra-Study Practice Tricks (Stage C)", "If it needs 3 extra study rounds on the last eye layer, does it flip/brighten photos so the AI gets tougher?", "stage_c_choices"],
+      ["9. Laptop CPU vs GPU Setup", "Where the training runs and how they keep results 100% repeatable.", "compute_and_precision"],
     ];
 
     tbody.innerHTML = specRows
