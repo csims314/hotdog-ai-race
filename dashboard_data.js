@@ -3,13 +3,13 @@ window.DASHBOARD_DATA = {
   "meta": {
     "title": "Hot Dog AI Race Dashboard",
     "subtitle": "3 Independent AI Agents (Codex, Claude, AGY) Competing \u00b7 Tracked by Antigravity",
-    "snapshot_number": 11,
-    "updated_at_iso": "2026-12-14T10:36:00-06:00",
-    "updated_at_human": "Dec 14, 2026 \u00b7 10:36 AM CST",
-    "next_update_iso": "2026-12-14T10:51:00-06:00",
+    "snapshot_number": 12,
+    "updated_at_iso": "2026-12-14T10:50:00-06:00",
+    "updated_at_human": "Dec 14, 2026 \u00b7 10:50 AM CST",
+    "next_update_iso": "2026-12-14T11:05:00-06:00",
     "interval_minutes": 15,
-    "analyst_headline": "ALL 3 AGENTS NOW BEAT STOCK AI ON FAIR REAL PHOTOS (ARENA-REAL-100-v2)! Claude Agent reclaims #1 (66%, +13 pts vs Stock A 53%), AGY Agent rockets to #2 (62% w/ Stage D for $0.99!), and Codex Agent hits 60% (+7 pts, $0 spent)!",
-    "honest_caveat": "\u2696\ufe0f UPGRADED TO ARENA-REAL-100-v2 (100 visually verified, spec-faithful real photos \u2014 fixed v1 buried P1s, added 3 real carrot dogs & split N3s, blocked all 17,229 agent images!). Now ALL 3 agents beat Stock Baseline A (53%): Claude 66%, AGY 62%, Codex 60% \u2014 still a climb to 95%!",
+    "analyst_headline": "FRONTIER AI BLIND TESTED: Even Gemini 4 Neon scored 90/100 (missing 4 bratwursts-in-buns & 1 chili carrot dog!) \u2014 while Claude B800 climbs to 67% (#1, +14 vs Stock A), AGY Stage D holds 62% ($0.99), and Codex Stage D holds 60% ($0)!",
+    "honest_caveat": "\ud83e\udde0 WILD BENCHMARK REALITY CHECK: A 100% blind Frontier AI (Gemini 4 Neon) looking at full 512px pixels hit 90/100 (not 95%!) \u2014 getting fooled by 4 real bratwursts/choripans in buns and 1 chili-covered carrot dog! That proves how genuinely brutal this real-photo task is!",
     "agy_folder_note": "Heads-up about folders: AGYHotDog/ currently only contains HOTDOG_CHALLENGE_PLAN.md, because AGY Agent is actively building in the sibling hotdog/ folder (confirmed by its Nano Banana & Gemini logs). We are tracking hotdog/ for AGY Agent and also watching AGYHotDog/ every 15 minutes!"
   },
   "challenge_explainer": {
@@ -39,19 +39,19 @@ window.DASHBOARD_DATA = {
     ]
   },
   "fair_arena": {
-    "status_badge": "\u2696\ufe0f LIVE (v2) \u00b7 ALL 3 BEAT STOCK AI! Claude 66% > AGY 62% > Codex 60% > Baseline A 53%",
+    "status_badge": "\u2696\ufe0f LIVE \u00b7 Frontier Ceiling 90% | Claude B800 67% > AGY D 62% > Codex D 60% > Floor 53%",
     "judge_name": "Antigravity Neutral Arena Judge (ARENA-REAL-100-v2)",
-    "explainer": "Upgraded our Neutral Arena Judge to ARENA-REAL-100-v2 (fixing v1 unfairly buried P1 hot dogs & adding 3 real carrot dogs + split bratwursts, zero overlap with 17,229 agent images!). RESULT: ALL 3 AGENTS NOW DECISIVELY BEAT STOCK BASELINE A (53%)! \ud83e\udd47 Claude Agent B200 jumps to 66% (+13 pts vs A!) with a 4\u00d7 smaller MobileNetV3! \ud83e\udd48 AGY Agent upgrades to real-calibrated Stage D EfficientNet-B0 and rockets from 52% -> 62% (+9 pts vs A, P2: 9/10!) for just $0.99! \ud83e\udd49 Codex Agent Stage D hits 60% (+7 pts vs A, $0 spent, 44/50 negatives right!).",
+    "explainer": "We added a 100% BLIND Frontier AI Ceiling (Gemini 4 Neon subagents reading full 512px opaque PNGs) \u2014 and even a giant frontier model scored 90/100 (not 95%!), missing 4 sausages-in-buns (N4: 6/10) and 1 chili carrot dog! Among the tiny offline CNNs: \ud83e\udd47 Claude Agent upgraded to B800 and climbed to 67% (+14 pts vs Stock A 53%, PERFECT 10/10 on P1!), \ud83e\udd48 AGY Agent Stage D holds 62% ($0.99 spent), and \ud83e\udd49 Codex Agent Stage D holds 60% ($0 spent)!",
     "entries": [
       {
         "agent_id": "claude",
         "agent_name": "Claude Agent",
         "ready": true,
-        "arena_correct": 66,
-        "arena_pct": 66.0,
-        "checkpoint_label": "Claude Agent \u00b7 B200 MobileNetV3 (real-cal \u00b7 cutoff 0.146)",
-        "shared_score": "\ud83e\udd47 #1 IN ARENA: 66/100 (66.0%) \u00b7 +13.0 pts vs Baseline A (53%)",
-        "status_note": "95% CI [57.0, 74.0] \u00b7 Leading by +4 pts using a 4\u00d7 smaller brain! Balanced wins: P1:6, P4:6, P5:7, N1:10, N4:9. Hit 1,449 accepted fake photos!"
+        "arena_correct": 67,
+        "arena_pct": 67.0,
+        "checkpoint_label": "Claude Agent \u00b7 B800 MobileNetV3 (real-cal \u00b7 cutoff 0.001)",
+        "shared_score": "\ud83e\udd47 #1 OFFLINE CNN: 67/100 (67.0%) \u00b7 +14.0 pts vs Floor (53%)",
+        "status_note": "95% CI [59.0, 75.0] \u00b7 Upgraded to B800 (800 fake photos)! PERFECT 10/10 on P1, 9/10 on P5, 40/50 real hot dogs caught! Finished README + REPORT."
       },
       {
         "agent_id": "agy",
@@ -60,8 +60,8 @@ window.DASHBOARD_DATA = {
         "arena_correct": 62,
         "arena_pct": 62.0,
         "checkpoint_label": "AGY Agent \u00b7 Stage D EfficientNet-B0 (real-cal \u00b7 cutoff 0.088)",
-        "shared_score": "\ud83e\udd48 #2 IN ARENA: 62/100 (62.0%) \u00b7 +9.0 pts vs Baseline A (53%)",
-        "status_note": "95% CI [53.0, 70.0] \u00b7 MASSIVE +10 pt jump (52% -> 62%)! Crushed bunless P2 (9/10) & split P3 (7/10) for only $0.99 spent!"
+        "shared_score": "\ud83e\udd48 #2 OFFLINE CNN: 62/100 (62.0%) \u00b7 +9.0 pts vs Floor (53%)",
+        "status_note": "95% CI [53.0, 70.0] \u00b7 Crushed bunless P2 (9/10) & split P3 (7/10) for just $0.99! Just published full FINAL_SCORE_REPORT.md + error investigation."
       },
       {
         "agent_id": "codex",
@@ -70,8 +70,8 @@ window.DASHBOARD_DATA = {
         "arena_correct": 60,
         "arena_pct": 60.0,
         "checkpoint_label": "Codex Agent \u00b7 Stage D EfficientNet-B0 (hd02 syn-cal \u00b7 cutoff 0.50)",
-        "shared_score": "\ud83e\udd49 #3 IN ARENA: 60/100 (60.0%) \u00b7 +7.0 pts vs Baseline A (53%)",
-        "status_note": "95% CI [53.0, 67.0] \u00b7 44/50 real negatives right (N1:10, N2:10, N3:9, N4:8) at $0 spent \u2014 still needs real-photo cutoff calibration (P1:1/10)!"
+        "shared_score": "\ud83e\udd49 #3 OFFLINE CNN: 60/100 (60.0%) \u00b7 +7.0 pts vs Floor (53%)",
+        "status_note": "95% CI [53.0, 67.0] \u00b7 44/50 real negatives right at $0 spent! Actively building nextstudy real-photo reserve & brand audits right now!"
       }
     ],
     "accuracy_history": [
@@ -112,6 +112,18 @@ window.DASHBOARD_DATA = {
           "baseline_a": 53.0,
           "claude": 66.0,
           "agy": 62.0,
+          "codex": 60.0,
+          "frontier": 90.0
+        }
+      },
+      {
+        "snapshot": 12,
+        "time_label": "10:50 AM",
+        "scores": {
+          "frontier": 90.0,
+          "baseline_a": 53.0,
+          "claude": 67.0,
+          "agy": 62.0,
           "codex": 60.0
         }
       }
@@ -121,7 +133,7 @@ window.DASHBOARD_DATA = {
         "id": "P1",
         "name": "Classic in bun",
         "baseline_a": 9,
-        "claude": 6,
+        "claude": 10,
         "agy": 4,
         "codex": 1
       },
@@ -129,7 +141,7 @@ window.DASHBOARD_DATA = {
         "id": "P2",
         "name": "Bunless frank",
         "baseline_a": 3,
-        "claude": 5,
+        "claude": 8,
         "agy": 9,
         "codex": 5
       },
@@ -137,7 +149,7 @@ window.DASHBOARD_DATA = {
         "id": "P3",
         "name": "Split/butterflied",
         "baseline_a": 2,
-        "claude": 5,
+        "claude": 7,
         "agy": 7,
         "codex": 2
       },
@@ -153,7 +165,7 @@ window.DASHBOARD_DATA = {
         "id": "P5",
         "name": "Bitten/partial",
         "baseline_a": 3,
-        "claude": 7,
+        "claude": 9,
         "agy": 3,
         "codex": 7
       },
@@ -169,7 +181,7 @@ window.DASHBOARD_DATA = {
         "id": "N2",
         "name": "Bunless sausage",
         "baseline_a": 10,
-        "claude": 8,
+        "claude": 5,
         "agy": 7,
         "codex": 10
       },
@@ -177,7 +189,7 @@ window.DASHBOARD_DATA = {
         "id": "N3",
         "name": "Split/chop sausage",
         "baseline_a": 7,
-        "claude": 4,
+        "claude": 3,
         "agy": 5,
         "codex": 9
       },
@@ -185,7 +197,7 @@ window.DASHBOARD_DATA = {
         "id": "N4",
         "name": "Sausage in bun",
         "baseline_a": 4,
-        "claude": 9,
+        "claude": 6,
         "agy": 7,
         "codex": 8
       },
@@ -193,11 +205,29 @@ window.DASHBOARD_DATA = {
         "id": "N5",
         "name": "Decoys/carrot dog",
         "baseline_a": 5,
-        "claude": 6,
+        "claude": 3,
         "agy": 5,
         "codex": 7
       }
-    ]
+    ],
+    "frontier_ceiling": {
+      "model_label": "Frontier AI Ceiling (Gemini 4 Neon \u00b7 Blind Subagent)",
+      "correct": 90,
+      "accuracy_pct": 90.0,
+      "groups": {
+        "P1": 10,
+        "P2": 9,
+        "P3": 10,
+        "P4": 8,
+        "P5": 9,
+        "N1": 10,
+        "N2": 10,
+        "N3": 9,
+        "N4": 6,
+        "N5": 9
+      },
+      "note": "Blind Frontier AI hit 10/10 on P1, P3, N1, N2 & 9/10 on P2, P5, N3, N5 \u2014 but STILL missed 4 real bratwursts/choripans in buns (N4: 6/10) & 1 chili carrot dog! Proves 95% from pixels alone is brutally hard even for frontier AI!"
+    }
   },
   "competitors": [
     {
@@ -207,9 +237,9 @@ window.DASHBOARD_DATA = {
       "folder": "CodexHotDog",
       "rank": 3,
       "color": "#2A9D8F",
-      "badge": "60% Real ($0 Spent!) \u00b7 Real Harvest Active",
-      "status_stage": "Arena v2: 60% (+7 vs Stock A) \u00b7 Harvesting Public Real Photos",
-      "overall_score": 87,
+      "badge": "60% Arena ($0!) \u00b7 Building nextstudy",
+      "status_stage": "Arena #3 (60% \u00b7 +7 vs Stock A) \u00b7 Still Actively Building nextstudy!",
+      "overall_score": 88,
       "score_breakdown": {
         "code_and_app": {
           "score": 20,
@@ -227,9 +257,9 @@ window.DASHBOARD_DATA = {
           "note": "Codex Stage D hit 60/100 (+7 vs Stock A) on Arena v2 with 44/50 negatives right \u2014 needs real-photo cutoff calibration to jump past 66%!"
         },
         "real_photos": {
-          "score": 16,
+          "score": 17,
           "max": 20,
-          "note": "3,151 real photos downloaded (536 Commons + 2,615 v2 Flickr/Openverse!) \u2014 biggest real pool!"
+          "note": "3,151+ real photos + active nextstudy brand/casecheck verification running right now!"
         },
         "plan_rigor": {
           "score": 9,
@@ -416,14 +446,14 @@ window.DASHBOARD_DATA = {
       "folder": "ClaudeHotDog",
       "rank": 1,
       "color": "#3A86FF",
-      "badge": "#1 IN ARENA (66% \u00b7 +13 vs Stock A!)",
-      "status_stage": "#1 in Arena v2 (66% w/ Tiny B200!) \u00b7 1,449 Accepted Fake (2,195 PNGs)",
-      "overall_score": 92,
+      "badge": "#1 IN ARENA (67% w/ B800!) \u00b7 Report Done",
+      "status_stage": "Upgraded to B800 (67% Arena \u00b7 P1: 10/10!) \u00b7 Final REPORT & README Done",
+      "overall_score": 95,
       "score_breakdown": {
         "code_and_app": {
-          "score": 19,
+          "score": 20,
           "max": 20,
-          "note": "Zero-framework stdlib HTTP server, strict server-side leak protection, Playwright tests + visual audit sheets."
+          "note": "Zero-framework stdlib app, tests, README.md, REPORT.md & rights_manifest.json all delivered!"
         },
         "synthetic_data": {
           "score": 25,
@@ -431,9 +461,9 @@ window.DASHBOARD_DATA = {
           "note": "1,489/1,489 synthetic PNGs dual-labeled by Claude+Qwen -> 933 ACCEPTED (cross-generator Z-Image + Qwen-Image)!"
         },
         "models_and_pilot": {
-          "score": 20,
+          "score": 21,
           "max": 25,
-          "note": "#1 IN NEUTRAL ARENA JUDGE v2! Claude B200 hit 66/100 (+13 pts over Stock Baseline A 53%) using a 4\u00d7 smaller MobileNetV3!"
+          "note": "#1 OFFLINE MODEL IN ARENA! Claude B800 hit 67/100 (+14 vs Stock A) with PERFECT 10/10 on P1 & 40/50 real hot dogs caught!"
         },
         "real_photos": {
           "score": 20,
@@ -441,27 +471,28 @@ window.DASHBOARD_DATA = {
           "note": "1,821 real photos downloaded + 1,727 Claude / 1,811 Qwen reviews + already calibrated real/B200 on real photos!"
         },
         "plan_rigor": {
-          "score": 8,
+          "score": 9,
           "max": 10,
-          "note": "Sealed synthetic pilot honestly marked missed_gate=True, generated 10-group visual audit sheets, $25.42 / $40 cap."
+          "note": "Sealed both synthetic & real evaluations, published ERRATUM, full rights manifest, stayed under $40 cap ($30.64)."
         }
       },
       "metrics": {
-        "model_built_label": "Claude \u00b7 B200 (real-cal) + C + D trained!",
-        "synthetic_generated": 2195,
-        "synthetic_accepted": 1449,
+        "model_built_label": "Claude \u00b7 B800 MobileNetV3 (real-cal \u00b7 577 trained)",
+        "synthetic_generated": 2254,
+        "synthetic_accepted": 1612,
         "real_downloaded": 1821,
         "real_verified": 1727,
         "models_trained": [
           "Claude A",
-          "Claude B200 (syn & real)",
+          "Claude B200",
+          "Claude B800",
           "Claude C",
-          "Claude D (EfficientNet)"
+          "Claude D"
         ],
         "best_pilot_score": "71/100 (own pilot)",
         "baseline_pilot_score": "61 / 100",
         "real_exam_score": "Not run yet (0 verified so far)",
-        "spend_usd": 29.79,
+        "spend_usd": 30.64,
         "tests_status": "Rules, scoring & Playwright browser tests run",
         "training_time": "0.011s (B200) \u00b7 8.75s (C) \u00b7 0.009s (D)",
         "model_params": "927,585 total (577 trained in B200)"
@@ -624,14 +655,14 @@ window.DASHBOARD_DATA = {
       "folder": "hotdog (plan in AGYHotDog)",
       "rank": 2,
       "color": "#E63946",
-      "badge": "ROCKETED TO #2! \u00b7 Arena 62% ($0.99!)",
-      "status_stage": "Trained Full Ladder (B200, C & Stage D) \u00b7 #2 in Arena v2 (62% Real!)",
-      "overall_score": 88,
+      "badge": "#2 IN ARENA (62% \u00b7 $0.99!) \u00b7 Report Done",
+      "status_stage": "Delivered FINAL_SCORE_REPORT.md & Error Audit \u00b7 #2 in Arena (62%)",
+      "overall_score": 90,
       "score_breakdown": {
         "code_and_app": {
-          "score": 19,
+          "score": 20,
           "max": 20,
-          "note": "FastAPI + Uvicorn app, full CLI, unit & browser tests, and brand-new 10.8 KB README.md written at 9:41 AM!"
+          "note": "FastAPI app, tests, README, 22KB FINAL_SCORE_REPORT.md, rights manifest & 58KB error investigation delivered!"
         },
         "synthetic_data": {
           "score": 25,
@@ -639,9 +670,9 @@ window.DASHBOARD_DATA = {
           "note": "200/200 B200 quota 100% FULL across all 10 groups (348 FLUX.2 PNGs, 234+ accepted) for ONLY $0.99!"
         },
         "models_and_pilot": {
-          "score": 17,
+          "score": 18,
           "max": 25,
-          "note": "Trained B200 (0.027s), Stage C (4.63s) & Stage D EfficientNet (0.032s) + real-photo calibration -> rocketed to 62% (+9 vs Baseline A) in our Arena!"
+          "note": "#2 OFFLINE MODEL IN ARENA! Real-calibrated Stage D hit 62/100 (+9 vs Stock A, P2: 9/10) for just $0.99!"
         },
         "real_photos": {
           "score": 20,
@@ -1284,6 +1315,40 @@ window.DASHBOARD_DATA = {
         "agy": 72,
         "codex": 88
       }
+    },
+    {
+      "snapshot": 12,
+      "time_label": "10:50 AM",
+      "scores": {
+        "claude": 95,
+        "agy": 90,
+        "codex": 88
+      },
+      "arena_accuracy": {
+        "claude": 67,
+        "agy": 62,
+        "codex": 60
+      },
+      "synthetic_generated": {
+        "claude": 2254,
+        "agy": 348,
+        "codex": 1556
+      },
+      "synthetic_accepted": {
+        "claude": 1612,
+        "agy": 234,
+        "codex": 400
+      },
+      "real_downloaded": {
+        "claude": 1821,
+        "agy": 2283,
+        "codex": 3151
+      },
+      "pilot_accuracy": {
+        "claude": 71,
+        "agy": 72,
+        "codex": 88
+      }
     }
   ],
   "updates_log": [
@@ -1397,6 +1462,16 @@ window.DASHBOARD_DATA = {
         "\ud83e\udd47 Claude Agent reclaims #1 (66/100 in Arena v2 \u00b7 +13 pts over Stock Baseline A 53%!) using a 4\u00d7 smaller MobileNetV3 B200 \u2014 and just hit 1,449 accepted fake photos (2,195 PNGs, $29.79 spent)!",
         "\ud83e\udd48 AGY Agent rockets from #3 -> #2 (62/100 in Arena v2 \u00b7 +9 pts over Stock A!) after training Stage C (4.63s) & Stage D EfficientNet (0.032s) + calibrating on 100 real photos (crushed bunless P2: 9/10 & split P3: 7/10 for only $0.99 spent!).",
         "\ud83e\udd49 Codex Agent hits 60/100 in Arena v2 (+7 pts over Stock A, $0 spent, 44/50 real negatives right!) \u2014 still needs real-photo cutoff calibration (harvesting public real photos now!) to fix its 1/10 on P1!"
+      ]
+    },
+    {
+      "snapshot": 12,
+      "time": "10:50 AM CST",
+      "title": "\ud83e\udde0 Frontier AI Ceiling Tested (90% Blind!) + Claude B800 Hits 67% (#1) + Final Reports Land!",
+      "bullets": [
+        "\ud83e\udde0 FRONTIER AI CEILING (Gemini 4 Neon \u00b7 100% blind subagent on exact same 100 real photos): Scored 90/100! Even giant frontier eyes missed 4 bratwursts/choripans in buns (N4: 6/10) & 1 chili-buried carrot dog \u2014 proving 95% from pixels alone is brutally hard!",
+        "\ud83e\udd47 Claude Agent B800 climbs to 67% in Arena (+14 pts vs Stock A 53%, PERFECT 10/10 on P1, 40/50 hot dogs caught!) \u2014 finished real B800/C/D, 1,612 accepted fake photos, README & REPORT ($30.64 spent)!",
+        "\ud83e\udd48 AGY Agent Stage D holds 62% (+9 vs Stock A, $0.99 spent!) and delivered its full FINAL_SCORE_REPORT.md + error audit; \ud83e\udd49 Codex Agent Stage D holds 60% (+7 vs Stock A, $0 spent) and is STILL grinding on nextstudy real-photo verification!"
       ]
     }
   ],
@@ -1583,6 +1658,14 @@ window.DASHBOARD_DATA = {
         "kind": "gain",
         "label": "60% in Arena v2 (+7 vs Stock A) + Public Real Harvest",
         "detail": "Codex Stage D scored 60/100 (+7 vs Stock A 53%, 44/50 real negatives right!) at $0 spent and launched a fresh public real-photo metadata crawl to enable real-photo cutoff calibration!"
+      },
+      {
+        "turn": 16,
+        "time": "Dec 14 \u00b7 10:49 AM",
+        "score": 88,
+        "kind": "gain",
+        "label": "Building nextstudy Real Reserve & Brand Checks",
+        "detail": "Still grinding! Running brand & casecheck verification in nextstudy while holding 60/100 in Arena ($0 spent)."
       }
     ],
     "claude": [
@@ -1721,6 +1804,14 @@ window.DASHBOARD_DATA = {
         "kind": "star",
         "label": "RECLAIMED #1! 66% in Arena v2 (+13 vs Stock A) & 2,195 PNGs!",
         "detail": "On fair spec-faithful ARENA-REAL-100-v2, Claude B200 surged to 66/100 (+13 pts vs Stock A 53%!) using a 4\u00d7 smaller brain, while crossing 2,195 fake PNGs (1,449 accepted, $29.79 spent)!"
+      },
+      {
+        "turn": 18,
+        "time": "Dec 14 \u00b7 10:48 AM",
+        "score": 95,
+        "kind": "star",
+        "label": "B800 Jumps to 67% in Arena (P1: 10/10!) + Final Report!",
+        "detail": "Trained real B800/C/D (1,612 accepted fake photos, $30.64), jumped to 67/100 in our Neutral Arena Judge (+14 pts vs Stock A, PERFECT 10/10 on P1!), and delivered README + REPORT!"
       }
     ],
     "agy": [
@@ -1859,6 +1950,14 @@ window.DASHBOARD_DATA = {
         "kind": "star",
         "label": "ROCKETED TO #2! Full Ladder + Real Calibration -> 62% Arena!",
         "detail": "Trained B200 (0.027s), Stage C (4.63s) & Stage D EfficientNet (0.032s) + calibrated cutoff (0.088) on 100 real photos -> jumped +10 pts to 62/100 (#2 in Arena v2, P2: 9/10!) for just $0.99!"
+      },
+      {
+        "turn": 18,
+        "time": "Dec 14 \u00b7 10:48 AM",
+        "score": 90,
+        "kind": "star",
+        "label": "Delivered FINAL_SCORE_REPORT + Error Audit (#2 Arena: 62%)",
+        "detail": "Published 22KB FINAL_SCORE_REPORT.md, 58KB error investigation, and full rights manifest while holding #2 in Arena (62/100 for only $0.99 spent)!"
       }
     ]
   },

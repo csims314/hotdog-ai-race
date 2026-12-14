@@ -110,7 +110,8 @@
       (arena.accuracy_history && arena.accuracy_history.length
         ? arena.accuracy_history[arena.accuracy_history.length - 1].scores
         : {}) || {};
-    const basePct = latestScores.baseline_a != null ? Number(latestScores.baseline_a) : 55;
+    const basePct = latestScores.baseline_a != null ? Number(latestScores.baseline_a) : 53;
+    const frontier = arena.frontier_ceiling || null;
 
     const rows = (arena.entries || []).map((e) => {
       const c = byId[e.agent_id];
@@ -120,7 +121,7 @@
       const trainTime = c ? c.metrics.training_time.split(" ")[0].replace(/s$/, "") + "s" : "";
       const shortModel = (e.checkpoint_label || "").replace(/^[^·]+·\s*/, "");
       return {
-        isBaseline: false,
+        rowType: "agent",
         name: e.agent_name,
         model: shortModel,
         pct,
@@ -131,14 +132,27 @@
       };
     });
 
+    if (frontier && frontier.accuracy_pct != null) {
+      rows.push({
+        rowType: "frontier",
+        name: "Frontier AI Ceiling (Gemini 4 Neon · Blind)",
+        model: "Giant multimodal cloud AI · 100% blind, full 512px",
+        pct: Number(frontier.accuracy_pct),
+        delta: +(Number(frontier.accuracy_pct) - basePct).toFixed(1),
+        color: "#7b61ff",
+        note: frontier.note || "Upper visual ceiling on these exact 100 real photos!",
+        meta: "Blind subagent reference · NOT a tiny offline CNN",
+      });
+    }
+
     rows.push({
-      isBaseline: true,
-      name: "Stock Baseline A",
+      rowType: "baseline",
+      name: "Stock Baseline A (Floor)",
       model: "Pretrained MobileNetV3 (0 training)",
       pct: basePct,
       delta: 0,
       color: "#64748b",
-      note: "Out-of-the-box AI to beat — strong on classic bun hot dogs (8/10), fails split/chopped (1/10).",
+      note: "Out-of-the-box AI to beat — strong on classic bun hot dogs, fails split/chopped.",
       meta: "0s train · $0.00",
     });
 
@@ -149,17 +163,21 @@
 
     sb.innerHTML = rows
       .map((r) => {
-        const prefix = r.isBaseline ? "📏" : medals[++agentRank] || "";
+        const prefix = r.rowType === "frontier" ? "🧠" : r.rowType === "baseline" ? "📏" : medals[++agentRank] || "";
         const scoreTxt = r.pct != null ? `${r.pct}%` : "Pending";
-        const deltaTxt = r.isBaseline
-          ? "baseline"
-          : r.delta == null
-          ? ""
-          : r.delta >= 0
-          ? `+${r.delta} pts vs A`
-          : `${r.delta} pts vs A`;
+        const deltaTxt =
+          r.rowType === "baseline"
+            ? "floor"
+            : r.rowType === "frontier"
+            ? "ceiling"
+            : r.delta == null
+            ? ""
+            : r.delta >= 0
+            ? `+${r.delta} pts vs A`
+            : `${r.delta} pts vs A`;
+        const isRef = r.rowType !== "agent";
         return `
-        <div class="sb-row ${r.isBaseline ? "sb-baseline" : ""}" style="--row-col:${esc(r.color)}">
+        <div class="sb-row ${isRef ? "sb-baseline" : ""}" style="--row-col:${esc(r.color)}">
           <div class="sb-top">
             <div>
               <span class="sb-title">${prefix} ${esc(r.name)}</span>
@@ -398,7 +416,8 @@
     const hist = (data.fair_arena && data.fair_arena.accuracy_history) || [];
     const byId = Object.fromEntries(data.competitors.map((c) => [c.id, c]));
     const seriesList = [
-      { id: "baseline_a", name: "Baseline A (Stock)", color: "#64748b", dashed: true },
+      { id: "frontier", name: "Frontier AI (Blind)", color: "#7b61ff", dashed: true },
+      { id: "baseline_a", name: "Baseline A (Floor)", color: "#64748b", dashed: true },
       { id: "claude", name: byId.claude ? byId.claude.name : "Claude Agent", color: byId.claude ? byId.claude.color : "#3A86FF", dashed: false },
       { id: "codex", name: byId.codex ? byId.codex.name : "Codex Agent", color: byId.codex ? byId.codex.color : "#2A9D8F", dashed: false },
       { id: "agy", name: byId.agy ? byId.agy.name : "AGY Agent", color: byId.agy ? byId.agy.color : "#E63946", dashed: false },
