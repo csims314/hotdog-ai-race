@@ -125,7 +125,10 @@
       .map((c) => {
         const bd = c.score_breakdown;
         const arenaEntry = arenaById[c.id];
-        const sharedLabel = arenaEntry && arenaEntry.ready ? "Waiting for opponents" : "Not trained yet";
+        const sharedLabel =
+          arenaEntry && arenaEntry.arena_pct != null
+            ? `${arenaEntry.arena_pct}% (${arenaEntry.arena_correct}/100)`
+            : "Waiting on model";
         const rows = [
           ["Code & App", bd.code_and_app],
           ["Synthetic Data", bd.synthetic_data],
@@ -155,9 +158,9 @@
 
           <div class="kpi-grid">
             <div class="kpi-box kpi-fair">
-              <span class="kpi-label">⚖️ Apples-to-Apples Test</span>
+              <span class="kpi-label">⚖️ Neutral Arena Judge</span>
               <span class="kpi-val">${esc(sharedLabel)}</span>
-              <span class="kpi-sub">Shared neutral photos (Fair!)</span>
+              <span class="kpi-sub">Our 100 unseen real photos (Fair!)</span>
             </div>
             <div class="kpi-box kpi-self">
               <span class="kpi-label">⚠️ Self-Tested Score</span>
@@ -238,25 +241,132 @@
     document.getElementById("arena-grid").innerHTML = arena.entries
       .map((e) => {
         const comp = byId[e.agent_id];
-        const col = comp ? comp.color : "#3a86ff";
+        const col = comp ? comp.color : "#64748b";
         const badgeClass = e.ready ? "st-done" : "st-pending";
         return `
         <div class="compare-card" style="--accent:${esc(col)}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <h3 style="margin:0">${esc(e.agent_name)}</h3>
-            <span class="status-badge ${badgeClass}">${e.ready ? "✅ Model Ready" : "⏳ Waiting on .pt"}</span>
+            <span class="status-badge ${badgeClass}">${e.ready ? "✅ Scored by Judge" : "⏳ Waiting on Model"}</span>
           </div>
           <div class="compare-item">
-            <strong>🤖 Model Checkpoint Made By ${esc(e.agent_name)}</strong>
+            <strong>🤖 Frozen Model Judged</strong>
             ${esc(e.checkpoint_label)}
           </div>
-          <div class="compare-item">
-            <strong>⚖️ Shared Neutral Test Score</strong>
-            ${esc(e.shared_score)}
+          <div class="compare-item" style="background:#f5f2ff;border-color:#d8ccff;">
+            <strong>⚖️ Neutral Arena Judge Score (100 Unseen Real Photos)</strong>
+            <span style="font-size:1.05rem;font-weight:900;color:${esc(col)}">${esc(e.shared_score)}</span>
           </div>
           <div class="compare-item">
-            <strong>📌 Status</strong>
+            <strong>📌 Judge Notes</strong>
             ${esc(e.status_note)}
+          </div>
+        </div>`;
+      })
+      .join("");
+
+    renderArenaTimeChart(data);
+    renderArenaGroupsChart(data);
+  }
+
+  function renderArenaTimeChart(data) {
+    const wrap = document.getElementById("arena-time-chart");
+    if (!wrap) return;
+    const hist = (data.fair_arena && data.fair_arena.accuracy_history) || [];
+    const byId = Object.fromEntries(data.competitors.map((c) => [c.id, c]));
+    const seriesList = [
+      { id: "baseline_a", name: "Baseline A (Stock)", color: "#64748b", dashed: true },
+      { id: "claude", name: byId.claude ? byId.claude.name : "Claude Agent", color: byId.claude ? byId.claude.color : "#3A86FF", dashed: false },
+      { id: "codex", name: byId.codex ? byId.codex.name : "Codex Agent", color: byId.codex ? byId.codex.color : "#2A9D8F", dashed: false },
+      { id: "agy", name: byId.agy ? byId.agy.name : "AGY Agent", color: byId.agy ? byId.agy.color : "#E63946", dashed: false },
+    ];
+
+    const W = 540, H = 240, padL = 44, padR = 96, padT = 18, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const xFor = (i) => (hist.length <= 1 ? padL + plotW / 2 : padL + (i / (hist.length - 1)) * plotW);
+    const yFor = (v) => padT + plotH - (v / 100) * plotH;
+
+    let gridSvg = "";
+    for (let v = 0; v <= 100; v += 25) {
+      const y = yFor(v);
+      gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e6e1d6" stroke-dasharray="3,3" />`;
+      gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5a6275">${v}%</text>`;
+    }
+    // 95% goal line
+    const y95 = yFor(95);
+    gridSvg += `<line x1="${padL}" y1="${y95}" x2="${W - padR}" y2="${y95}" stroke="#7b61ff" stroke-dasharray="5,4" stroke-width="1.5" />`;
+    gridSvg += `<text x="${W - padR - 4}" y="${y95 - 4}" text-anchor="end" font-size="10" font-weight="800" fill="#7b61ff">95% Goal</text>`;
+
+    const xLabels = hist
+      .map((h, i) => `<text x="${xFor(i)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#5a6275">${esc(h.time_label)}</text>`)
+      .join("");
+
+    let svgBody = "";
+    const endLabels = [];
+    for (const s of seriesList) {
+      const pts = [];
+      hist.forEach((h, i) => {
+        const val = h.scores ? h.scores[s.id] : null;
+        if (val != null) pts.push([xFor(i), yFor(val), val, h.time_label]);
+      });
+      if (!pts.length) continue;
+      if (pts.length > 1) {
+        const d = pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+        svgBody += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.dashed ? 2 : 3}" ${s.dashed ? 'stroke-dasharray="5,4"' : ""} stroke-linecap="round" />`;
+      }
+      pts.forEach((p) => {
+        svgBody += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="${s.color}" stroke="#fff" stroke-width="1.8"><title>${s.name} (${p[3]}): ${p[2]}% on Neutral Arena Judge 100 real photos</title></circle>`;
+      });
+      const last = pts[pts.length - 1];
+      endLabels.push({ name: s.name.replace(" Agent", "").replace(" (Stock)", ""), col: s.color, x: last[0], y: last[1], val: last[2] });
+    }
+    endLabels.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < endLabels.length; i++) {
+      if (endLabels[i].y - endLabels[i - 1].y < 15) endLabels[i].y = endLabels[i - 1].y + 15;
+    }
+    for (const lb of endLabels) {
+      svgBody += `<text x="${(lb.x + 8).toFixed(1)}" y="${(lb.y + 4).toFixed(1)}" font-size="11" font-weight="800" fill="${lb.col}">${esc(lb.name)}: ${lb.val}%</text>`;
+    }
+
+    const legend = seriesList
+      .map((s) => `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:0.75rem;font-weight:700;color:${s.color}">● ${esc(s.name)}</span>`)
+      .join("");
+    wrap.innerHTML = `<div style="margin-bottom:6px">${legend}</div><svg viewBox="0 0 ${W} ${H}" width="100%" height="240" role="img" aria-label="Neutral Arena Judge accuracy over time">${gridSvg}${xLabels}${svgBody}</svg>`;
+  }
+
+  function renderArenaGroupsChart(data) {
+    const el = document.getElementById("arena-groups-chart");
+    if (!el || !data.fair_arena || !data.fair_arena.group_comparison) return;
+    const rows = data.fair_arena.group_comparison;
+    const byId = Object.fromEntries(data.competitors.map((c) => [c.id, c]));
+
+    el.innerHTML = rows
+      .map((g) => {
+        const bars = [
+          { label: "Baseline A", val: g.baseline_a, col: "#94a3b8" },
+          { label: "Claude B200", val: g.claude, col: byId.claude ? byId.claude.color : "#3A86FF" },
+          { label: "Codex B200", val: g.codex, col: byId.codex ? byId.codex.color : "#2A9D8F" },
+        ];
+        if (g.agy != null) {
+          bars.push({ label: "AGY Model", val: g.agy, col: byId.agy ? byId.agy.color : "#E63946" });
+        }
+        return `
+        <div class="g-row">
+          <div class="g-head">
+            <span>${esc(g.id)} · ${esc(g.name)}</span>
+            <span>A:${g.baseline_a} · Claude:<strong>${g.claude}</strong> · Codex:<strong>${g.codex}</strong>${g.agy != null ? ` · AGY:<strong>${g.agy}</strong>` : ""} /10</span>
+          </div>
+          <div class="dual-bars">
+            ${bars
+              .map(
+                (b) => `
+              <div class="bar-line">
+                <span class="bar-label" style="color:${b.col}">${esc(b.label)}</span>
+                <div class="bar-bg"><div class="bar-b" style="width:${Math.round((b.val / 10) * 100)}%;background:${b.col}"></div></div>
+              </div>`
+              )
+              .join("")}
           </div>
         </div>`;
       })
@@ -480,14 +590,14 @@
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
 
-    let maxVal = metricKey === "scores" || metricKey === "pilot_accuracy" ? 100 : 10;
+    let maxVal = metricKey === "scores" || metricKey === "pilot_accuracy" || metricKey === "arena_accuracy" ? 100 : 10;
     for (const h of hist) {
       for (const id of ids) {
         const v = (h[metricKey] && h[metricKey][id]) || 0;
         if (v > maxVal) maxVal = v;
       }
     }
-    if (metricKey !== "scores" && metricKey !== "pilot_accuracy") {
+    if (metricKey !== "scores" && metricKey !== "pilot_accuracy" && metricKey !== "arena_accuracy") {
       maxVal = Math.ceil((maxVal * 1.15) / 50) * 50 || 100;
     }
 
@@ -500,7 +610,7 @@
       const val = Math.round((maxVal * t) / 4);
       const y = yFor(val);
       gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e6e1d6" stroke-dasharray="3,3" />`;
-      gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5a6275">${val}${metricKey === "pilot_accuracy" ? "%" : ""}</text>`;
+      gridSvg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5a6275">${val}${metricKey === "pilot_accuracy" || metricKey === "arena_accuracy" ? "%" : ""}</text>`;
     }
 
     const labelStep = hist.length > 7 ? Math.ceil(hist.length / 6) : 1;
@@ -562,7 +672,9 @@
     if (noteEl) {
       noteEl.textContent =
         metricKey === "pilot_accuracy"
-          ? "⚠️ Caution: Pilot % is SELF-TESTED on each agent's own test photos — NOT an apples-to-apples shared test yet!"
+          ? "⚠️ Caution: Pilot % is SELF-TESTED on each agent's own test photos — NOT an apples-to-apples shared test!"
+          : metricKey === "arena_accuracy"
+          ? "⚖️ NEUTRAL ARENA JUDGE: Fair apples-to-apples accuracy (%) on Antigravity's locked 100 unseen real photos (Baseline A = 55%)!"
           : "Hover any dot to see exact numbers. Overall Score measures pipeline progress (/100); every 15 minutes a new point gets plotted!";
     }
   }

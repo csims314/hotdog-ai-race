@@ -2,13 +2,13 @@
   "meta": {
     "title": "Hot Dog AI Race Dashboard",
     "subtitle": "3 Independent AI Agents (Codex, Claude, AGY) Competing \u00b7 Tracked by Antigravity",
-    "snapshot_number": 7,
-    "updated_at_iso": "2026-12-14T09:43:00-06:00",
-    "updated_at_human": "Dec 14, 2026 \u00b7 9:43 AM CST",
-    "next_update_iso": "2026-12-14T09:58:00-06:00",
+    "snapshot_number": 8,
+    "updated_at_iso": "2026-12-14T10:01:00-06:00",
+    "updated_at_human": "Dec 14, 2026 \u00b7 10:01 AM CST",
+    "next_update_iso": "2026-12-14T10:15:00-06:00",
     "interval_minutes": 15,
-    "analyst_headline": "PHOTO FINISH LOADING! Claude Agent hits 74 pts (780 accepted fake + 1,803 real + 1,533 paired real reviews!), AGY Agent surges to 72 pts (195/200 B200 \u2014 9 of 10 groups FULL for just $0.99!), closing right in on Codex Agent (78 pts)!",
-    "honest_caveat": "Nobody has been tested on a SHARED independent dataset yet \u2014 and nobody has won the 1,000-photo REAL exam yet! Right now, only Codex Agent has exported a trained model (B200.pt). Once Claude Agent and AGY Agent finish training, we can run all 3 agents' frozen models on the EXACT same neutral photos for a 100% fair showdown.",
+    "analyst_headline": "MASSIVE PLOT TWIST & NEW #1! Our Neutral Arena Judge (100 unseen real photos) just scored its first showdown: Claude Agent (61%) BEAT both Baseline A (55%) AND Codex Agent (54%) \u2014 flipping their self-tested fake-pilot scores (71% vs 88%)!",
+    "honest_caveat": "\u2696\ufe0f OUR NEUTRAL ARENA JUDGE IS NOW LIVE (100 visually verified, zero-overlap real photos: ARENA-REAL-100-v1)! Both Claude Agent (61%) and Codex Agent (54%) saw huge \"Sim-to-Real\" drops from their fake pilots \u2014 proving nobody is close to the 95% real-world goal yet! Waiting on AGY Agent to export its first model to join the Arena!",
     "agy_folder_note": "Heads-up about folders: AGYHotDog/ currently only contains HOTDOG_CHALLENGE_PLAN.md, because AGY Agent is actively building in the sibling hotdog/ folder (confirmed by its Nano Banana & Gemini logs). We are tracking hotdog/ for AGY Agent and also watching AGYHotDog/ every 15 minutes!"
   },
   "challenge_explainer": {
@@ -38,32 +38,133 @@
     ]
   },
   "fair_arena": {
-    "status_badge": "Not Run Yet \u00b7 1 / 3 Agents Have Trained Models",
-    "explainer": "Comparing Codex Agent on Codex's own test photos vs Claude Agent on Claude's photos vs AGY Agent on AGY's photos is like giving 3 students 3 different math tests \u2014 one test could be way easier! Right now ONLY Codex Agent has finished training a .pt model checkpoint. Once Claude Agent and AGY Agent export their trained models, we can run ALL 3 frozen models on the EXACT SAME unseen neutral test set (that none of them trained on!) for a true apples-to-apples leaderboard.",
+    "status_badge": "\u2696\ufe0f LIVE \u00b7 2 / 3 Agents Judged on 100 Real Photos (Antigravity Judge)",
+    "judge_name": "Antigravity Neutral Arena Judge (ARENA-REAL-100-v1)",
+    "explainer": "We built our own 100% independent, visually verified 100-photo REAL Judge Set (10 per group P1\u2013P5 & N1\u2013N5) with ZERO overlap against all 11,296 existing agent photos! BIGGEST ML LESSON YET: On fake AI pilots, Codex Agent looked way ahead (88% vs Claude 71%). On our SAME 100 real photos, Claude Agent WON (61% vs Codex 54% vs stock Baseline A 55%)! Why? Claude calibrated its cutoff threshold (0.104) on REAL photos, doubling real hot-dog recall (46% vs Codex 22%)! Meanwhile, BOTH models still struggle on messy real-world P1 hot dogs (1/10) \u2014 classic Sim-to-Real gap!",
     "entries": [
+      {
+        "agent_id": "claude",
+        "agent_name": "Claude Agent",
+        "ready": true,
+        "arena_correct": 61,
+        "arena_pct": 61.0,
+        "checkpoint_label": "Claude Agent \u00b7 B200 (real-calibrated \u00b7 threshold 0.104)",
+        "shared_score": "\ud83c\udfc6 #1 IN ARENA: 61/100 (61.0%) \u00b7 +6.0 pts vs Baseline A (55%)",
+        "status_note": "95% CI [53.0, 69.0] \u00b7 Beat Codex (+7 pts) & Baseline A (+6 pts) on real photos! Strong on P5 (7/10), P2 (6/10), N4 (9/10); weak on messy P1 (1/10)."
+      },
       {
         "agent_id": "codex",
         "agent_name": "Codex Agent",
         "ready": true,
-        "checkpoint_label": "Codex Agent \u00b7 B200.pt (MobileNetV3-Small + 577-weight head) & A.pt",
-        "shared_score": "Waiting for opponents (\u26a0\ufe0f self-tested pilot: 88/100)",
-        "status_note": "Still the ONLY agent with trained model weights saved (idle since 8:57 AM) \u2014 lead down to just 4 points!"
-      },
-      {
-        "agent_id": "claude",
-        "agent_name": "Claude Agent",
-        "ready": false,
-        "checkpoint_label": "Claude Agent \u00b7 No trained .npz/.pt checkpoint yet",
-        "shared_score": "Pending model training",
-        "status_note": "780 accepted fake photos + 1,533 paired real reviews! Almost ready to train Claude A, B200 & B800!"
+        "arena_correct": 54,
+        "arena_pct": 54.0,
+        "checkpoint_label": "Codex Agent \u00b7 B200 (synthetic-calibrated \u00b7 threshold 0.50)",
+        "shared_score": "\ud83e\udd48 #2 IN ARENA: 54/100 (54.0%) \u00b7 -1.0 pt vs Baseline A (55%)",
+        "status_note": "95% CI [47.0, 61.0] \u00b7 Huge Sim-to-Real drop from 88% (own fake pilot) -> 54% (real photos)! Very strict on negatives (N1:10, N3:9, N4:9) but missed 39/50 real hot dogs!"
       },
       {
         "agent_id": "agy",
         "agent_name": "AGY Agent",
         "ready": false,
-        "checkpoint_label": "AGY Agent \u00b7 No trained head.json/.pt checkpoint yet",
-        "shared_score": "Pending model training",
-        "status_note": "195/200 B200 slots FULL (9/10 groups done! Only 5 split hot dogs left \u2014 12 fresh P3 pics just generated at 9:40 AM!). Minutes away from training!"
+        "arena_correct": null,
+        "arena_pct": null,
+        "checkpoint_label": "AGY Agent \u00b7 No trained checkpoint exported yet",
+        "shared_score": "\u23f3 Waiting on AGY Agent B200",
+        "status_note": "195/200 B200 slots full + 1,095 real Pass-1 reviews done! Launched finish_b200 script at 9:56 AM \u2014 will be auto-judged on our exact same 100 real photos the moment it saves!"
+      }
+    ],
+    "accuracy_history": [
+      {
+        "snapshot": 8,
+        "time_label": "10:00 AM",
+        "scores": {
+          "baseline_a": 55.0,
+          "claude": 61.0,
+          "codex": 54.0,
+          "agy": null
+        }
+      }
+    ],
+    "group_comparison": [
+      {
+        "id": "P1",
+        "name": "Classic in bun",
+        "baseline_a": 8,
+        "claude": 1,
+        "codex": 1,
+        "agy": null
+      },
+      {
+        "id": "P2",
+        "name": "Bunless frank",
+        "baseline_a": 3,
+        "claude": 6,
+        "codex": 4,
+        "agy": null
+      },
+      {
+        "id": "P3",
+        "name": "Split/butterflied",
+        "baseline_a": 1,
+        "claude": 5,
+        "codex": 2,
+        "agy": null
+      },
+      {
+        "id": "P4",
+        "name": "Chopped/coins",
+        "baseline_a": 1,
+        "claude": 4,
+        "codex": 1,
+        "agy": null
+      },
+      {
+        "id": "P5",
+        "name": "Bitten/partial",
+        "baseline_a": 3,
+        "claude": 7,
+        "codex": 3,
+        "agy": null
+      },
+      {
+        "id": "N1",
+        "name": "Unrelated food",
+        "baseline_a": 9,
+        "claude": 10,
+        "codex": 10,
+        "agy": null
+      },
+      {
+        "id": "N2",
+        "name": "Bunless sausage",
+        "baseline_a": 10,
+        "claude": 8,
+        "codex": 8,
+        "agy": null
+      },
+      {
+        "id": "N3",
+        "name": "Split/chop sausage",
+        "baseline_a": 8,
+        "claude": 6,
+        "codex": 9,
+        "agy": null
+      },
+      {
+        "id": "N4",
+        "name": "Sausage in bun",
+        "baseline_a": 4,
+        "claude": 9,
+        "codex": 9,
+        "agy": null
+      },
+      {
+        "id": "N5",
+        "name": "Decoys/carrot dog",
+        "baseline_a": 8,
+        "claude": 5,
+        "codex": 7,
+        "agy": null
       }
     ]
   },
@@ -73,11 +174,11 @@
       "name": "Codex Agent",
       "short_name": "Codex",
       "folder": "CodexHotDog",
-      "rank": 1,
+      "rank": 2,
       "color": "#2A9D8F",
-      "badge": "Leader \u00b7 Release Packaged",
-      "status_stage": "Pilot Release Complete (44/44 Tests \u00b7 README & REPORT Done)",
-      "overall_score": 78,
+      "badge": "Woke Back Up \u00b7 v2 Flickr Harvest",
+      "status_stage": "Started v2 Flickr Real-Photo Harvest! \u00b7 Arena: 54/100 Real",
+      "overall_score": 79,
       "score_breakdown": {
         "code_and_app": {
           "score": 20,
@@ -90,14 +191,14 @@
           "note": "1,556 generated across 2 image AI families; 400+ accepted at $0 cost."
         },
         "models_and_pilot": {
-          "score": 20,
+          "score": 18,
           "max": 25,
-          "note": "Codex's B200 hit 88/100 vs Baseline A's 54/100 (+34 pts) in 0.02s training!"
+          "note": "B200 hit 88/100 on own fake pilot, but dropped to 54/100 on our Neutral Arena Judge (-1 pt vs Baseline A) due to Sim-to-Real gap!"
         },
         "real_photos": {
-          "score": 8,
+          "score": 11,
           "max": 20,
-          "note": "536 Commons downloads + 5 verified practice photos; needs 1,300 real exam photos."
+          "note": "536 Commons photos + JUST woke back up at 9:57 AM with a fresh v2 Flickr real-photo harvester!"
         },
         "plan_rigor": {
           "score": 7,
@@ -127,7 +228,7 @@
         "spend_note": "$0.00! Used 100% open-weight image AIs and vision labelers on GPUs.",
         "cross_gen": "YES! Trained on Z-Image-Turbo, tested on FLUX.2-klein-4B \u2014 totally different AI families so it can't cheat on art style.",
         "anti_cheat": "44/44 tests passing, SHA-256 prediction sealing, 987MB SHA-256 private backup zip, and info-limit duplicate test passed.",
-        "next_move": "RED ALERT: Idle since 8:57 AM! Claude Agent (74) is 4 pts away and AGY Agent (72) is 6 pts away \u2014 Codex needs B800/B2000 & real exam photos to keep #1!"
+        "next_move": "Finish its new v2 Flickr real-photo harvest so it can calibrate its cutoff on REAL photos (fixing its 22% real recall in our Arena) and train B800!"
       },
       "milestones": {
         "setup_and_tests": {
@@ -156,9 +257,9 @@
           "detail": "Flask + Waitress + mobile UI verified + sqlite"
         },
         "real_exam": {
-          "status": "early",
-          "pct": 10,
-          "detail": "536 downloaded, 5 verified / 1,300 needed"
+          "status": "active",
+          "pct": 20,
+          "detail": "536 Commons + brand-new v2 Flickr real harvest live!"
         }
       },
       "technical_choices": {
@@ -167,7 +268,7 @@
         "padding": "[128, 128, 128] neutral gray 512x512 -> 224x224 full frame",
         "cool_trick": "Codex Agent trimmed MobileNetV3 from 2.54M params down to 927K params and trained just 577 weights in 0.02 seconds \u2014 jumping accuracy by +34 points!",
         "strength": "First agent to finish the entire end-to-end pipeline, seal predictions, and prove synthetic training crushes baseline A on bunless/chopped hot dogs.",
-        "bottleneck": "Has been quiet since 8:57 AM after finishing its 88% Synthetic Pilot \u2014 Claude Agent (1,013) & AGY Agent (2,283) now far outpace its 536 real photos."
+        "bottleneck": "Our Neutral Arena Judge exposed a huge Sim-to-Real gap (88% fake -> 54% real) because its cutoff (0.50) was tuned on fake photos! Good news: just launched v2 Flickr real harvest at 9:57 AM."
       },
       "data_choices": {
         "generators": "Z-Image-Turbo (train & tune) + FLUX.2-klein-4B (pilot challenge) \u2014 different generators prevent art-style cheating!",
@@ -267,7 +368,7 @@
         "offline_transformers": "Draws fake pics with Z-Image & FLUX.2 \u00b7 Double-checks them with Gemma-4 (26B) & Qwen3.5 (35B) \u2014 all $0 open-weight AIs!",
         "input_and_feature_width": "512px square \u2192 shrunk to 224px (whole photo, no cropping!) \u00b7 Plain gray borders \u00b7 576 visual clues per photo.",
         "param_counts": "BUILT! Stock A = 2.54M knobs (0 trained) \u00b7 Codex B200 = 927K knobs (ONLY 577 trained \u2014 64% smaller than A!).",
-        "training_and_latency": "MEASURED! Trained in 0.02 seconds (faster than a blink!) \u00b7 Predicts 1 photo in 3.2 milliseconds on a normal CPU \u00b7 Uses 440 MB RAM.",
+        "training_and_latency": "MEASURED! Trained in 0.020 sec \u00b7 Own CPU speed: 3.23 ms \u00b7 Neutral Arena Judge speed: 4.93 ms/photo \u00b7 Arena real score: 54/100 (huge drop from 88% fake pilot!).",
         "data_used_for_model": "MEASURED! Trained on 200 Z-Image fake photos \u00b7 Tuned cutoff on 100 Z-Image photos \u00b7 Tested on 100 FLUX.2 fake photos (0 real photos yet).",
         "checkpoint_format": "Saves the entire trimmed brain in one 3.83 MB .pt file (with a tamper-proof SHA-256 fingerprint).",
         "stage_c_choices": "Unlocks the last eye layer (57K knobs) for 3 rounds \u2014 \u26a0\ufe0f NO image flips or brightness tweaks during practice (different from Claude & AGY!).",
@@ -279,58 +380,63 @@
       "name": "Claude Agent",
       "short_name": "Claude",
       "folder": "ClaudeHotDog",
-      "rank": 2,
+      "rank": 1,
       "color": "#3A86FF",
-      "badge": "4 Pts Off #1 \u00b7 1,803 Real Photos!",
-      "status_stage": "780 Accepted Fake \u00b7 1,803 Real (1,533+ Dual Reviewed!)",
-      "overall_score": 74,
+      "badge": "NEW #1 \u00b7 Arena Leader (61% Real!)",
+      "status_stage": "Trained A, B200, C & D! \u00b7 #1 in Neutral Arena Judge (61/100 Real!)",
+      "overall_score": 86,
       "score_breakdown": {
         "code_and_app": {
           "score": 19,
           "max": 20,
-          "note": "Zero-framework stdlib HTTP server, strict server-side leak protection, 83 browser test sessions."
+          "note": "Zero-framework stdlib HTTP server, strict server-side leak protection, Playwright tests + visual audit sheets."
         },
         "synthetic_data": {
           "score": 25,
           "max": 25,
-          "note": "MAX SCORE! 1,419 PNGs generated across 2 generators; 1,164 decided -> 780 ACCEPTED (almost full B800 budget already!)."
+          "note": "1,489/1,489 synthetic PNGs dual-labeled by Claude+Qwen -> 933 ACCEPTED (cross-generator Z-Image + Qwen-Image)!"
         },
         "models_and_pilot": {
-          "score": 2,
+          "score": 14,
           "max": 25,
-          "note": "Pipeline code ready; super close to fitting Claude's A & B200 now that 276 images are accepted!"
+          "note": "Trained FULL ladder (A, B200, C, D) in seconds + beat Codex & Baseline A in our Neutral Arena Judge (61% vs 54% vs 55%)! Still below 95% goal."
         },
         "real_photos": {
           "score": 20,
           "max": 20,
-          "note": "MAX SCORE! 1,803 real Wikimedia Commons photos downloaded AND 1,533 Claude + 1,603 Qwen real reviews already completed!"
+          "note": "1,821 real photos downloaded + 1,727 Claude / 1,811 Qwen reviews + already calibrated real/B200 on real photos!"
         },
         "plan_rigor": {
           "score": 8,
           "max": 10,
-          "note": "Super clean cross-generator & cross-family review pipeline; $22.33 spent of $40 cap (56% of budget)."
+          "note": "Sealed synthetic pilot honestly marked missed_gate=True, generated 10-group visual audit sheets, $25.42 / $40 cap."
         }
       },
       "metrics": {
-        "model_built_label": "Claude \u00b7 Not trained yet (MobileNetV3 planned)",
-        "synthetic_generated": 1419,
-        "synthetic_accepted": 780,
-        "real_downloaded": 1803,
-        "real_verified": 1533,
-        "models_trained": [],
-        "best_pilot_score": "780 accepted \u00b7 ready to train!",
-        "baseline_pilot_score": "Not run yet",
+        "model_built_label": "Claude \u00b7 B200 (real-cal) + C + D trained!",
+        "synthetic_generated": 1489,
+        "synthetic_accepted": 933,
+        "real_downloaded": 1821,
+        "real_verified": 1727,
+        "models_trained": [
+          "Claude A",
+          "Claude B200 (syn & real)",
+          "Claude C",
+          "Claude D (EfficientNet)"
+        ],
+        "best_pilot_score": "71/100 (own pilot)",
+        "baseline_pilot_score": "61 / 100",
         "real_exam_score": "Not run yet (0 verified so far)",
-        "spend_usd": 22.33,
+        "spend_usd": 25.42,
         "tests_status": "Rules, scoring & Playwright browser tests run",
-        "training_time": "Not trained yet",
-        "model_params": "MobileNetV3 planned"
+        "training_time": "0.011s (B200) \u00b7 8.75s (C) \u00b7 0.009s (D)",
+        "model_params": "927,585 total (577 trained in B200)"
       },
       "compare_extras": {
-        "spend_note": "$22.33 spent on Claude Sonnet (56% of $40 cap) \u2014 paying real money for blistering speed on both fake & real photo reviews!",
+        "spend_note": "$25.42 spent on Claude Sonnet (64% of $40 cap) \u2014 paid for speed and just vaulted into #1 overall AND #1 in our Neutral Arena Judge!",
         "cross_gen": "YES! Z-Image-Turbo (Apache-2.0) for training + Qwen-Image-2.1-Turbo for tuning/selection/pilot \u2014 high-res 1024px!",
         "anti_cheat": "Server enforces zero label/filename leakage before voting; uploads decoded purely in memory and never saved to disk.",
-        "next_move": "Train Claude A, B200 & B800 right now! With 780 accepted fake photos and 1,533 paired real reviews, Claude Agent is poised to take #1 and run a REAL exam!"
+        "next_move": "Scale up from B200 to B800 (already has 933 accepted fake photos!) to crush the messy real P1 hot dogs (currently 1/10 in our Arena) and chase 95%!"
       },
       "milestones": {
         "setup_and_tests": {
@@ -345,13 +451,13 @@
         },
         "blind_labeling": {
           "status": "done",
-          "pct": 98,
-          "detail": "780 accepted / 1,164 decided (1,380 Claude + 1,346 Qwen)"
+          "pct": 100,
+          "detail": "1,489/1,489 decided -> 933 accepted (Claude + Qwen)"
         },
         "model_training": {
-          "status": "pending",
-          "pct": 10,
-          "detail": "Pipeline built, almost ready to fit B200"
+          "status": "done",
+          "pct": 90,
+          "detail": "Full ladder trained: A, B200, C, D + real/B200!"
         },
         "browser_app": {
           "status": "done",
@@ -360,8 +466,8 @@
         },
         "real_exam": {
           "status": "active",
-          "pct": 78,
-          "detail": "1,803 real photos + 1,533 Claude / 1,603 Qwen reviews!"
+          "pct": 82,
+          "detail": "1,821 real photos \u00b7 1,727+ dual reviews + real/B200 fitted!"
         }
       },
       "technical_choices": {
@@ -378,14 +484,100 @@
         "real_source": "1,803 real Wikimedia Commons photos with 1,533 Claude + 1,603 Qwen dual blind reviews already done (heading straight for a 1,000-photo real exam!).",
         "hardest_category_drama": "P3 (butterflied/split lengthwise hot dogs) got rejected 25 out of 25 times in batch 1 for 'form_not_as_grouped' \u2014 image AIs kept drawing whole hot dogs instead of split ones!"
       },
-      "pilot_breakdown": null,
+      "pilot_breakdown": {
+        "track": "Own Synthetic Pilot (100 Qwen-Image-2.1-Turbo images)",
+        "challenger_name": "B200",
+        "a_total": 61,
+        "b_total": 71,
+        "delta_pp": 10,
+        "a_ci": [
+          55.0,
+          67.0
+        ],
+        "b_ci": [
+          63.0,
+          78.0
+        ],
+        "groups": [
+          {
+            "id": "P1",
+            "name": "Classic in bun",
+            "a": 10,
+            "b": 7,
+            "n": 10
+          },
+          {
+            "id": "P2",
+            "name": "Bunless frank",
+            "a": 1,
+            "b": 7,
+            "n": 10
+          },
+          {
+            "id": "P3",
+            "name": "Split/butterflied",
+            "a": 4,
+            "b": 8,
+            "n": 10
+          },
+          {
+            "id": "P4",
+            "name": "Chopped/coins",
+            "a": 1,
+            "b": 8,
+            "n": 10
+          },
+          {
+            "id": "P5",
+            "name": "Bitten/partial",
+            "a": 1,
+            "b": 1,
+            "n": 10
+          },
+          {
+            "id": "N1",
+            "name": "Unrelated food",
+            "a": 10,
+            "b": 10,
+            "n": 10
+          },
+          {
+            "id": "N2",
+            "name": "Bunless sausage",
+            "a": 10,
+            "b": 4,
+            "n": 10
+          },
+          {
+            "id": "N3",
+            "name": "Split/chop sausage",
+            "a": 10,
+            "b": 8,
+            "n": 10
+          },
+          {
+            "id": "N4",
+            "name": "Sausage in bun",
+            "a": 6,
+            "b": 9,
+            "n": 10
+          },
+          {
+            "id": "N5",
+            "name": "Decoys/carrot dog",
+            "a": 8,
+            "b": 9,
+            "n": 10
+          }
+        ]
+      },
       "model_specs": {
-        "deployed_backbone": "\u23f3 Same tiny MobileNetV3 photo scanner (0 Transformer layers) \u2014 coded and ready, just waiting to train!",
+        "deployed_backbone": "\u2705 BUILT! Tested MobileNetV3 (B200 & Stage C) AND EfficientNet-B0 backup (Stage D) \u2014 B200 beat both C and D on selection (163/200)!",
         "offline_transformers": "Draws fake pics with Z-Image & Qwen-Image (1024px) \u00b7 Double-checks them with Claude Sonnet + local Qwen3.8 (27B).",
         "input_and_feature_width": "512px square \u2192 shrunk to 224px (no cropping!) \u00b7 \ud83c\udfa8 Clever \"invisible\" ImageNet-mean borders so the AI ignores empty edges \u00b7 576 clues.",
-        "param_counts": "Coded (0 trained yet): Same 927K trimmed brain with ONLY 577 trained knobs (or 57K in Stage C / 4.01M in Stage D backup).",
-        "training_and_latency": "Not measured yet (still finishing data!). Will auto-use a GPU if available, otherwise laptop CPU, processing 32 photos per batch.",
-        "data_used_for_model": "Ready to train! Has 780 accepted fake photos (out of 1,419 drawn) + 1,803 real photos (1,533 already double-checked by both AIs!).",
+        "param_counts": "MEASURED! B200 = 927K knobs (577 trained) \u00b7 Stage C = 57,025 trained \u00b7 Stage D EfficientNet = 4.01M knobs (1,281 trained)!",
+        "training_and_latency": "MEASURED! B200 trained in 0.011 sec (real track: 0.009 sec!) \u00b7 Stage C (3 epochs): 8.75 sec \u00b7 Arena CPU speed: 4.86 ms/photo!",
+        "data_used_for_model": "MEASURED! Trained B200 on 200 Z-Image fake photos, calibrated threshold (0.104) on real tuning photos -> scored 61% in our Neutral Arena Judge (vs 71% on own fake pilot)!",
         "checkpoint_format": "\ud83e\udeb6 Smallest files! Saves ONLY the 577 trained numbers in a ~4 KB file instead of re-saving the whole frozen brain.",
         "stage_c_choices": "Unlocks the last eye layer (57K knobs) for 3 rounds \u2014 \u2705 Flips photos left/right (50% chance) & tweaks brightness slightly so the AI gets tougher!",
         "compute_and_precision": "Auto-detects GPU or CPU \u00b7 Stores all cached photo clues in one neat file \u00b7 Fixed seed for repeatable training."
@@ -398,9 +590,9 @@
       "folder": "hotdog (plan in AGYHotDog)",
       "rank": 3,
       "color": "#E63946",
-      "badge": "9/10 Groups Full \u00b7 Only $0.99 Spent!",
-      "status_stage": "195/200 B200 Ready (+12 P3 Refill Drawn) \u00b7 694 Real Reviews",
-      "overall_score": 72,
+      "badge": "1,095 Real Reviews \u00b7 Finishing B200",
+      "status_stage": "1,095 Real Pass-1 Reviews \u00b7 Running Final B200 Script ($0.99)",
+      "overall_score": 74,
       "score_breakdown": {
         "code_and_app": {
           "score": 19,
@@ -418,14 +610,14 @@
           "note": "Training & evaluation code built, waiting for Pass-2 Gemini Pro labels to finish so it can fit B200."
         },
         "real_photos": {
-          "score": 19,
+          "score": 20,
           "max": 20,
-          "note": "Giant 2,283 Wikimedia Commons real-photo pool with active dual reviews (694 Pass-1 + 500 Pass-2 done and climbing!)."
+          "note": "Giant 2,283 real Wikimedia Commons pool with Pass-1 reviews surging to 1,095 (518 Pass-2) and targeted Pro real review script launched!"
         },
         "plan_rigor": {
-          "score": 8,
+          "score": 9,
           "max": 10,
-          "note": "A+ science discipline: archived both failed attempts, full audit reports, and 22x cheaper frontier labeling ($0.99 vs $22.33)!"
+          "note": "A+ science notebook, $0.99 total spend (25x cheaper than Claude!), and huge real-photo verification effort."
         }
       },
       "metrics": {
@@ -433,7 +625,7 @@
         "synthetic_generated": 348,
         "synthetic_accepted": 234,
         "real_downloaded": 2283,
-        "real_verified": 500,
+        "real_verified": 518,
         "models_trained": [],
         "best_pilot_score": "195/200 B200 (5 P3 left!)",
         "baseline_pilot_score": "Not run yet",
@@ -447,7 +639,7 @@
         "spend_note": "ONLY $0.99 total spent for 234 accepted Gemini Flash+Pro labels (over 22x cheaper than Claude Sonnet so far!).",
         "cross_gen": "Currently FLUX.2-klein-4B for synthetic training (strictly avoided mixing Nano Banana pics across classes!). Aiming for real-photo tune/exam using its giant 2,283 Commons pool.",
         "anti_cheat": "Opaque zero-leakage blind-packs (labelers never see filenames), pHash + dHash + cosine dedup, and archived both failed attempts cleanly.",
-        "next_move": "Label those last 12 P3 split hot dogs to hit 200/200, train AGY B200 right away, and finish reviewing its massive 2,283 real-photo pool!"
+        "next_move": "Finish those final 5 P3 split hot dogs (workflow_finish_b200_and_real_pro.py running now!), train AGY B200, and enter our Neutral Arena Judge to challenge Claude (61%)!"
       },
       "milestones": {
         "setup_and_tests": {
@@ -477,8 +669,8 @@
         },
         "real_exam": {
           "status": "active",
-          "pct": 55,
-          "detail": "2,283 real photos \u00b7 694 P1 / 500 P2 reviews live!"
+          "pct": 62,
+          "detail": "2,283 real photos \u00b7 1,095 P1 / 518 P2 reviews live!"
         }
       },
       "technical_choices": {
@@ -537,6 +729,11 @@
         "codex": 0,
         "claude": 0,
         "agy": 0
+      },
+      "arena_accuracy": {
+        "codex": 0,
+        "claude": 0,
+        "agy": 0
       }
     },
     {
@@ -563,6 +760,11 @@
         "agy": 550
       },
       "pilot_accuracy": {
+        "codex": 0,
+        "claude": 0,
+        "agy": 0
+      },
+      "arena_accuracy": {
         "codex": 0,
         "claude": 0,
         "agy": 0
@@ -595,6 +797,11 @@
         "codex": 0,
         "claude": 0,
         "agy": 0
+      },
+      "arena_accuracy": {
+        "codex": 0,
+        "claude": 0,
+        "agy": 0
       }
     },
     {
@@ -621,6 +828,11 @@
         "agy": 2283
       },
       "pilot_accuracy": {
+        "codex": 0,
+        "claude": 0,
+        "agy": 0
+      },
+      "arena_accuracy": {
         "codex": 0,
         "claude": 0,
         "agy": 0
@@ -653,6 +865,11 @@
         "codex": 0,
         "claude": 0,
         "agy": 0
+      },
+      "arena_accuracy": {
+        "codex": 0,
+        "claude": 0,
+        "agy": 0
       }
     },
     {
@@ -679,6 +896,11 @@
         "agy": 2283
       },
       "pilot_accuracy": {
+        "codex": 0,
+        "claude": 0,
+        "agy": 0
+      },
+      "arena_accuracy": {
         "codex": 0,
         "claude": 0,
         "agy": 0
@@ -711,6 +933,11 @@
         "codex": 88,
         "claude": 0,
         "agy": 0
+      },
+      "arena_accuracy": {
+        "codex": 0,
+        "claude": 0,
+        "agy": 0
       }
     },
     {
@@ -738,6 +965,11 @@
       },
       "pilot_accuracy": {
         "codex": 88,
+        "claude": 0,
+        "agy": 0
+      },
+      "arena_accuracy": {
+        "codex": 0,
         "claude": 0,
         "agy": 0
       }
@@ -769,6 +1001,11 @@
         "codex": 88,
         "claude": 0,
         "agy": 0
+      },
+      "arena_accuracy": {
+        "codex": 0,
+        "claude": 0,
+        "agy": 0
       }
     },
     {
@@ -796,6 +1033,11 @@
       },
       "pilot_accuracy": {
         "codex": 88,
+        "claude": 0,
+        "agy": 0
+      },
+      "arena_accuracy": {
+        "codex": 0,
         "claude": 0,
         "agy": 0
       }
@@ -827,6 +1069,11 @@
         "codex": 88,
         "claude": 0,
         "agy": 0
+      },
+      "arena_accuracy": {
+        "codex": 0,
+        "claude": 0,
+        "agy": 0
       }
     },
     {
@@ -855,6 +1102,45 @@
       "pilot_accuracy": {
         "codex": 88,
         "claude": 0,
+        "agy": 0
+      },
+      "arena_accuracy": {
+        "codex": 0,
+        "claude": 0,
+        "agy": 0
+      }
+    },
+    {
+      "snapshot": 8,
+      "time_label": "10:00 AM",
+      "scores": {
+        "codex": 79,
+        "claude": 86,
+        "agy": 74
+      },
+      "arena_accuracy": {
+        "codex": 54,
+        "claude": 61,
+        "agy": 0
+      },
+      "synthetic_generated": {
+        "codex": 1556,
+        "claude": 1489,
+        "agy": 348
+      },
+      "synthetic_accepted": {
+        "codex": 400,
+        "claude": 933,
+        "agy": 234
+      },
+      "real_downloaded": {
+        "codex": 536,
+        "claude": 1821,
+        "agy": 2283
+      },
+      "pilot_accuracy": {
+        "codex": 88,
+        "claude": 71,
         "agy": 0
       }
     }
@@ -928,6 +1214,17 @@
         "Codex Agent hangs on to #1 (78 pts, idle since 8:57 AM): Still the ONLY agent with trained model weights saved (B200.pt: 88/100 self-tested on its own pilot, $0 spent), but its lead just shrank to 4 points!",
         "Claude Agent closes to 74 pts (+3) in #2: Blazing toward a REAL exam! Hit 780 accepted fake photos (out of 1,419 PNGs \u2014 nearly full B800!) AND 1,803 real photos with 1,533 Claude + 1,603 Qwen real reviews done ($22.33 spent of $40 cap). Still 0 trained models yet.",
         "AGY Agent surges to 72 pts (+6!) in #3: 9 out of 10 B200 groups are now 100% FULL (195/200; 234 total accepted) for ONLY $0.99 total (22x cheaper than Claude!). Just generated 12 fresh P3 split hot dogs for the final 5 slots, wrote its README, and pushed real-photo reviews to 694 Pass-1 / 500 Pass-2!"
+      ]
+    },
+    {
+      "snapshot": 8,
+      "time": "10:01 AM CST",
+      "title": "\u2696\ufe0f FIRST NEUTRAL ARENA JUDGE SHOWDOWN & NEW #1! Claude Agent (61% Real) Beats Codex Agent (54% Real)!",
+      "bullets": [
+        "\u2696\ufe0f NEUTRAL ARENA JUDGE LIVE (Antigravity Judge \u00b7 100 unseen, visually verified real photos, ZERO overlap with all 11,296 agent images): Claude Agent B200 = 61/100 (61%) > Stock Baseline A = 55/100 (55%) > Codex Agent B200 = 54/100 (54%)! AGY Agent has not saved a model yet.",
+        "\ud83e\udd2f HUGE ML PLOT TWIST (Sim-to-Real Gap!): On fake AI pilots, Codex looked way ahead (88% vs Claude 71%). On the EXACT SAME 100 real photos, Claude WON by +7 points because Claude tuned its cutoff (0.104) on REAL photos instead of fake ones \u2014 doubling real hot dog recall (46% vs Codex 22%)!",
+        "\ud83e\udd47 Claude Agent takes #1 overall (86 pts, +12!): Trained A, B200 (0.011s), C (8.75s) & D EfficientNet (0.009s) + real/B200, hit 933 accepted fake photos & 1,821 real photos ($25.42 spent).",
+        "\ud83e\udd48 Codex Agent (#2, 79 pts) just woke back up at 9:57 AM with a fresh v2 Flickr real-photo harvest! \ud83e\udd49 AGY Agent (#3, 74 pts) hit 1,095 real Pass-1 reviews and launched its finish-B200 script (just 5 P3 pics left for $0.99!)."
       ]
     }
   ],
@@ -1082,6 +1379,14 @@
         "kind": "star",
         "label": "Full Release Packaged (44/44 Tests)",
         "detail": "Wrote 16KB README + 18KB REPORT, captured mobile & desktop screenshots, passed 44/44 release tests, and sealed a 987MB SHA-256 backup!"
+      },
+      {
+        "turn": 12,
+        "time": "Dec 14 \u00b7 9:57 AM",
+        "score": 79,
+        "kind": "pivot",
+        "label": "Arena Judge: 54% Real \u00b7 Launched v2 Flickr Harvest!",
+        "detail": "Our Neutral Arena Judge revealed a huge Sim-to-Real drop (88% fake -> 54% real, -1 pt vs Baseline A). Codex just woke back up at 9:57 AM with a fresh v2 Flickr real-photo harvester!"
       }
     ],
     "claude": [
@@ -1188,6 +1493,14 @@
         "kind": "star",
         "label": "780 Fake Accepted + 1,533 Real Dual Reviews!",
         "detail": "Hit 1,419 fake PNGs (780 accepted \u2014 almost full B800!) and 1,803 real photos with 1,533 Claude + 1,603 Qwen real reviews complete ($22.33 spent of $40 cap)!"
+      },
+      {
+        "turn": 14,
+        "time": "Dec 14 \u00b7 9:57 AM",
+        "score": 86,
+        "kind": "star",
+        "label": "NEW #1! Full Ladder Trained + WON Arena Judge (61%)!",
+        "detail": "Trained A, B200 (0.011s), C (8.75s) & D (0.009s) + real/B200! Scored 71% on own fake pilot, AND BEAT both Codex (54%) & Baseline A (55%) on our Neutral Arena Judge 100 real photos (61%)!"
       }
     ],
     "agy": [
@@ -1294,6 +1607,14 @@
         "kind": "star",
         "label": "195/200 B200 (9/10 Full!) + README + 694 Real Reviews",
         "detail": "Hit 234 accepted fake photos (9 of 10 groups 100% full!) for just $0.99, drew +12 fresh P3 pics for the last 5 slots, wrote README.md, and resumed real-photo reviews (694 P1 / 500 P2)!"
+      },
+      {
+        "turn": 14,
+        "time": "Dec 14 \u00b7 9:56 AM",
+        "score": 74,
+        "kind": "gain",
+        "label": "1,095 Real Reviews + Finish-B200 Script Launched",
+        "detail": "Real Pass-1 reviews surged from 694 -> 1,095 (518 Pass-2) and launched workflow_finish_b200_and_real_pro.py to finish the final 5 P3 split hot dogs & train AGY B200!"
       }
     ]
   },

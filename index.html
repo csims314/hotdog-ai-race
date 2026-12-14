@@ -97,6 +97,7 @@
             </div>
             <div class="chart-switcher" id="time-chart-switcher">
               <button class="mini-btn active" data-metric="scores" type="button">Score /100</button>
+              <button class="mini-btn" data-metric="arena_accuracy" type="button">⚖️ Arena Judge %</button>
               <button class="mini-btn" data-metric="synthetic_generated" type="button">Fake Made</button>
               <button class="mini-btn" data-metric="synthetic_accepted" type="button">Fake Accepted</button>
               <button class="mini-btn" data-metric="real_downloaded" type="button">Real Photos</button>
@@ -183,16 +184,31 @@
     <section id="arena" class="card arena-card">
       <div class="section-head">
         <div>
-          <span class="scope-badge scope-fair" style="margin-bottom:6px;">⚖️ APPLES-TO-APPLES · SAME UNSEEN PHOTOS FOR ALL 3 AGENTS</span>
-          <h2>⚖️ Fair Apples-to-Apples Arena (Shared Independent Dataset)</h2>
+          <span class="scope-badge scope-fair" style="margin-bottom:6px;">⚖️ NEUTRAL ARENA JUDGE (ANTIGRAVITY) · 100 UNSEEN REAL PHOTOS · ZERO OVERLAP</span>
+          <h2>⚖️ Fair Apples-to-Apples Arena (Our Independent Real-Photo Test!)</h2>
         </div>
-        <span id="arena-status-badge" class="status-badge st-active">Not Run Yet · 1 / 3 Agents Ready</span>
+        <span id="arena-status-badge" class="status-badge st-done">LIVE · 2 / 3 Agents Scored</span>
       </div>
-      <div class="callout callout-amber" style="margin-bottom:14px;">
-        <strong>Why a shared test matters (ML 101!):</strong>
+      <div class="callout callout-purple" style="margin-bottom:14px;">
+        <strong>⚖️ Neutral Arena Judge Verdict (Antigravity's Own 100-Photo Real Test):</strong>
         <span id="arena-explainer"></span>
       </div>
-      <div id="arena-grid" class="compare-3col"></div>
+      <div id="arena-grid" class="compare-3col" style="margin-bottom:18px;"></div>
+
+      <div class="two-col-section" style="margin-top:8px;">
+        <div class="pilot-card" style="border-top:4px solid var(--purple);background:#fff;">
+          <span class="scope-badge scope-fair" style="margin-bottom:6px;">⚖️ NEUTRAL ARENA JUDGE · ACCURACY OVER TIME</span>
+          <h3>📈 Fair Real-Photo Accuracy Over Time (100 Unseen Real Photos)</h3>
+          <p class="section-sub" style="margin-bottom:8px;">Every 15 minutes, we re-run every agent's latest frozen model on our exact same locked 100 real photos so you can watch true real-world accuracy climb!</p>
+          <div id="arena-time-chart" class="chart-wrap"></div>
+        </div>
+        <div class="pilot-card" style="border-top:4px solid var(--purple);background:#fff;">
+          <span class="scope-badge scope-fair" style="margin-bottom:6px;">⚖️ NEUTRAL ARENA JUDGE · 10-GROUP BREAKDOWN</span>
+          <h3>🔬 Head-to-Head Across All 10 Real Categories (Same Pixels!)</h3>
+          <p class="section-sub" style="margin-bottom:8px;">Baseline A vs Codex Agent vs Claude Agent on the exact same 10 real photos per group (`ARENA-REAL-100-v1`).</p>
+          <div id="arena-groups-chart" class="group-bars"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 10-Category Pilot / Exam Breakdown (Self-Reported) -->
