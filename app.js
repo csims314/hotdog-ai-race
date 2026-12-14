@@ -101,102 +101,94 @@
   }
 
   function renderOverview(data) {
-    const pod = document.getElementById("overview-podium");
-    if (!pod) return;
+    const sb = document.getElementById("arena-scoreboard");
+    if (!sb) return;
 
-    const sorted = [...data.competitors].sort((a, b) => a.rank - b.rank);
-    const medals = { 1: "🥇 #1", 2: "🥈 #2", 3: "🥉 #3" };
-    const arenaById = Object.fromEntries(
-      ((data.fair_arena && data.fair_arena.entries) || []).map((e) => [e.agent_id, e])
-    );
+    const arena = data.fair_arena || {};
+    const byId = Object.fromEntries(data.competitors.map((c) => [c.id, c]));
+    const latestScores =
+      (arena.accuracy_history && arena.accuracy_history.length
+        ? arena.accuracy_history[arena.accuracy_history.length - 1].scores
+        : {}) || {};
+    const basePct = latestScores.baseline_a != null ? Number(latestScores.baseline_a) : 55;
 
-    pod.innerHTML = sorted
-      .map((c) => {
-        const ae = arenaById[c.id];
-        const arenaVal = ae && ae.arena_pct != null ? `${ae.arena_pct}% (${ae.arena_correct}/100)` : "Waiting on model";
+    const rows = (arena.entries || []).map((e) => {
+      const c = byId[e.agent_id];
+      const pct = e.arena_pct != null ? Number(e.arena_pct) : null;
+      const delta = pct != null ? +(pct - basePct).toFixed(1) : null;
+      const spend = c ? `$${Number(c.metrics.spend_usd).toFixed(2)}` : "";
+      const trainTime = c ? c.metrics.training_time.split(" ")[0].replace(/s$/, "") + "s" : "";
+      const shortModel = (e.checkpoint_label || "").replace(/^[^·]+·\s*/, "");
+      return {
+        isBaseline: false,
+        name: e.agent_name,
+        model: shortModel,
+        pct,
+        delta,
+        color: c ? c.color : "#3a86ff",
+        note: e.status_note,
+        meta: `${trainTime} train · ${spend} spent`,
+      };
+    });
+
+    rows.push({
+      isBaseline: true,
+      name: "Stock Baseline A",
+      model: "Pretrained MobileNetV3 (0 training)",
+      pct: basePct,
+      delta: 0,
+      color: "#64748b",
+      note: "Out-of-the-box AI to beat — strong on classic bun hot dogs (8/10), fails split/chopped (1/10).",
+      meta: "0s train · $0.00",
+    });
+
+    rows.sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
+
+    let agentRank = 0;
+    const medals = { 1: "🥇", 2: "🥈", 3: "🥉" };
+
+    sb.innerHTML = rows
+      .map((r) => {
+        const prefix = r.isBaseline ? "📏" : medals[++agentRank] || "";
+        const scoreTxt = r.pct != null ? `${r.pct}%` : "Pending";
+        const deltaTxt = r.isBaseline
+          ? "baseline"
+          : r.delta == null
+          ? ""
+          : r.delta >= 0
+          ? `+${r.delta} pts vs A`
+          : `${r.delta} pts vs A`;
         return `
-        <article class="ai-card" style="--accent:${esc(c.color)};padding:16px;gap:10px;">
-          <div class="ai-card-top">
+        <div class="sb-row ${r.isBaseline ? "sb-baseline" : ""}" style="--row-col:${esc(r.color)}">
+          <div class="sb-top">
             <div>
-              <div class="rank-medal rank-${c.rank}">${medals[c.rank] || `#${c.rank}`} · ${esc(c.badge)}</div>
-              <h3 class="ai-name" style="font-size:1.3rem">${esc(c.name)}</h3>
+              <span class="sb-title">${prefix} ${esc(r.name)}</span>
+              <span class="sb-model">${esc(r.model)}</span>
             </div>
-            <div class="score-circle" style="min-width:68px;padding:6px 8px;">
-              <span class="score-num" style="font-size:1.45rem">${c.overall_score}</span>
-              <span class="score-den">/ 100</span>
-            </div>
-          </div>
-          <div class="stage-pill" style="font-size:0.78rem;padding:5px 9px;">⚡ ${esc(c.status_stage)}</div>
-          <div class="kpi-grid">
-            <div class="kpi-box kpi-fair">
-              <span class="kpi-label">⚖️ Neutral Arena Judge</span>
-              <span class="kpi-val">${esc(arenaVal)}</span>
-              <span class="kpi-sub">Our 100 real photos (A = 55%)</span>
-            </div>
-            <div class="kpi-box kpi-self">
-              <span class="kpi-label">⚠️ Self-Tested Pilot</span>
-              <span class="kpi-val">${esc(c.metrics.best_pilot_score)}</span>
-              <span class="kpi-sub">Own fake photos only</span>
-            </div>
-            <div class="kpi-box">
-              <span class="kpi-label">Fake / Real Photos</span>
-              <span class="kpi-val">${c.metrics.synthetic_accepted.toLocaleString()} ok · ${c.metrics.real_downloaded.toLocaleString()} real</span>
-            </div>
-            <div class="kpi-box">
-              <span class="kpi-label">Train Speed · Spend</span>
-              <span class="kpi-val">${esc(c.metrics.training_time.split(" ")[0].replace(/s$/, ""))}s · $${Number(c.metrics.spend_usd).toFixed(2)}</span>
+            <div>
+              <span class="sb-score">${esc(scoreTxt)}</span>
+              <span class="sb-delta">${esc(deltaTxt)}</span>
             </div>
           </div>
-        </article>`;
+          <div class="sb-bar-wrap" aria-label="${esc(r.name)} ${esc(scoreTxt)}">
+            <div class="sb-bar-fill" style="width:${Math.max(0, Math.min(100, r.pct || 0))}%"></div>
+            <div class="sb-goal-mark" title="95% Goal"></div>
+          </div>
+          <div class="sb-note">
+            <span>${esc(r.note)}</span>
+            <strong>${esc(r.meta)}</strong>
+          </div>
+        </div>`;
       })
       .join("");
 
     renderArenaTimeChart(data);
-    renderOverviewProgressChart(data, activeOverviewMetric);
 
-    const repEl = document.getElementById("overview-reports");
-    if (repEl) {
-      const top3 = [...(data.updates_log || [])].reverse().slice(0, 3);
-      repEl.innerHTML = top3
-        .map(
-          (u) => `
-        <div class="update-entry">
-          <div class="update-meta">Snapshot #${u.snapshot} · ${esc(u.time)}</div>
-          <div class="update-title">${esc(u.title)}</div>
-          <ul>${u.bullets.slice(0, 3).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-        </div>`
-        )
-        .join("");
-    }
-
-    const tkEl = document.getElementById("overview-takeaways");
-    if (tkEl) {
-      const items = [
-        {
-          col: "#7b61ff",
-          title: "⚖️ Neutral Arena Judge Reality Check (100 Unseen Real Photos)",
-          body: (data.fair_arena && data.fair_arena.explainer) || "",
-        },
-        {
-          col: "#3a86ff",
-          title: "🧠 Inside All 3 Models (Plain English)",
-          body: (data.model_architecture_explainer && data.model_architecture_explainer.bottom_line) || "",
-        },
-        ...sorted.map((c) => ({
-          col: c.color,
-          title: `${medals[c.rank] || ""} ${c.name} — Next Move`,
-          body: (c.compare_extras && c.compare_extras.next_move) || c.technical_choices.strength,
-        })),
-      ];
-      tkEl.innerHTML = items
-        .map(
-          (it) => `
-        <div class="takeaway-item" style="--accent:${esc(it.col)}">
-          <strong>${esc(it.title)}</strong>
-          <span>${esc(it.body)}</span>
-        </div>`
-        )
-        .join("");
+    const bl = document.getElementById("arena-bottom-bullets");
+    if (bl) {
+      const latestLog = (data.updates_log && data.updates_log[data.updates_log.length - 1]) || null;
+      const bullets = latestLog ? latestLog.bullets.slice(0, 3) : [];
+      bl.innerHTML = bullets.map((b) => `<li>${esc(b)}</li>`).join("");
     }
   }
 

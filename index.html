@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hot Dog AI Race · 1-Page Overview</title>
+  <title>Hot Dog AI Arena · Bottom-Line Scoreboard</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,119 +14,72 @@
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">🌭</div>
         <div>
-          <h1 id="dash-title">Hot Dog AI Race Dashboard</h1>
-          <p id="dash-subtitle" class="subtitle">1-Page Highlights · 3 AI Agents Competing Over Time · Neutral Arena Judge by Antigravity</p>
+          <h1>Hot Dog AI Arena</h1>
+          <p class="subtitle">Neutral Judge · Same 100 Unseen Real Photos · Updated Every 15m</p>
         </div>
       </div>
 
       <div class="live-controls">
-        <div class="pill live-pill">
-          <span class="pulse-dot"></span>
-          <span>Live · Every 15m</span>
-        </div>
         <div class="pill meta-pill">
-          <span>Snapshot <strong id="snapshot-num">#9</strong></span>
-          <span class="sep">·</span>
-          <span id="updated-human">Loading...</span>
+          <span class="pulse-dot"></span>
+          <span><strong id="snapshot-num">#9</strong> · <span id="updated-human">Loading...</span></span>
         </div>
         <div class="pill countdown-pill">
           Next: <strong id="countdown">--:--</strong>
         </div>
-        <button id="refresh-btn" class="btn-refresh" type="button">↻ Reload</button>
+        <button id="refresh-btn" class="btn-refresh" type="button">↻</button>
       </div>
     </div>
 
-    <nav class="section-nav container" aria-label="Dashboard pages">
-      <a href="index.html" class="nav-chip nav-chip-active">🏠 1-Page Overview</a>
-      <a href="compare.html" class="nav-chip nav-chip-highlight">📋 30-Row Comparison Table →</a>
-      <a href="details.html" class="nav-chip">🔬 Full Deep Dive (10-Group Bars, Model Specs &amp; Glossary) →</a>
+    <nav class="section-nav container" aria-label="Pages">
+      <a href="index.html" class="nav-chip nav-chip-active">⚖️ Arena Scoreboard</a>
+      <a href="compare.html" class="nav-chip">📋 30-Row Comparison</a>
+      <a href="details.html" class="nav-chip">🔬 Deep Dive</a>
     </nav>
   </header>
 
-  <main class="container main-stack overview-stack">
-    <!-- 1. Live Race Headline + Score Legend -->
-    <section class="hero-banner card overview-hero">
-      <div class="hero-headline-row">
-        <span class="tag tag-hot">LIVE RACE HIGHLIGHTS</span>
-        <h2 id="analyst-headline">Loading latest analysis...</h2>
+  <main class="container main-stack arena-home-stack">
+    <!-- 1. Pure Bottom-Line Arena Scoreboard -->
+    <section class="card arena-hero-card">
+      <div class="section-head" style="margin-bottom:10px;">
+        <div>
+          <span class="scope-badge scope-fair">⚖️ ANTIGRAVITY NEUTRAL ARENA JUDGE · 100 UNSEEN REAL PHOTOS</span>
+          <h2>Who Actually Wins on Real Photos?</h2>
+        </div>
+        <span class="goal-chip">🎯 Target: 95%</span>
       </div>
-      <div class="score-legend-bar">
-        <span class="scope-badge scope-fair">⚖️ Neutral Arena Judge = Our 100 Unseen Real Photos (Apples-to-Apples!)</span>
-        <span class="scope-badge scope-self">⚠️ Self-Tested = Agent's Own Fake Photos (Not Comparable!)</span>
-      </div>
-      <div id="agy-folder-banner" class="callout callout-blue" style="display:none;padding:8px 12px;font-size:0.82rem;">
-        <strong>Folder Note:</strong> <span id="agy-folder-note"></span>
-      </div>
+      <div id="arena-scoreboard" class="scoreboard-list"></div>
     </section>
 
-    <!-- 2. The 3 Agents at a Glance (Compact Side-by-Side Highlights) -->
-    <section class="stack-section">
-      <div id="overview-podium" class="podium-grid"></div>
+    <!-- 2. Arena Accuracy Over Time Chart -->
+    <section class="card">
+      <div class="section-head" style="margin-bottom:8px;">
+        <div>
+          <span class="eyebrow">FAIR APPLES-TO-APPLES ACCURACY OVER TIME</span>
+          <h2>📈 Arena Score Over Time (100 Real Photos)</h2>
+        </div>
+      </div>
+      <div id="arena-time-chart" class="chart-wrap"></div>
     </section>
 
-    <!-- 3. Progress & Fair Accuracy Over Time (Side-by-Side Key Charts) -->
-    <section class="two-col-section">
-      <div class="card">
-        <div class="section-head">
-          <div>
-            <span class="scope-badge scope-fair" style="margin-bottom:5px;">⚖️ NEUTRAL ARENA JUDGE · 100 REAL PHOTOS</span>
-            <h2>⚖️ Fair Real-Photo Accuracy Over Time</h2>
-          </div>
+    <!-- 3. 3-Bullet Bottom Line -->
+    <section class="card">
+      <div class="section-head" style="margin-bottom:8px;">
+        <div>
+          <span class="eyebrow">LATEST 15-MINUTE TAKEAWAY</span>
+          <h2>⚡ Bottom Line</h2>
         </div>
-        <div id="arena-time-chart" class="chart-wrap"></div>
-        <p class="chart-note">All 3 frozen models tested on the exact same 100 unseen real photos (`ARENA-REAL-100-v1`) vs Stock Baseline A (55%) &amp; 95% goal.</p>
       </div>
-
-      <div class="card">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">OVER TIME · CLOCK &amp; TURN CURVES</span>
-            <h2>📈 Effort &amp; Progress Over Time</h2>
-          </div>
-          <div class="chart-switcher" id="overview-chart-switcher">
-            <button class="mini-btn active" data-metric="scores" type="button">Progress /100</button>
-            <button class="mini-btn" data-metric="turns" type="button">By Turn</button>
-            <button class="mini-btn" data-metric="real_downloaded" type="button">Real Photos</button>
-            <button class="mini-btn" data-metric="synthetic_accepted" type="button">Fake Accepted</button>
-          </div>
-        </div>
-        <div id="overview-progress-chart" class="chart-wrap"></div>
-        <p id="overview-chart-note" class="chart-note">Watch overtakes and pivots every 15 minutes from 7:50 AM onward!</p>
-      </div>
-    </section>
-
-    <!-- 4. Latest 15-Minute Progress Reports (Compact Top 3) + Links to Deep Dive -->
-    <section class="two-col-section">
-      <div class="card">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">LATEST 15-MINUTE HIGHLIGHTS</span>
-            <h2>📝 Latest Progress Reports</h2>
-          </div>
-          <a href="details.html#reports" class="mini-link">All snapshots →</a>
-        </div>
-        <div id="overview-reports" class="updates-feed" style="max-height:290px;"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">PLAIN-ENGLISH BOTTOM LINE</span>
-            <h2>⚡ Key Choices &amp; Takeaways</h2>
-          </div>
-          <a href="compare.html" class="mini-link">Full 30-row table →</a>
-        </div>
-        <div id="overview-takeaways" class="takeaway-list"></div>
-        <div class="overview-cta-row">
-          <a href="compare.html" class="btn-link">📋 30-Row Comparison Sheet →</a>
-          <a href="details.html" class="btn-secondary">🔬 Full Deep Dive (10-Group Bars &amp; Glossary) →</a>
-        </div>
+      <ul id="arena-bottom-bullets" class="bottom-bullets"></ul>
+      <div class="overview-cta-row">
+        <a href="compare.html" class="btn-link">📋 Full 30-Row Comparison →</a>
+        <a href="details.html" class="btn-secondary">🔬 10-Group Breakdown &amp; Deep Dive →</a>
       </div>
     </section>
   </main>
 
   <footer class="footer container">
-    <p>Hot Dog AI Race · 1-Page Highlights Overview · Updated every 15 minutes by Antigravity Neutral Arena Judge · <a href="compare.html">Comparison Sheet</a> · <a href="details.html">Full Deep Dive</a></p>
+    <p>Neutral Arena Judge (`ARENA-REAL-100-v1`) · Zero overlap with all 3 agents' folders · <a href="compare.html">Comparison</a> · <a href="details.html">Deep Dive</a></p>
   </footer>
 
   <script src="dashboard_data.js"></script>
