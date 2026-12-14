@@ -55,24 +55,24 @@
       },
       {
         cat: "progress",
-        title: "Self-Reported Pilot Score",
-        plain: "How well the agent's model scored on ITS OWN 100-photo test set (vs baseline Model A). Remember: each agent made its own test, so this isn't apples-to-apples yet!",
+        title: "⚠️ Self-Tested Pilot Score (NOT Apples-to-Apples)",
+        plain: "Each agent scored ITSELF on its OWN test photos! Useful to see if it beat Baseline A on its own test, but NOT a fair way to compare two different agents.",
         val: (c) => {
           if (c.pilot_breakdown) {
             const p = c.pilot_breakdown;
-            return `<strong style="color:${esc(c.color)}">${esc(c.short_name)}'s ${esc(p.challenger_name)}: ${p.b_total}/100</strong><div class="sub-line">Beat Baseline A (${p.a_total}/100) by <strong>+${p.delta_pp} pts</strong> on ${esc(p.track)}</div>`;
+            return `<div style="margin-bottom:5px;"><span class="scope-badge scope-self">⚠️ Self-Tested · Own Photos Only</span></div><strong style="color:${esc(c.color)}">${esc(c.short_name)}'s ${esc(p.challenger_name)}: ${p.b_total}/100</strong><div class="sub-line">Beat Baseline A (${p.a_total}/100) by <strong>+${p.delta_pp} pts</strong> on ${esc(p.track)}</div>`;
           }
-          return `<span class="muted-text">${esc(c.metrics.best_pilot_score)}</span><div class="sub-line">Needs labeled data first before training A &amp; B200.</div>`;
+          return `<div style="margin-bottom:5px;"><span class="scope-badge scope-self">⚠️ Self-Test Pending</span></div><span class="muted-text">${esc(c.metrics.best_pilot_score)}</span><div class="sub-line">Needs labeled data first before training A &amp; B200.</div>`;
         },
       },
       {
         cat: "progress",
-        title: "Fair Shared-Dataset Score",
-        plain: "How all 3 agents' frozen models perform on the EXACT SAME unseen photos — the only truly fair head-to-head test!",
+        title: "⚖️ Fair Apples-to-Apples Score (Shared Neutral Test)",
+        plain: "ALL 3 agents' frozen models tested on the EXACT SAME unseen photos — the ONLY truly fair head-to-head accuracy comparison!",
         val: (c) => {
           const a = arenaById[c.id];
           return a
-            ? `<strong>${esc(a.shared_score)}</strong><div class="sub-line">${esc(a.status_note)}</div>`
+            ? `<div style="margin-bottom:5px;"><span class="scope-badge scope-fair">⚖️ Apples-to-Apples · Shared Test</span></div><strong>${esc(a.shared_score)}</strong><div class="sub-line">${esc(a.status_note)}</div>`
             : `<span class="muted-text">Not run yet</span>`;
         },
       },

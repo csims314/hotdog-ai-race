@@ -117,10 +117,15 @@
   function renderPodium(data) {
     const sorted = [...data.competitors].sort((a, b) => a.rank - b.rank);
     const medals = { 1: "🥇 #1 Place", 2: "🥈 #2 Place", 3: "🥉 #3 Place" };
+    const arenaById = Object.fromEntries(
+      ((data.fair_arena && data.fair_arena.entries) || []).map((e) => [e.agent_id, e])
+    );
 
     document.getElementById("podium-grid").innerHTML = sorted
       .map((c) => {
         const bd = c.score_breakdown;
+        const arenaEntry = arenaById[c.id];
+        const sharedLabel = arenaEntry && arenaEntry.ready ? "Waiting for opponents" : "Not trained yet";
         const rows = [
           ["Code & App", bd.code_and_app],
           ["Synthetic Data", bd.synthetic_data],
@@ -138,7 +143,7 @@
             </div>
             <div class="score-circle">
               <span class="score-num">${c.overall_score}</span>
-              <span class="score-den">/ 100 pts</span>
+              <span class="score-den">/ 100 progress</span>
             </div>
           </div>
 
@@ -149,13 +154,15 @@
           </div>
 
           <div class="kpi-grid">
-            <div class="kpi-box">
-              <span class="kpi-label">Model Built By ${esc(c.name)}</span>
-              <span class="kpi-val">${esc(c.metrics.model_built_label)}</span>
+            <div class="kpi-box kpi-fair">
+              <span class="kpi-label">⚖️ Apples-to-Apples Test</span>
+              <span class="kpi-val">${esc(sharedLabel)}</span>
+              <span class="kpi-sub">Shared neutral photos (Fair!)</span>
             </div>
-            <div class="kpi-box">
-              <span class="kpi-label">Self-Reported Score</span>
+            <div class="kpi-box kpi-self">
+              <span class="kpi-label">⚠️ Self-Tested Score</span>
               <span class="kpi-val">${esc(c.metrics.best_pilot_score)}</span>
+              <span class="kpi-sub">${c.pilot_breakdown ? "Scored on own fake photos only" : "No model trained yet"}</span>
             </div>
             <div class="kpi-box">
               <span class="kpi-label">Fake Photos Made</span>
@@ -163,7 +170,7 @@
             </div>
             <div class="kpi-box">
               <span class="kpi-label">Real Photos Pool</span>
-              <span class="kpi-val">${c.metrics.real_downloaded.toLocaleString()} <small>(${c.metrics.real_verified} verified · $${Number(c.metrics.spend_usd).toFixed(2)})</small></span>
+              <span class="kpi-val">${c.metrics.real_downloaded.toLocaleString()} <small>(${c.metrics.real_verified} rev · $${Number(c.metrics.spend_usd).toFixed(2)})</small></span>
             </div>
           </div>
 
@@ -297,7 +304,10 @@
 
         return `
         <div class="pilot-card" style="border-top:4px solid ${esc(c.color)}">
-          <span class="agent-chip" style="border-color:${esc(c.color)};color:${esc(c.color)}">🤖 Built &amp; Tested By: ${esc(c.name)}</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <span class="scope-badge scope-self">⚠️ SELF-TESTED ON ${esc(c.short_name).toUpperCase()}'S OWN PHOTOS (NOT APPLES-TO-APPLES)</span>
+            <span class="agent-chip" style="margin:0;border-color:${esc(c.color)};color:${esc(c.color)}">🤖 Built By: ${esc(c.name)}</span>
+          </div>
           <h3>${esc(c.name)}'s ${esc(pb.challenger_name)} · ${esc(pb.track)}</h3>
           <div class="pilot-summary-row">
             <div class="pilot-stat">Pretrained Baseline A: <strong>${pb.a_total}%</strong> <small>(CI ${pb.a_ci[0]}–${pb.a_ci[1]}%)</small></div>
@@ -547,6 +557,14 @@
         ${xLabels}
         ${seriesSvg}
       </svg>`;
+
+    const noteEl = document.getElementById("time-chart-note");
+    if (noteEl) {
+      noteEl.textContent =
+        metricKey === "pilot_accuracy"
+          ? "⚠️ Caution: Pilot % is SELF-TESTED on each agent's own test photos — NOT an apples-to-apples shared test yet!"
+          : "Hover any dot to see exact numbers. Overall Score measures pipeline progress (/100); every 15 minutes a new point gets plotted!";
+    }
   }
 
   function renderTurnChart(data, filterAgent) {

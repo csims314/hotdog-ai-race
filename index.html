@@ -65,6 +65,10 @@
         <strong>Reality Check (Important ML Rule!):</strong>
         <span id="honest-caveat"></span>
       </div>
+      <div class="score-legend-bar">
+        <span class="scope-badge scope-fair">⚖️ Apples-to-Apples = Same Unseen Photos (Fair!)</span>
+        <span class="scope-badge scope-self">⚠️ Self-Tested = Agent's Own Test Photos (Not Comparable!)</span>
+      </div>
       <div id="agy-folder-banner" class="callout callout-blue" style="display:none;">
         <strong>Folder Detective Note:</strong>
         <span id="agy-folder-note"></span>
@@ -96,11 +100,11 @@
               <button class="mini-btn" data-metric="synthetic_generated" type="button">Fake Made</button>
               <button class="mini-btn" data-metric="synthetic_accepted" type="button">Fake Accepted</button>
               <button class="mini-btn" data-metric="real_downloaded" type="button">Real Photos</button>
-              <button class="mini-btn" data-metric="pilot_accuracy" type="button">Pilot %</button>
+              <button class="mini-btn" data-metric="pilot_accuracy" type="button">⚠️ Self-Test Pilot %</button>
             </div>
           </div>
           <div id="chart-wrap" class="chart-wrap"></div>
-          <p class="chart-note">Hover any dot to see exact numbers. Every 15 minutes a new point gets plotted automatically!</p>
+          <p id="time-chart-note" class="chart-note">Hover any dot to see exact numbers. Every 15 minutes a new point gets plotted automatically!</p>
         </div>
 
         <div class="card">
@@ -179,7 +183,7 @@
     <section id="arena" class="card arena-card">
       <div class="section-head">
         <div>
-          <span class="eyebrow">INDEPENDENT BENCHMARK · SAME PIXELS FOR EVERY AGENT</span>
+          <span class="scope-badge scope-fair" style="margin-bottom:6px;">⚖️ APPLES-TO-APPLES · SAME UNSEEN PHOTOS FOR ALL 3 AGENTS</span>
           <h2>⚖️ Fair Apples-to-Apples Arena (Shared Independent Dataset)</h2>
         </div>
         <span id="arena-status-badge" class="status-badge st-active">Not Run Yet · 1 / 3 Agents Ready</span>
@@ -195,8 +199,8 @@
     <section id="pilot" class="card">
       <div class="section-head">
         <div>
-          <span class="eyebrow">EACH AGENT'S OWN TEST SET (SELF-REPORTED · NOT APPLES-TO-APPLES YET)</span>
-          <h2>🧪 Agent-Reported 10-Category Scores (Baseline A vs Agent's Trained Model)</h2>
+          <span class="scope-badge scope-self" style="margin-bottom:6px;">⚠️ SELF-TESTED · EACH AGENT SCORING ITSELF ON ITS OWN PHOTOS (NOT APPLES-TO-APPLES!)</span>
+          <h2>🧪 Agent Self-Test Scores (Each Agent on Its Own Test Set)</h2>
         </div>
       </div>
       <p class="section-sub">
