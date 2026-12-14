@@ -3,6 +3,7 @@
   let currentData = null;
   let lastSnapshotNum = null;
   let activeChartMetric = "scores";
+  let activeOverviewMetric = "scores";
   let activeTurnAgent = "all";
 
   const STAGE_META = [
@@ -64,6 +65,7 @@
 
   function renderAll(data) {
     renderHeader(data);
+    renderOverview(data);
     renderMission(data);
     renderPodium(data);
     renderMilestones(data);
@@ -75,30 +77,154 @@
     renderTurnChart(data, activeTurnAgent);
     renderTurnsSwimlanes(data);
     renderUpdates(data);
-    renderGlossary(data, document.getElementById("glossary-search").value);
+    const gs = document.getElementById("glossary-search");
+    renderGlossary(data, gs ? gs.value : "");
   }
 
   function renderHeader(data) {
     const m = data.meta;
-    document.getElementById("dash-title").textContent = m.title;
-    document.getElementById("dash-subtitle").textContent = m.subtitle;
-    document.getElementById("snapshot-num").textContent = `#${m.snapshot_number}`;
-    document.getElementById("updated-human").textContent = m.updated_at_human;
-    document.getElementById("analyst-headline").textContent = m.analyst_headline;
-    document.getElementById("honest-caveat").textContent = m.honest_caveat;
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set("snapshot-num", `#${m.snapshot_number}`);
+    set("updated-human", m.updated_at_human);
+    set("analyst-headline", m.analyst_headline);
+    set("honest-caveat", m.honest_caveat);
 
     const agyBanner = document.getElementById("agy-folder-banner");
-    if (m.agy_folder_note) {
-      agyBanner.style.display = "block";
-      document.getElementById("agy-folder-note").textContent = m.agy_folder_note;
+    if (agyBanner) {
+      if (m.agy_folder_note) {
+        agyBanner.style.display = "block";
+        set("agy-folder-note", m.agy_folder_note);
+      } else {
+        agyBanner.style.display = "none";
+      }
+    }
+  }
+
+  function renderOverview(data) {
+    const pod = document.getElementById("overview-podium");
+    if (!pod) return;
+
+    const sorted = [...data.competitors].sort((a, b) => a.rank - b.rank);
+    const medals = { 1: "🥇 #1", 2: "🥈 #2", 3: "🥉 #3" };
+    const arenaById = Object.fromEntries(
+      ((data.fair_arena && data.fair_arena.entries) || []).map((e) => [e.agent_id, e])
+    );
+
+    pod.innerHTML = sorted
+      .map((c) => {
+        const ae = arenaById[c.id];
+        const arenaVal = ae && ae.arena_pct != null ? `${ae.arena_pct}% (${ae.arena_correct}/100)` : "Waiting on model";
+        return `
+        <article class="ai-card" style="--accent:${esc(c.color)};padding:16px;gap:10px;">
+          <div class="ai-card-top">
+            <div>
+              <div class="rank-medal rank-${c.rank}">${medals[c.rank] || `#${c.rank}`} · ${esc(c.badge)}</div>
+              <h3 class="ai-name" style="font-size:1.3rem">${esc(c.name)}</h3>
+            </div>
+            <div class="score-circle" style="min-width:68px;padding:6px 8px;">
+              <span class="score-num" style="font-size:1.45rem">${c.overall_score}</span>
+              <span class="score-den">/ 100</span>
+            </div>
+          </div>
+          <div class="stage-pill" style="font-size:0.78rem;padding:5px 9px;">⚡ ${esc(c.status_stage)}</div>
+          <div class="kpi-grid">
+            <div class="kpi-box kpi-fair">
+              <span class="kpi-label">⚖️ Neutral Arena Judge</span>
+              <span class="kpi-val">${esc(arenaVal)}</span>
+              <span class="kpi-sub">Our 100 real photos (A = 55%)</span>
+            </div>
+            <div class="kpi-box kpi-self">
+              <span class="kpi-label">⚠️ Self-Tested Pilot</span>
+              <span class="kpi-val">${esc(c.metrics.best_pilot_score)}</span>
+              <span class="kpi-sub">Own fake photos only</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Fake / Real Photos</span>
+              <span class="kpi-val">${c.metrics.synthetic_accepted.toLocaleString()} ok · ${c.metrics.real_downloaded.toLocaleString()} real</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Train Speed · Spend</span>
+              <span class="kpi-val">${esc(c.metrics.training_time.split(" ")[0].replace(/s$/, ""))}s · $${Number(c.metrics.spend_usd).toFixed(2)}</span>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    renderArenaTimeChart(data);
+    renderOverviewProgressChart(data, activeOverviewMetric);
+
+    const repEl = document.getElementById("overview-reports");
+    if (repEl) {
+      const top3 = [...(data.updates_log || [])].reverse().slice(0, 3);
+      repEl.innerHTML = top3
+        .map(
+          (u) => `
+        <div class="update-entry">
+          <div class="update-meta">Snapshot #${u.snapshot} · ${esc(u.time)}</div>
+          <div class="update-title">${esc(u.title)}</div>
+          <ul>${u.bullets.slice(0, 3).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+        </div>`
+        )
+        .join("");
+    }
+
+    const tkEl = document.getElementById("overview-takeaways");
+    if (tkEl) {
+      const items = [
+        {
+          col: "#7b61ff",
+          title: "⚖️ Neutral Arena Judge Reality Check (100 Unseen Real Photos)",
+          body: (data.fair_arena && data.fair_arena.explainer) || "",
+        },
+        {
+          col: "#3a86ff",
+          title: "🧠 Inside All 3 Models (Plain English)",
+          body: (data.model_architecture_explainer && data.model_architecture_explainer.bottom_line) || "",
+        },
+        ...sorted.map((c) => ({
+          col: c.color,
+          title: `${medals[c.rank] || ""} ${c.name} — Next Move`,
+          body: (c.compare_extras && c.compare_extras.next_move) || c.technical_choices.strength,
+        })),
+      ];
+      tkEl.innerHTML = items
+        .map(
+          (it) => `
+        <div class="takeaway-item" style="--accent:${esc(it.col)}">
+          <strong>${esc(it.title)}</strong>
+          <span>${esc(it.body)}</span>
+        </div>`
+        )
+        .join("");
+    }
+  }
+
+  function renderOverviewProgressChart(data, mode) {
+    const wrap = document.getElementById("overview-progress-chart");
+    if (!wrap) return;
+    const noteEl = document.getElementById("overview-chart-note");
+    if (mode === "turns") {
+      renderTurnChartInto(wrap, data, "all");
+      if (noteEl) noteEl.textContent = "Progress score (/100) from Turn 1 to each agent's latest turn — amber dots = pivots, purple = milestones!";
     } else {
-      agyBanner.style.display = "none";
+      renderTimeChartInto(wrap, data, mode);
+      if (noteEl) {
+        noteEl.textContent =
+          mode === "real_downloaded"
+            ? "Total real Wikimedia/Flickr photos downloaded over time by each agent."
+            : mode === "synthetic_accepted"
+            ? "Blind-verified fake training photos accepted over time (target: 200 -> 800 -> 2,000)."
+            : "Overall pipeline progress (/100) from 7:50 AM onward — updated every 15 minutes!";
+      }
     }
   }
 
   function renderMission(data) {
+    const mEl = document.getElementById("mission-text");
+    if (!mEl) return;
     const ex = data.challenge_explainer;
-    document.getElementById("mission-text").textContent = ex.mission;
+    mEl.textContent = ex.mission;
     document.getElementById("bun-rule-text").textContent = ex.bun_rule;
     document.getElementById("win-conditions").innerHTML = ex.win_conditions
       .map(
@@ -115,6 +241,8 @@
   }
 
   function renderPodium(data) {
+    const grid = document.getElementById("podium-grid");
+    if (!grid) return;
     const sorted = [...data.competitors].sort((a, b) => a.rank - b.rank);
     const medals = { 1: "🥇 #1 Place", 2: "🥈 #2 Place", 3: "🥉 #3 Place" };
     const arenaById = Object.fromEntries(
@@ -200,10 +328,12 @@
   }
 
   function renderMilestones(data) {
+    const tbody = document.getElementById("milestone-tbody");
+    if (!tbody) return;
     const byId = Object.fromEntries(data.competitors.map((c) => [c.id, c]));
     const order = ["codex", "agy", "claude"];
 
-    document.getElementById("milestone-tbody").innerHTML = STAGE_META.map((st) => {
+    tbody.innerHTML = STAGE_META.map((st) => {
       const cells = order
         .map((id) => {
           const comp = byId[id];
@@ -233,12 +363,13 @@
 
   function renderArena(data) {
     const arena = data.fair_arena;
-    if (!arena) return;
+    const grid = document.getElementById("arena-grid");
+    if (!arena || !grid) return;
     document.getElementById("arena-status-badge").textContent = arena.status_badge;
     document.getElementById("arena-explainer").textContent = arena.explainer;
 
     const byId = Object.fromEntries(data.competitors.map((c) => [c.id, c]));
-    document.getElementById("arena-grid").innerHTML = arena.entries
+    grid.innerHTML = arena.entries
       .map((e) => {
         const comp = byId[e.agent_id];
         const col = comp ? comp.color : "#64748b";
@@ -374,8 +505,10 @@
   }
 
   function renderPilot(data) {
+    const el = document.getElementById("pilot-container");
+    if (!el) return;
     const sorted = [...data.competitors].sort((a, b) => a.rank - b.rank);
-    document.getElementById("pilot-container").innerHTML = sorted
+    el.innerHTML = sorted
       .map((c) => {
         const pb = c.pilot_breakdown;
         if (!pb) {
@@ -519,9 +652,12 @@
   }
 
   function renderCompare(data) {
+    const dataGrid = document.getElementById("data-compare-grid");
+    const techGrid = document.getElementById("tech-compare-grid");
+    if (!dataGrid || !techGrid) return;
     const sorted = [...data.competitors].sort((a, b) => a.rank - b.rank);
 
-    document.getElementById("data-compare-grid").innerHTML = sorted
+    dataGrid.innerHTML = sorted
       .map(
         (c) => `
       <div class="compare-card" style="--accent:${esc(c.color)}">
@@ -582,6 +718,21 @@
 
   function renderChart(data, metricKey) {
     const wrap = document.getElementById("chart-wrap");
+    if (!wrap) return;
+    renderTimeChartInto(wrap, data, metricKey);
+
+    const noteEl = document.getElementById("time-chart-note");
+    if (noteEl) {
+      noteEl.textContent =
+        metricKey === "pilot_accuracy"
+          ? "⚠️ Caution: Pilot % is SELF-TESTED on each agent's own test photos — NOT an apples-to-apples shared test!"
+          : metricKey === "arena_accuracy"
+          ? "⚖️ NEUTRAL ARENA JUDGE: Fair apples-to-apples accuracy (%) on Antigravity's locked 100 unseen real photos (Baseline A = 55%)!"
+          : "Hover any dot to see exact numbers. Overall Score measures pipeline progress (/100); every 15 minutes a new point gets plotted!";
+    }
+  }
+
+  function renderTimeChartInto(wrap, data, metricKey) {
     const hist = data.history || [];
     const byId = Object.fromEntries(data.competitors.map((c) => [c.id, c]));
     const ids = ["codex", "agy", "claude"];
@@ -667,21 +818,15 @@
         ${xLabels}
         ${seriesSvg}
       </svg>`;
-
-    const noteEl = document.getElementById("time-chart-note");
-    if (noteEl) {
-      noteEl.textContent =
-        metricKey === "pilot_accuracy"
-          ? "⚠️ Caution: Pilot % is SELF-TESTED on each agent's own test photos — NOT an apples-to-apples shared test!"
-          : metricKey === "arena_accuracy"
-          ? "⚖️ NEUTRAL ARENA JUDGE: Fair apples-to-apples accuracy (%) on Antigravity's locked 100 unseen real photos (Baseline A = 55%)!"
-          : "Hover any dot to see exact numbers. Overall Score measures pipeline progress (/100); every 15 minutes a new point gets plotted!";
-    }
   }
 
   function renderTurnChart(data, filterAgent) {
     const wrap = document.getElementById("turn-chart-wrap");
     if (!wrap) return;
+    renderTurnChartInto(wrap, data, filterAgent);
+  }
+
+  function renderTurnChartInto(wrap, data, filterAgent) {
     const turnsMap = data.agent_turns || {};
     const byId = Object.fromEntries(data.competitors.map((c) => [c.id, c]));
     const ids = filterAgent === "all" ? ["codex", "claude", "agy"] : [filterAgent];
@@ -798,8 +943,10 @@
   }
 
   function renderUpdates(data) {
+    const el = document.getElementById("updates-feed");
+    if (!el) return;
     const items = [...(data.updates_log || [])].reverse();
-    document.getElementById("updates-feed").innerHTML = items
+    el.innerHTML = items
       .map(
         (u) => `
       <div class="update-entry">
@@ -812,11 +959,13 @@
   }
 
   function renderGlossary(data, query = "") {
+    const el = document.getElementById("glossary-grid");
+    if (!el) return;
     const q = query.trim().toLowerCase();
     const list = (data.glossary || []).filter(
       (g) => !q || g.term.toLowerCase().includes(q) || g.plain.toLowerCase().includes(q)
     );
-    document.getElementById("glossary-grid").innerHTML =
+    el.innerHTML =
       list.length > 0
         ? list
             .map(
@@ -878,9 +1027,21 @@
     });
   });
 
-  document.getElementById("glossary-search").addEventListener("input", (e) => {
-    if (currentData) renderGlossary(currentData, e.target.value);
+  document.querySelectorAll("#overview-chart-switcher .mini-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#overview-chart-switcher .mini-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeOverviewMetric = btn.dataset.metric;
+      if (currentData) renderOverviewProgressChart(currentData, activeOverviewMetric);
+    });
   });
+
+  const gSearch = document.getElementById("glossary-search");
+  if (gSearch) {
+    gSearch.addEventListener("input", (e) => {
+      if (currentData) renderGlossary(currentData, e.target.value);
+    });
+  }
 
   // Boot + live polling every 30 seconds
   fetchLatest(false);

@@ -1066,6 +1066,72 @@ h3 {
   border-color: #c7ddff;
 }
 
+.nav-chip-active {
+  background: var(--ink);
+  color: #fff !important;
+  border-color: var(--ink);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.btn-secondary:hover {
+  background: var(--surface);
+}
+
+.mini-link {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.overview-stack {
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.overview-hero {
+  padding: 16px 20px;
+}
+
+.takeaway-list {
+  display: grid;
+  gap: 10px;
+}
+
+.takeaway-item {
+  background: var(--surface-alt);
+  border-left: 4px solid var(--accent, var(--blue));
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+
+.takeaway-item strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+
+.overview-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
 .compare-toolbar {
   display: flex;
   flex-wrap: wrap;

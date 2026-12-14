@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hot Dog AI Race Dashboard</title>
+  <title>Hot Dog AI Race · 1-Page Overview</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -15,329 +15,120 @@
         <div class="brand-icon" aria-hidden="true">🌭</div>
         <div>
           <h1 id="dash-title">Hot Dog AI Race Dashboard</h1>
-          <p id="dash-subtitle" class="subtitle">3 Independent AI Agents (Codex, Claude, AGY) Competing · Tracked by Antigravity</p>
+          <p id="dash-subtitle" class="subtitle">1-Page Highlights · 3 AI Agents Competing Over Time · Neutral Arena Judge by Antigravity</p>
         </div>
       </div>
 
       <div class="live-controls">
         <div class="pill live-pill">
           <span class="pulse-dot"></span>
-          <span>Live AI Analyst · Every 15m</span>
+          <span>Live · Every 15m</span>
         </div>
         <div class="pill meta-pill">
-          <span>Snapshot <strong id="snapshot-num">#4</strong></span>
+          <span>Snapshot <strong id="snapshot-num">#9</strong></span>
           <span class="sep">·</span>
           <span id="updated-human">Loading...</span>
         </div>
-        <div class="pill countdown-pill" title="Countdown until the next scheduled 15-minute AI check">
-          Next check: <strong id="countdown">--:--</strong>
+        <div class="pill countdown-pill">
+          Next: <strong id="countdown">--:--</strong>
         </div>
-        <button id="refresh-btn" class="btn-refresh" type="button">↻ Reload Now</button>
+        <button id="refresh-btn" class="btn-refresh" type="button">↻ Reload</button>
       </div>
     </div>
 
-    <nav class="section-nav container" aria-label="Dashboard sections">
-      <a href="#reports" class="nav-chip">📝 Progress Reports</a>
-      <a href="#timeline" class="nav-chip">📈 Charts &amp; Turns</a>
-      <a href="#leaderboard" class="nav-chip">🏆 Rankings</a>
-      <a href="compare.html" class="nav-chip nav-chip-highlight">📋 Big Comparison Table →</a>
-      <a href="#milestones" class="nav-chip">📊 Pipeline</a>
-      <a href="#arena" class="nav-chip">⚖️ Fair Shared Test</a>
-      <a href="#pilot" class="nav-chip">🧪 Self-Reported Scores</a>
-      <a href="#models-deepdive" class="nav-chip">🧠 Model Specs &amp; Layers</a>
-      <a href="#compare" class="nav-chip">⚙️ Tech vs Data</a>
-      <a href="#mission" class="nav-chip">🎯 The Mission</a>
-      <a href="#glossary" class="nav-chip">📖 ML Dictionary</a>
+    <nav class="section-nav container" aria-label="Dashboard pages">
+      <a href="index.html" class="nav-chip nav-chip-active">🏠 1-Page Overview</a>
+      <a href="compare.html" class="nav-chip nav-chip-highlight">📋 30-Row Comparison Table →</a>
+      <a href="details.html" class="nav-chip">🔬 Full Deep Dive (10-Group Bars, Model Specs &amp; Glossary) →</a>
     </nav>
   </header>
 
-  <main class="container main-stack">
-    <!-- TOP OF PAGE: Headline + 15-Minute Progress Reports -->
-    <section class="hero-banner card">
+  <main class="container main-stack overview-stack">
+    <!-- 1. Live Race Headline + Score Legend -->
+    <section class="hero-banner card overview-hero">
       <div class="hero-headline-row">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-          <span class="tag tag-hot">LIVE RACE REPORT</span>
-          <a href="compare.html" class="btn-link">📋 Open 22-Row Side-by-Side Comparison Sheet →</a>
-        </div>
+        <span class="tag tag-hot">LIVE RACE HIGHLIGHTS</span>
         <h2 id="analyst-headline">Loading latest analysis...</h2>
       </div>
-      <div class="callout callout-amber">
-        <strong>Reality Check (Important ML Rule!):</strong>
-        <span id="honest-caveat"></span>
-      </div>
       <div class="score-legend-bar">
-        <span class="scope-badge scope-fair">⚖️ Apples-to-Apples = Same Unseen Photos (Fair!)</span>
-        <span class="scope-badge scope-self">⚠️ Self-Tested = Agent's Own Test Photos (Not Comparable!)</span>
+        <span class="scope-badge scope-fair">⚖️ Neutral Arena Judge = Our 100 Unseen Real Photos (Apples-to-Apples!)</span>
+        <span class="scope-badge scope-self">⚠️ Self-Tested = Agent's Own Fake Photos (Not Comparable!)</span>
       </div>
-      <div id="agy-folder-banner" class="callout callout-blue" style="display:none;">
-        <strong>Folder Detective Note:</strong>
-        <span id="agy-folder-note"></span>
+      <div id="agy-folder-banner" class="callout callout-blue" style="display:none;padding:8px 12px;font-size:0.82rem;">
+        <strong>Folder Note:</strong> <span id="agy-folder-note"></span>
       </div>
     </section>
 
-    <!-- 15-Minute Progress Reports (Moved to Top of Page!) -->
-    <section id="reports" class="card">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">LATEST FIRST · UPDATED EVERY 15 MINUTES</span>
-          <h2>📝 15-Minute Progress Reports</h2>
-        </div>
-      </div>
-      <div id="updates-feed" class="updates-feed"></div>
+    <!-- 2. The 3 Agents at a Glance (Compact Side-by-Side Highlights) -->
+    <section class="stack-section">
+      <div id="overview-podium" class="podium-grid"></div>
     </section>
 
-    <!-- Race Timeline & Turn-by-Turn Charts -->
-    <section id="timeline" class="stack-section">
-      <div class="two-col-section">
-        <div class="card">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">CLOCK TIME · MORNING RACE + EVERY 15-MIN CHECK</span>
-              <h2>📈 Progress Over Time (All 3 Agents)</h2>
-            </div>
-            <div class="chart-switcher" id="time-chart-switcher">
-              <button class="mini-btn active" data-metric="scores" type="button">Score /100</button>
-              <button class="mini-btn" data-metric="arena_accuracy" type="button">⚖️ Arena Judge %</button>
-              <button class="mini-btn" data-metric="synthetic_generated" type="button">Fake Made</button>
-              <button class="mini-btn" data-metric="synthetic_accepted" type="button">Fake Accepted</button>
-              <button class="mini-btn" data-metric="real_downloaded" type="button">Real Photos</button>
-              <button class="mini-btn" data-metric="pilot_accuracy" type="button">⚠️ Self-Test Pilot %</button>
-            </div>
-          </div>
-          <div id="chart-wrap" class="chart-wrap"></div>
-          <p id="time-chart-note" class="chart-note">Hover any dot to see exact numbers. Every 15 minutes a new point gets plotted automatically!</p>
-        </div>
-
-        <div class="card">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">TURN NUMBER (T1 → LATEST TURN) · ALL 3 AGENTS OVERLAID</span>
-              <h2>🪜 Progress by Turn (Turn-by-Turn Curve)</h2>
-            </div>
-            <div class="chart-switcher" id="turn-agent-filter">
-              <button class="mini-btn active" data-agent="all" type="button">All 3</button>
-              <button class="mini-btn" data-agent="codex" type="button">Codex</button>
-              <button class="mini-btn" data-agent="claude" type="button">Claude</button>
-              <button class="mini-btn" data-agent="agy" type="button">AGY</button>
-            </div>
-          </div>
-          <div id="turn-chart-wrap" class="chart-wrap"></div>
-          <p class="chart-note">Compares how fast each AI agent climbed from Turn 1 to its latest turn — including dips/pivots when something broke!</p>
-        </div>
-      </div>
-
-      <!-- Per-Agent Turn-by-Turn Journey Cards -->
+    <!-- 3. Progress & Fair Accuracy Over Time (Side-by-Side Key Charts) -->
+    <section class="two-col-section">
       <div class="card">
         <div class="section-head">
           <div>
-            <span class="eyebrow">EVERY SINGLE TURN OF EACH AI AGENT</span>
-            <h2>🎬 Turn-by-Turn Journey (What Happened on Each Turn?)</h2>
-          </div>
-          <div class="turn-legend">
-            <span><i class="dot-legend dot-gain"></i> Progress</span>
-            <span><i class="dot-legend dot-pivot"></i> Setback / Pivot</span>
-            <span><i class="dot-legend dot-star"></i> Big Milestone</span>
+            <span class="scope-badge scope-fair" style="margin-bottom:5px;">⚖️ NEUTRAL ARENA JUDGE · 100 REAL PHOTOS</span>
+            <h2>⚖️ Fair Real-Photo Accuracy Over Time</h2>
           </div>
         </div>
-        <div id="turns-swimlanes" class="compare-3col"></div>
-      </div>
-    </section>
-
-    <!-- Podium / Rankings -->
-    <section id="leaderboard" class="stack-section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">LIVE STANDINGS · RANKED OUT OF 100 POINTS</span>
-          <h2>🏆 AI Leaderboard &amp; Progress Ranks</h2>
-        </div>
-        <div class="rubric-hint">
-          Score = Code &amp; App (20) + Synthetic Data (25) + Models &amp; Pilot (25) + Real Photos (20) + Rigor (10)
-        </div>
-      </div>
-      <div id="podium-grid" class="podium-grid"></div>
-    </section>
-
-    <!-- 6-Stage Milestone Matrix -->
-    <section id="milestones" class="card">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">STEP-BY-STEP CHALLENGE CHECKLIST</span>
-          <h2>📊 Where Is Each AI in the Pipeline?</h2>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="matrix-table" id="milestone-table">
-          <thead>
-            <tr>
-              <th>Challenge Stage (What It Means)</th>
-              <th>Codex Agent</th>
-              <th>AGY Agent</th>
-              <th>Claude Agent</th>
-            </tr>
-          </thead>
-          <tbody id="milestone-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Fair Shared-Dataset Head-to-Head Arena -->
-    <section id="arena" class="card arena-card">
-      <div class="section-head">
-        <div>
-          <span class="scope-badge scope-fair" style="margin-bottom:6px;">⚖️ NEUTRAL ARENA JUDGE (ANTIGRAVITY) · 100 UNSEEN REAL PHOTOS · ZERO OVERLAP</span>
-          <h2>⚖️ Fair Apples-to-Apples Arena (Our Independent Real-Photo Test!)</h2>
-        </div>
-        <span id="arena-status-badge" class="status-badge st-done">LIVE · 2 / 3 Agents Scored</span>
-      </div>
-      <div class="callout callout-purple" style="margin-bottom:14px;">
-        <strong>⚖️ Neutral Arena Judge Verdict (Antigravity's Own 100-Photo Real Test):</strong>
-        <span id="arena-explainer"></span>
-      </div>
-      <div id="arena-grid" class="compare-3col" style="margin-bottom:18px;"></div>
-
-      <div class="two-col-section" style="margin-top:8px;">
-        <div class="pilot-card" style="border-top:4px solid var(--purple);background:#fff;">
-          <span class="scope-badge scope-fair" style="margin-bottom:6px;">⚖️ NEUTRAL ARENA JUDGE · ACCURACY OVER TIME</span>
-          <h3>📈 Fair Real-Photo Accuracy Over Time (100 Unseen Real Photos)</h3>
-          <p class="section-sub" style="margin-bottom:8px;">Every 15 minutes, we re-run every agent's latest frozen model on our exact same locked 100 real photos so you can watch true real-world accuracy climb!</p>
-          <div id="arena-time-chart" class="chart-wrap"></div>
-        </div>
-        <div class="pilot-card" style="border-top:4px solid var(--purple);background:#fff;">
-          <span class="scope-badge scope-fair" style="margin-bottom:6px;">⚖️ NEUTRAL ARENA JUDGE · 10-GROUP BREAKDOWN</span>
-          <h3>🔬 Head-to-Head Across All 10 Real Categories (Same Pixels!)</h3>
-          <p class="section-sub" style="margin-bottom:8px;">Baseline A vs Codex Agent vs Claude Agent on the exact same 10 real photos per group (`ARENA-REAL-100-v1`).</p>
-          <div id="arena-groups-chart" class="group-bars"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10-Category Pilot / Exam Breakdown (Self-Reported) -->
-    <section id="pilot" class="card">
-      <div class="section-head">
-        <div>
-          <span class="scope-badge scope-self" style="margin-bottom:6px;">⚠️ SELF-TESTED · EACH AGENT SCORING ITSELF ON ITS OWN PHOTOS (NOT APPLES-TO-APPLES!)</span>
-          <h2>🧪 Agent Self-Test Scores (Each Agent on Its Own Test Set)</h2>
-        </div>
-      </div>
-      <p class="section-sub">
-        In ML, an overall percentage can hide silly blind spots (like only spotting hot dogs when there's a bun!). That's why the exam tests <strong>10 separate categories</strong> — from plain bunless franks to bratwurst disguised in a hot dog bun.
-      </p>
-      <div id="pilot-container" class="pilot-grid"></div>
-    </section>
-
-    <!-- Model Architecture, Parameters, Layers & Training Deep-Dive -->
-    <section id="models-deepdive" class="stack-section">
-      <div class="card">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">UNDER THE HOOD · PARAMS, INPUT WIDTH, LAYERS &amp; TRAINING TIME</span>
-            <h2>🧠 Model Architecture &amp; Training Specs Comparison</h2>
-          </div>
-        </div>
-
-        <div class="callout callout-purple" style="margin-bottom:12px;">
-          <strong id="cnn-vs-tx-title">Simple Explanation: Are These Tiny Models "Transformers" Like ChatGPT?</strong>
-          <p id="cnn-vs-tx-body" style="margin:6px 0 0;"></p>
-        </div>
-
-        <div class="callout callout-blue" style="margin-bottom:16px;">
-          <strong>TL;DR — How Are the 3 Agents' Models Actually Different?</strong>
-          <p id="model-bottom-line" style="margin:6px 0 0;"></p>
-        </div>
-
-        <h3 style="margin-bottom:10px;">🎮 The 4 Upgrade Levels (From Stock AI to Backup Brain)</h3>
-        <div id="model-ladder-grid" class="ladder-grid"></div>
+        <div id="arena-time-chart" class="chart-wrap"></div>
+        <p class="chart-note">All 3 frozen models tested on the exact same 100 unseen real photos (`ARENA-REAL-100-v1`) vs Stock Baseline A (55%) &amp; 95% goal.</p>
       </div>
 
       <div class="card">
         <div class="section-head">
           <div>
-            <span class="eyebrow">NO JARGON · SIDE-BY-SIDE COMPARISON OF THE 3 MODELS</span>
-            <h2>🔬 How Each Agent's Model Compares (Size, Speed, Layers &amp; Data)</h2>
+            <span class="eyebrow">OVER TIME · CLOCK &amp; TURN CURVES</span>
+            <h2>📈 Effort &amp; Progress Over Time</h2>
+          </div>
+          <div class="chart-switcher" id="overview-chart-switcher">
+            <button class="mini-btn active" data-metric="scores" type="button">Progress /100</button>
+            <button class="mini-btn" data-metric="turns" type="button">By Turn</button>
+            <button class="mini-btn" data-metric="real_downloaded" type="button">Real Photos</button>
+            <button class="mini-btn" data-metric="synthetic_accepted" type="button">Fake Accepted</button>
           </div>
         </div>
-        <div class="table-wrap big-table-wrap">
-          <table class="big-compare-table" id="model-specs-table">
-            <thead id="model-specs-thead"></thead>
-            <tbody id="model-specs-tbody"></tbody>
-          </table>
-        </div>
+        <div id="overview-progress-chart" class="chart-wrap"></div>
+        <p id="overview-chart-note" class="chart-note">Watch overtakes and pivots every 15 minutes from 7:50 AM onward!</p>
       </div>
     </section>
 
-    <!-- Technical Choices & Data Choices Comparison -->
-    <section id="compare" class="stack-section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">UNDER THE HOOD · EXPLAINED WITHOUT JARGON</span>
-          <h2>⚙️ Technical Choices vs 🍕 Data Choices</h2>
-        </div>
-        <div class="toggle-tabs" role="tablist">
-          <button class="tab-btn active" data-tab="data" type="button">🍕 Data Choices (The Secret Sauce!)</button>
-          <button class="tab-btn" data-tab="tech" type="button">⚙️ Technical Choices (Code &amp; Compute)</button>
-          <button class="tab-btn" data-tab="both" type="button">🔍 Show Both</button>
-        </div>
-      </div>
-
-      <div id="panel-data" class="card compare-panel">
-        <h3>🍕 Data Choices: Where Do the Photos &amp; Labels Come From?</h3>
-        <p class="section-sub">
-          Ask any ML engineer: <strong>data beats fancy math every single time.</strong> If an AI trains on bad fake photos or sloppy labels, even a supercomputer won't save it. Here's how the 3 AIs are building their datasets:
-        </p>
-        <div id="data-compare-grid" class="compare-3col"></div>
-      </div>
-
-      <div id="panel-tech" class="card compare-panel hidden">
-        <h3>⚙️ Technical Choices: Code, Servers, Math &amp; Speed Tricks</h3>
-        <p class="section-sub">
-          All three AIs have to follow the same model rules (start with MobileNetV3-Small at 512×512 → 224×224), but they made totally different engineering choices for web apps, padding, and GPUs:
-        </p>
-        <div id="tech-compare-grid" class="compare-3col"></div>
-      </div>
-    </section>
-
-    <!-- 20-Second Beginner Mission Explainer -->
-    <section id="mission" class="card">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">NEW TO MACHINE LEARNING? START HERE</span>
-          <h2>🎯 What Are These 3 AIs Trying To Do?</h2>
-        </div>
-      </div>
-      <div class="mission-grid">
-        <div class="mission-box">
-          <h3>🤖 The Big Experiment</h3>
-          <p id="mission-text"></p>
-          <div class="bun-rule-box">
-            <strong>🌭 The #1 Rule — Bun Optional!</strong>
-            <p id="bun-rule-text"></p>
+    <!-- 4. Latest 15-Minute Progress Reports (Compact Top 3) + Links to Deep Dive -->
+    <section class="two-col-section">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">LATEST 15-MINUTE HIGHLIGHTS</span>
+            <h2>📝 Latest Progress Reports</h2>
           </div>
+          <a href="details.html#reports" class="mini-link">All snapshots →</a>
         </div>
-        <div class="mission-box">
-          <h3>🏁 How Does an AI Win?</h3>
-          <div id="win-conditions" class="win-list"></div>
-        </div>
+        <div id="overview-reports" class="updates-feed" style="max-height:290px;"></div>
       </div>
-    </section>
 
-    <!-- ML Dictionary for Beginners -->
-    <section id="glossary" class="card">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">PLAIN-ENGLISH CHEAT SHEET</span>
-          <h2>📖 Machine Learning Dictionary (No PhD Required!)</h2>
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">PLAIN-ENGLISH BOTTOM LINE</span>
+            <h2>⚡ Key Choices &amp; Takeaways</h2>
+          </div>
+          <a href="compare.html" class="mini-link">Full 30-row table →</a>
         </div>
-        <input id="glossary-search" class="search-input" type="search" placeholder="Search ML terms (e.g. leakage, parameters)..." />
+        <div id="overview-takeaways" class="takeaway-list"></div>
+        <div class="overview-cta-row">
+          <a href="compare.html" class="btn-link">📋 30-Row Comparison Sheet →</a>
+          <a href="details.html" class="btn-secondary">🔬 Full Deep Dive (10-Group Bars &amp; Glossary) →</a>
+        </div>
       </div>
-      <div id="glossary-grid" class="glossary-grid"></div>
     </section>
   </main>
 
   <footer class="footer container">
-    <p>Hot Dog AI Race Dashboard · Read-only monitor watching <code>AGYHotDog</code> (<code>hotdog/</code>), <code>CodexHotDog</code>, and <code>ClaudeHotDog</code> · Auto-polls for updates every 30s.</p>
+    <p>Hot Dog AI Race · 1-Page Highlights Overview · Updated every 15 minutes by Antigravity Neutral Arena Judge · <a href="compare.html">Comparison Sheet</a> · <a href="details.html">Full Deep Dive</a></p>
   </footer>
 
-  <!-- Offline file:// fallback script (auto-synced from dashboard_data.json) -->
   <script src="dashboard_data.js"></script>
   <script src="app.js"></script>
 </body>
