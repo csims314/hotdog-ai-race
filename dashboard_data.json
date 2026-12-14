@@ -2,12 +2,12 @@
   "meta": {
     "title": "Hot Dog AI Race Dashboard",
     "subtitle": "3 Independent AI Agents (Codex, Claude, AGY) Competing \u00b7 Tracked by Antigravity",
-    "snapshot_number": 12,
-    "updated_at_iso": "2026-12-14T10:50:00-06:00",
-    "updated_at_human": "Dec 14, 2026 \u00b7 10:50 AM CST",
-    "next_update_iso": "2026-12-14T11:05:00-06:00",
+    "snapshot_number": 13,
+    "updated_at_iso": "2026-12-14T11:05:00-06:00",
+    "updated_at_human": "Dec 14, 2026 \u00b7 11:05 AM CST",
+    "next_update_iso": "2026-12-14T11:20:00-06:00",
     "interval_minutes": 15,
-    "analyst_headline": "FRONTIER AI BLIND TESTED: Even Gemini 4 Neon scored 90/100 (missing 4 bratwursts-in-buns & 1 chili carrot dog!) \u2014 while Claude B800 climbs to 67% (#1, +14 vs Stock A), AGY Stage D holds 62% ($0.99), and Codex Stage D holds 60% ($0)!",
+    "analyst_headline": "Snapshot #13: Arena holds (\ud83e\udde0 Frontier 90% \u00b7 \ud83e\udd47 Claude 67% \u00b7 \ud83e\udd48 AGY 62% \u00b7 \ud83e\udd49 Codex 60% \u00b7 \ud83d\udccf Floor 53%) \u2014 Claude fires up Openverse & Codex pulls Google Nutrition5k!",
     "honest_caveat": "\ud83e\udde0 WILD BENCHMARK REALITY CHECK: A 100% blind Frontier AI (Gemini 4 Neon) looking at full 512px pixels hit 90/100 (not 95%!) \u2014 getting fooled by 4 real bratwursts/choripans in buns and 1 chili-covered carrot dog! That proves how genuinely brutal this real-photo task is!",
     "agy_folder_note": "Heads-up about folders: AGYHotDog/ currently only contains HOTDOG_CHALLENGE_PLAN.md, because AGY Agent is actively building in the sibling hotdog/ folder (confirmed by its Nano Banana & Gemini logs). We are tracking hotdog/ for AGY Agent and also watching AGYHotDog/ every 15 minutes!"
   },
@@ -125,6 +125,18 @@
           "agy": 62.0,
           "codex": 60.0
         }
+      },
+      {
+        "time": "11:05 AM",
+        "snapshot": 13,
+        "scores": {
+          "frontier": 90.0,
+          "baseline_a": 53.0,
+          "claude": 67.0,
+          "agy": 62.0,
+          "codex": 60.0
+        },
+        "note": "Scores steady on ARENA-REAL-100-v2; Claude harvesting Openverse & Codex pulling Google Nutrition5k; interactive Pass/Fail photo gallery live!"
       }
     ],
     "group_comparison": [
@@ -226,7 +238,8 @@
         "N5": 9
       },
       "note": "Blind Frontier AI hit 10/10 on P1, P3, N1, N2 & 9/10 on P2, P5, N3, N5 \u2014 but STILL missed 4 real bratwursts/choripans in buns (N4: 6/10) & 1 chili carrot dog! Proves 95% from pixels alone is brutally hard even for frontier AI!"
-    }
+    },
+    "evaluated_at": "2026-12-14T11:04:00"
   },
   "competitors": [
     {
@@ -270,7 +283,7 @@
         "model_built_label": "Codex \u00b7 Stage D EfficientNet-B0 (hd02 \u00b7 1,281 trained)",
         "synthetic_generated": 1556,
         "synthetic_accepted": 400,
-        "real_downloaded": 3151,
+        "real_downloaded": 3436,
         "real_verified": 5,
         "models_trained": [
           "Codex A",
@@ -285,7 +298,8 @@
         "spend_usd": 0.0,
         "tests_status": "44 passed (unit + protocol + mobile/desktop Playwright)",
         "training_time": "0.017s (Stage D) \u00b7 12.6s (Stage C)",
-        "model_params": "4.01M total (1,281 trained in Stage D!)"
+        "model_params": "4.01M total (1,281 trained in Stage D!)",
+        "spend_note": "$0.00 billed (100% local Ollama + free datasets)"
       },
       "compare_extras": {
         "spend_note": "$0.00! Used 100% open-weight image AIs and vision labelers on GPUs.",
@@ -436,7 +450,9 @@
         "checkpoint_format": "Saves the entire trimmed brain in one 3.83 MB .pt file (with a tamper-proof SHA-256 fingerprint).",
         "stage_c_choices": "Unlocks the last eye layer (57K knobs) for 3 rounds \u2014 \u26a0\ufe0f NO image flips or brightness tweaks during practice (different from Claude & AGY!).",
         "compute_and_precision": "Runs purely on laptop CPU (4 threads, fixed seed) so anyone can reproduce the exact same score without a fancy GPU."
-      }
+      },
+      "status_summary": "\ud83e\udd49 #3 in Arena (60%)! Actively pulling Google Nutrition5k weighed-ingredient cafeteria frames (36+ dishes) + 249 brand photos in nextstudy.",
+      "next_action": "Finish Nutrition5k + brand real-photo harvest and calibrate/train nextstudy model on real photos."
     },
     {
       "id": "claude",
@@ -479,7 +495,7 @@
         "model_built_label": "Claude \u00b7 B800 MobileNetV3 (real-cal \u00b7 577 trained)",
         "synthetic_generated": 2254,
         "synthetic_accepted": 1612,
-        "real_downloaded": 1821,
+        "real_downloaded": 1860,
         "real_verified": 1727,
         "models_trained": [
           "Claude A",
@@ -494,7 +510,8 @@
         "spend_usd": 30.64,
         "tests_status": "Rules, scoring & Playwright browser tests run",
         "training_time": "0.011s (B200) \u00b7 8.75s (C) \u00b7 0.009s (D)",
-        "model_params": "927,585 total (577 trained in B200)"
+        "model_params": "927,585 total (577 trained in B200)",
+        "spend_note": "$0.00 billed out-of-pocket (~$30.64 API-equiv. subscription quota logged by Claude CLI)"
       },
       "compare_extras": {
         "spend_note": "$29.79 spent (74% of $40 cap) \u2014 currently generating & labeling toward B800/B2000 while leading our Arena at 66%!",
@@ -645,7 +662,9 @@
         "checkpoint_format": "\ud83e\udeb6 Smallest files! Saves ONLY the 577 trained numbers in a ~4 KB file instead of re-saving the whole frozen brain.",
         "stage_c_choices": "Unlocks the last eye layer (57K knobs) for 3 rounds \u2014 \u2705 Flips photos left/right (50% chance) & tweaks brightness slightly so the AI gets tougher!",
         "compute_and_precision": "Auto-detects GPU or CPU \u00b7 Stores all cached photo clues in one neat file \u00b7 Fixed seed for repeatable training."
-      }
+      },
+      "status_summary": "\ud83e\udd47 #1 in Arena (67%)! Launched fresh Openverse harvester (1,860 real photos, +39 new) to grow P3/P4 toward 1,000-photo real exam.",
+      "next_action": "Continue Openverse harvest, expand verified real exam, and train an even stronger real-calibrated challenger."
     },
     {
       "id": "agy",
@@ -699,10 +718,11 @@
         "best_pilot_score": "72/100 (own real tune)",
         "baseline_pilot_score": "Not run yet",
         "real_exam_score": "Not run yet (2,283 raw pool ready)",
-        "spend_usd": 0.99,
+        "spend_usd": 1.04,
         "tests_status": "Unit + Playwright tests written",
         "training_time": "0.032s (Stage D) \u00b7 4.63s (Stage C)",
-        "model_params": "4.01M total (1,281 trained in Stage D!)"
+        "model_params": "4.01M total (1,281 trained in Stage D!)",
+        "spend_note": "$0.00 billed out-of-pocket (~$1.04 estimated equivalent VLM value)"
       },
       "compare_extras": {
         "spend_note": "ONLY $0.99 total spent for 234 accepted Gemini Flash+Pro labels (over 22x cheaper than Claude Sonnet so far!).",
@@ -767,7 +787,8 @@
         "checkpoint_format": "\ud83d\udcd6 Human-readable! Saved as a tiny 15.2 KB plain-text JSON file (B200_head.json) containing the 577 trained weights!",
         "stage_c_choices": "Unlocks the last eye layer (57K knobs) for 3 rounds \u2014 \u2705 Flips photos left/right + tweaks BOTH brightness and contrast so the AI handles bad lighting!",
         "compute_and_precision": "Runs on laptop CPU with extra-precise 64-bit math during head fitting \u00b7 Fixed seed for repeatable training."
-      }
+      },
+      "status_summary": "\ud83e\udd48 #2 in Arena (62%)! Finalized README, one-click browser launcher, and FINAL_SCORE_REPORT at 10:51 AM."
     }
   ],
   "history": [
@@ -1348,6 +1369,32 @@
         "agy": 72,
         "codex": 88
       }
+    },
+    {
+      "time": "11:05 AM",
+      "snapshot": 13,
+      "scores": {
+        "claude": 95,
+        "agy": 90,
+        "codex": 92
+      },
+      "arena_accuracy": {
+        "frontier": 90.0,
+        "claude": 67.0,
+        "agy": 62.0,
+        "codex": 60.0,
+        "baseline_a": 53.0
+      },
+      "real_downloaded": {
+        "claude": 1860,
+        "agy": 2283,
+        "codex": 3436
+      },
+      "synthetic_accepted": {
+        "claude": 1612,
+        "agy": 240,
+        "codex": 800
+      }
     }
   ],
   "updates_log": [
@@ -1471,6 +1518,16 @@
         "\ud83e\udde0 FRONTIER AI CEILING (Gemini 4 Neon \u00b7 100% blind subagent on exact same 100 real photos): Scored 90/100! Even giant frontier eyes missed 4 bratwursts/choripans in buns (N4: 6/10) & 1 chili-buried carrot dog \u2014 proving 95% from pixels alone is brutally hard!",
         "\ud83e\udd47 Claude Agent B800 climbs to 67% in Arena (+14 pts vs Stock A 53%, PERFECT 10/10 on P1, 40/50 hot dogs caught!) \u2014 finished real B800/C/D, 1,612 accepted fake photos, README & REPORT ($30.64 spent)!",
         "\ud83e\udd48 AGY Agent Stage D holds 62% (+9 vs Stock A, $0.99 spent!) and delivered its full FINAL_SCORE_REPORT.md + error audit; \ud83e\udd49 Codex Agent Stage D holds 60% (+7 vs Stock A, $0 spent) and is STILL grinding on nextstudy real-photo verification!"
+      ]
+    },
+    {
+      "snapshot": 13,
+      "time": "Dec 14, 2026 \u00b7 11:05 AM CST",
+      "headline": "Arena holds (\ud83e\udde0 90% \u00b7 \ud83e\udd47 Claude 67% \u00b7 \ud83e\udd48 AGY 62% \u00b7 \ud83e\udd49 Codex 60%) \u2014 Claude hits Openverse & Codex mines Google Nutrition5k!",
+      "bullets": [
+        "\u2696\ufe0f Neutral Arena Judge (ARENA-REAL-100-v2): All frozen checkpoints held steady \u2014 \ud83e\udde0 Frontier AI Ceiling 90%, \ud83e\udd47 Claude B800 67% (+14), \ud83e\udd48 AGY Stage D 62% (+9), \ud83e\udd49 Codex Stage D 60% (+7), \ud83d\udccf Baseline A Floor 53%. Interactive Pass/Fail Photo Gallery is now live!",
+        "\ud83d\udfe0 Claude Agent (1,860 real photos) & \ud83d\udd35 Codex Agent (3,436 real photos) both kicked off clever Phase-2 data hunts: Claude is pulling Openverse CC photos to fill rare split/chopped groups, while Codex is mining Google Nutrition5k cafeteria dishes with lab-weighed sausage labels!",
+        "\ud83d\udcb0 Spend audit verified: ALL THREE agents spent $0.00 out-of-pocket! Claude's '$30.64' and AGY's '$1.04' were API-equivalent estimates from subscription/local runs, not real charges."
       ]
     }
   ],
@@ -1665,6 +1722,14 @@
         "kind": "gain",
         "label": "Building nextstudy Real Reserve & Brand Checks",
         "detail": "Still grinding! Running brand & casecheck verification in nextstudy while holding 60/100 in Arena ($0 spent)."
+      },
+      {
+        "turn": 17,
+        "time": "11:03 AM",
+        "title": "Pulling Google Nutrition5k weighed-ingredient dishes",
+        "detail": "Downloading real cafeteria dish frames with exact weighed sausage labels (e.g. chicken apple sausage 96g) + 249 public/brand photos for nextstudy.",
+        "score": 92,
+        "kind": "pivot"
       }
     ],
     "claude": [
@@ -1811,6 +1876,14 @@
         "kind": "star",
         "label": "B800 Jumps to 67% in Arena (P1: 10/10!) + Final Report!",
         "detail": "Trained real B800/C/D (1,612 accepted fake photos, $30.64), jumped to 67/100 in our Neutral Arena Judge (+14 pts vs Stock A, PERFECT 10/10 on P1!), and delivered README + REPORT!"
+      },
+      {
+        "turn": 19,
+        "time": "11:03 AM",
+        "title": "Launched Openverse real-photo harvester",
+        "detail": "Started pulling fresh CC photos from Openverse (39 new ov*.jpg so far -> 1,860 total real photos) to fill rare P3/P4 groups.",
+        "score": 95,
+        "kind": "data"
       }
     ],
     "agy": [
@@ -1957,6 +2030,14 @@
         "kind": "star",
         "label": "Delivered FINAL_SCORE_REPORT + Error Audit (#2 Arena: 62%)",
         "detail": "Published 22KB FINAL_SCORE_REPORT.md, 58KB error investigation, and full rights manifest while holding #2 in Arena (62/100 for only $0.99 spent)!"
+      },
+      {
+        "turn": 19,
+        "time": "10:51 AM",
+        "title": "Finalized README & one-click launcher",
+        "detail": "Shipped polished README.md, launch_browser_challenge.bat, and FINAL_SCORE_REPORT.md ($0.00 direct billed).",
+        "score": 90,
+        "kind": "milestone"
       }
     ]
   },
